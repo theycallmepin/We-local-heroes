@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>We Local Heroes — Eksplorasi Materi Interaktif</title>
+  <title>We Local Heroes — Eksplorasi Materi Calistung, SD &amp; SMP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,12 +21,13 @@
       --pastel-butter-deep: #9A6700;
       --pastel-blue: #E2F0FF;
       --pastel-blue-deep: #1E60A8;
+      --pastel-rose: #FCE7F3;
+      --pastel-rose-deep: #BE185D;
       --text-ink: #1E293B;
       --text-soft: #475569;
       --text-muted: #64748B;
       --border-soft: #E5EBF3;
       --shadow-card: 0 12px 30px -8px rgba(30, 41, 59, 0.08), 0 4px 10px -2px rgba(30, 41, 59, 0.03);
-      --shadow-float: 0 18px 36px -10px rgba(91, 70, 184, 0.16);
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 14px;
@@ -61,13 +62,13 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
     }
 
     .navbar-inner {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 22px;
       height: 72px;
@@ -88,7 +89,7 @@
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #A7E9D2 0%, #C7B9FF 100%);
+      background: linear-gradient(135deg, #FBCFE8 0%, #A7E9D2 55%, #C7B9FF 100%);
       display: grid;
       place-items: center;
       box-shadow: 0 6px 14px rgba(91, 70, 184, 0.16);
@@ -124,7 +125,7 @@
     }
 
     .xp-bar-wrap {
-      width: 72px;
+      width: 76px;
       height: 8px;
       background: rgba(154, 103, 0, 0.15);
       border-radius: 999px;
@@ -183,7 +184,7 @@
 
     /* Filter & Search Ribbon */
     .filter-ribbon {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 18px auto 0;
       padding: 0 22px;
       display: flex;
@@ -202,7 +203,7 @@
 
     .filter-pill {
       border: 1.5px solid transparent;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text-soft);
       font-family: var(--font-display);
       font-size: 13.5px;
@@ -223,6 +224,12 @@
       background: var(--pastel-lavender);
       color: var(--pastel-lavender-deep);
       border-color: #C4B5FD;
+    }
+
+    .filter-pill.active[data-cat="CALISTUNG"] {
+      background: var(--pastel-rose);
+      color: var(--pastel-rose-deep);
+      border-color: #F9A8D4;
     }
 
     .filter-pill.active[data-cat="SD"] {
@@ -273,11 +280,11 @@
 
     /* Main Grid Layout */
     .stage-grid {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 20px auto 64px;
       padding: 0 22px;
       display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
+      grid-template-columns: 320px minmax(0, 1fr);
       gap: 26px;
       align-items: start;
     }
@@ -286,7 +293,7 @@
     .modules-panel {
       position: sticky;
       top: 90px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border: 1.5px solid #FFFFFF;
       border-radius: var(--radius-xl);
@@ -364,6 +371,11 @@
       margin-bottom: 5px;
     }
 
+    .chip-calistung {
+      background: var(--pastel-rose);
+      color: var(--pastel-rose-deep);
+    }
+
     .chip-sd {
       background: var(--pastel-mint);
       color: var(--pastel-mint-deep);
@@ -431,6 +443,14 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
+    .hero-banner.theme-rose {
+      background: linear-gradient(135deg, #FCE7F3 0%, #FFF6D6 100%);
+    }
+
+    .hero-banner.theme-butter {
+      background: linear-gradient(135deg, #FFF6D6 0%, #DFF5EC 100%);
+    }
+
     .hero-banner.theme-mint {
       background: linear-gradient(135deg, #E2F8EF 0%, #F0F9FF 100%);
     }
@@ -469,7 +489,7 @@
       font-weight: 800;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text-ink);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
@@ -479,7 +499,7 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-soft);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       padding: 4px 12px;
       border-radius: 999px;
     }
@@ -599,6 +619,78 @@
       margin-top: 14px;
     }
 
+    /* Interactive Sound / Syllable / Number Cards for Calistung & Concepts */
+    .interactive-deck {
+      margin-top: 22px;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .deck-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-ink);
+    }
+
+    .deck-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .syllable-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .tile-btn {
+      border: 2px solid #E2E8F0;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tile-btn:hover {
+      transform: translateY(-3px);
+      border-color: #F472B6;
+      background: #FDF2F8;
+    }
+
+    .tile-btn.spoken {
+      border-color: #10B981;
+      background: #ECFDF5;
+    }
+
+    .tile-main {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-ink);
+      line-height: 1.2;
+    }
+
+    .tile-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
     /* Pastel Highlight Cards */
     .takeaway-grid {
       display: grid;
@@ -669,7 +761,7 @@
       margin-top: 10px;
     }
 
-    /* Worked Example Accordion / Steps */
+    /* Worked Example Steps */
     .example-box {
       background: var(--pastel-peach);
       border: 1.5px solid #FED7AA;
@@ -705,7 +797,7 @@
     }
 
     .step-item-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 12px;
       padding: 11px 14px;
       display: flex;
@@ -919,7 +1011,7 @@
         top: 0;
         left: 0;
         bottom: 0;
-        width: 310px;
+        width: 315px;
         max-width: 86vw;
         z-index: 70;
         border-radius: 0 24px 24px 0;
@@ -975,7 +1067,7 @@
       <div class="nav-actions">
         <div class="xp-pill" title="Progres belajar">
           <span class="xp-label">Selesai:</span>
-          <span id="progressCount">0/4</span>
+          <span id="progressCount">0/7</span>
           <div class="xp-bar-wrap">
             <div class="xp-bar-fill" id="progressFill"></div>
           </div>
@@ -997,7 +1089,8 @@
   <!-- Filter & Search Ribbon -->
   <div class="filter-ribbon">
     <div class="pill-tabs" role="tablist" aria-label="Pilih jenjang materi">
-      <button type="button" class="filter-pill active" data-cat="ALL">Semua Topik</button>
+      <button type="button" class="filter-pill active" data-cat="ALL">Semua Kelas</button>
+      <button type="button" class="filter-pill" data-cat="CALISTUNG">Calistung</button>
       <button type="button" class="filter-pill" data-cat="SD">Jenjang SD</button>
       <button type="button" class="filter-pill" data-cat="SMP">Jenjang SMP</button>
     </div>
@@ -1007,7 +1100,7 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="search" id="searchBox" class="search-field" placeholder="Cari materi atau mapel..." aria-label="Cari materi atau mata pelajaran" />
+      <input type="search" id="searchBox" class="search-field" placeholder="Cari membaca, menulis, berhitung, SD, SMP..." aria-label="Cari materi" />
     </div>
   </div>
 
@@ -1019,8 +1112,8 @@
     <!-- Left Module Cards -->
     <aside class="modules-panel" id="modulesDrawer" aria-label="Daftar modul belajar">
       <div class="panel-head">
-        <span class="panel-label">Daftar Modul</span>
-        <span class="panel-badge" id="moduleCounter">4 Modul</span>
+        <span class="panel-label">Urutan Materi</span>
+        <span class="panel-badge" id="moduleCounter">7 Modul</span>
       </div>
       <div class="module-cards" id="moduleCards"></div>
     </aside>
@@ -1031,6 +1124,199 @@
 
   <script>
     const MODULES = [
+      {
+        id: "calistung-membaca",
+        jenjang: "CALISTUNG",
+        kelas: "Kelas Calistung",
+        mapel: "Membaca Permulaan",
+        elemen: "Huruf Vokal & Suku Kata",
+        durasi: "5 menit",
+        theme: "theme-rose",
+        judul: "Mengenal Huruf Vokal & Merangkai Suku Kata",
+        ringkas: "Belajar melafalkan huruf vokal (a, i, u, e, o) dan menggabungkannya dengan huruf konsonan menjadi kata sederhana.",
+        paragraf: [
+          "Membaca dimulai dari mengenal bunyi lima huruf vokal utama, yaitu a, i, u, e, dan o. Ketika satu huruf konsonan bertemu dengan satu huruf vokal, terbentuklah suku kata terbuka yang mudah diucapkan, seperti ba, bi, bu, be, bo.",
+          "Setelah lancar membaca suku kata, kita dapat menyambungkan dua suku kata menjadi kata bermakna di sekitar kita, misalnya ba-ju menjadi baju, atau bu-ku menjadi buku."
+        ],
+        kartuInteraktif: {
+          judul: "Klik Kartu Suku Kata untuk Mendengar Lafalnya",
+          petunjuk: "Sentuh tiap kartu di bawah untuk mengeja bunyinya",
+          items: [
+            { teks: "ba - ju", info: "Dibaca: ba-ju", suara: "ba, ju, baju" },
+            { teks: "bu - ku", info: "Dibaca: bu-ku", suara: "bu, ku, buku" },
+            { teks: "ma - ta", info: "Dibaca: ma-ta", suara: "ma, ta, mata" },
+            { teks: "ro - ti", info: "Dibaca: ro-ti", suara: "ro, ti, roti" },
+            { teks: "sa - pi", info: "Dibaca: sa-pi", suara: "sa, pi, sapi" },
+            { teks: "to - pi", info: "Dibaca: to-pi", suara: "to, pi, topi" }
+          ]
+        },
+        poin: [
+          "Kenali dulu lima bunyi huruf vokal (a, i, u, e, o) dengan jelas.",
+          "Gabungkan konsonan dan vokal menjadi suku kata pendek tanpa mengeja huruf satu per satu terlalu lama.",
+          "Ucapkan dua suku kata secara bersambung agar langsung terdengar sebagai satu kata utuh."
+        ],
+        visual: {
+          caption: "Alur menyambung dua suku kata menjadi satu kata utuh.",
+          svg: `
+            <svg viewBox="0 0 600 135" role="img" aria-label="Ilustrasi suku kata bo dan la menjadi bola">
+              <rect x="45" y="28" width="135" height="68" rx="18" fill="#FCE7F3" stroke="#F472B6" stroke-width="2.5"/>
+              <text x="112" y="69" text-anchor="middle" fill="#BE185D" font-family="Nunito, sans-serif" font-size="26" font-weight="900">bo</text>
+
+              <text x="206" y="69" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="24" font-weight="900">+</text>
+
+              <rect x="232" y="28" width="135" height="68" rx="18" fill="#FFF6D6" stroke="#FBBF24" stroke-width="2.5"/>
+              <text x="299" y="69" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="26" font-weight="900">la</text>
+
+              <text x="394" y="69" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="24" font-weight="900">=</text>
+
+              <rect x="420" y="28" width="145" height="68" rx="18" fill="#DFF5EC" stroke="#34D399" stroke-width="2.5"/>
+              <text x="492" y="69" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="26" font-weight="900">bola</text>
+            </svg>
+          `
+        },
+        contoh: {
+          soal: "Rangkailah suku kata 'me' dan 'ja' menjadi satu kata.",
+          langkah: [
+            "Ucapkan suku kata pertama dengan jelas: 'me'.",
+            "Sambungkan langsung dengan suku kata kedua: 'ja'.",
+            "Gabungan keduanya membentuk kata 'meja'."
+          ]
+        },
+        kuis: {
+          tanya: "Gabungan suku kata 'ku' dan 'da' dibaca menjadi...",
+          opsi: ["kadu", "kuda", "daku", "kudi"],
+          benar: 1,
+          bahas: "Suku kata pertama 'ku' diikuti suku kata kedua 'da' dibaca 'kuda'."
+        }
+      },
+      {
+        id: "calistung-menulis",
+        jenjang: "CALISTUNG",
+        kelas: "Kelas Calistung",
+        mapel: "Menulis Permulaan",
+        elemen: "Garis, Huruf & Spasi Kata",
+        durasi: "5 menit",
+        theme: "theme-butter",
+        judul: "Menulis Rapi: Arah Goresan & Spasi Antar Kata",
+        ringkas: "Melatih arah tarikan garis huruf yang benar, membedakan huruf besar dan kecil, serta memberi jarak antar kata.",
+        paragraf: [
+          "Menulis rapi dimulai dari kebiasaan menarik garis dari atas ke bawah dan dari kiri ke kanan. Posisi duduk yang tegak serta cara memegang pensil dengan tiga jari (ibu jari, jari telunjuk, dan jari tengah) membuat tangan tidak cepat lelah.",
+          "Saat menyalin kalimat sederhana, gunakan huruf kapital di awal kalimat dan nama orang, lalu beri jarak selebar satu jari di antara setiap kata agar tulisan mudah dibaca."
+        ],
+        kartuInteraktif: {
+          judul: "Klik Kartu Pola Penulisan untuk Melihat Contoh",
+          petunjuk: "Perhatikan letak huruf kapital dan jarak spasi",
+          items: [
+            { teks: "Ibu baca", info: "Huruf 'I' kapital di awal", suara: "Ibu baca" },
+            { teks: "Adi lari", info: "Nama orang diawali 'A' besar", suara: "Adi lari" },
+            { teks: "ini bola", info: "Jarak 1 jari antar kata", suara: "ini bola" },
+            { teks: "b - d", info: "b perut kanan, d perut kiri", suara: "huruf b dan huruf d" }
+          ]
+        },
+        poin: [
+          "Tarik garis huruf tegak mulai dari atas ke bawah agar bentuknya seimbang.",
+          "Bedakan huruf b (lengkungan di kanan) dan huruf d (lengkungan di kiri).",
+          "Beri jarak spasi sekitar satu jari di antara dua kata dalam satu kalimat."
+        ],
+        visual: {
+          caption: "Panduan garis bantu menulis huruf kapital dan huruf kecil.",
+          svg: `
+            <svg viewBox="0 0 600 140" role="img" aria-label="Garis bantu menulis huruf B besar dan b kecil serta spasi kata">
+              <line x1="40" y1="32" x2="560" y2="32" stroke="#CBD5E1" stroke-width="1.5"/>
+              <line x1="40" y1="64" x2="560" y2="64" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <line x1="40" y1="96" x2="560" y2="96" stroke="#F472B6" stroke-width="2"/>
+              <text x="65" y="93" fill="#1E293B" font-family="Nunito, sans-serif" font-size="56" font-weight="800">Bola baru</text>
+              <rect x="200" y="42" width="26" height="52" rx="6" fill="rgba(251, 191, 36, 0.35)" stroke="#F59E0B" stroke-dasharray="3 3"/>
+              <text x="213" y="122" text-anchor="middle" fill="#9A6700" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Spasi 1 jari</text>
+            </svg>
+          `
+        },
+        contoh: {
+          soal: "Perbaiki penulisan kalimat berikut: 'siti beli roti'",
+          langkah: [
+            "Ubah huruf pertama pada nama 'siti' menjadi huruf kapital 'S' → 'Siti'.",
+            "Pastikan ada jarak spasi yang jelas di antara kata 'Siti', 'beli', dan 'roti'.",
+            "Hasil penulisan yang rapi adalah: 'Siti beli roti'."
+          ]
+        },
+        kuis: {
+          tanya: "Manakah penulisan kalimat di bawah ini yang paling rapi dan tepat?",
+          opsi: ["budibeli buku", "Budi beli buku", "budi BeliBuku", "BudiBelibuku"],
+          benar: 1,
+          bahas: "'Budi beli buku' diawali huruf kapital pada nama orang dan memiliki spasi di antara tiap kata."
+        }
+      },
+      {
+        id: "calistung-berhitung",
+        jenjang: "CALISTUNG",
+        kelas: "Kelas Calistung",
+        mapel: "Berhitung Permulaan",
+        elemen: "Bilangan 1–20 & Penjumlahan",
+        durasi: "6 menit",
+        theme: "theme-mint",
+        judul: "Membilang Benda & Penjumlahan Dasar 1–20",
+        ringkas: "Mengenal lambang bilangan 1 sampai 20, membandingkan banyak benda, serta menjumlahkan dengan cara menghitung maju.",
+        paragraf: [
+          "Berhitung dimulai dari mencocokkan satu benda dengan satu ucapan angka secara urut mulai dari 1 hingga 20. Angka terakhir yang diucapkan menunjukkan jumlah seluruh benda tersebut.",
+          "Untuk menjumlahkan dua kelompok benda, kita dapat menyimpan angka yang lebih besar di ingatan lalu menghitung maju sebanyak angka kedua. Misalnya 6 + 3: simpan 6, lalu hitung maju tiga langkah: 7, 8, 9."
+        ],
+        kartuInteraktif: {
+          judul: "Klik Kartu Hitung Maju untuk Berlatih Cepat",
+          petunjuk: "Sentuh kartu untuk melihat dan mendengar langkah hitung maju",
+          items: [
+            { teks: "4 + 2 = 6", info: "Maju dari 4: 5, 6", suara: "empat ditambah dua sama dengan enam" },
+            { teks: "5 + 3 = 8", info: "Maju dari 5: 6, 7, 8", suara: "lima ditambah tiga sama dengan delapan" },
+            { teks: "7 + 4 = 11", info: "Maju dari 7: 8, 9, 10, 11", suara: "tujuh ditambah empat sama dengan sebelas" },
+            { teks: "10 - 3 = 7", info: "Mundur dari 10: 9, 8, 7", suara: "sepuluh dikurangi tiga sama dengan tujuh" }
+          ]
+        },
+        poin: [
+          "Hitung benda satu per satu dari kiri ke kanan agar tidak ada yang terlewat atau terhitung dua kali.",
+          "Gunakan cara hitung maju dari bilangan terbesar saat mengerjakan penjumlahan.",
+          "Gunakan cara hitung mundur atau mencoret gambar saat mengerjakan pengurangan."
+        ],
+        visual: {
+          caption: "Visualisasi penjumlahan 5 lingkaran mint ditambah 3 lingkaran peach menjadi 8.",
+          svg: `
+            <svg viewBox="0 0 600 135" role="img" aria-label="5 ditambah 3 sama dengan 8">
+              <rect x="25" y="24" width="225" height="72" rx="18" fill="#DFF5EC" stroke="#34D399" stroke-width="2"/>
+              <circle cx="58" cy="60" r="14" fill="#10B981"/>
+              <circle cx="98" cy="60" r="14" fill="#10B981"/>
+              <circle cx="138" cy="60" r="14" fill="#10B981"/>
+              <circle cx="178" cy="60" r="14" fill="#10B981"/>
+              <circle cx="218" cy="60" r="14" fill="#10B981"/>
+              <text x="137" y="116" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800">5 benda</text>
+
+              <text x="275" y="67" text-anchor="middle" fill="#475569" font-family="Nunito, sans-serif" font-size="24" font-weight="900">+</text>
+
+              <rect x="300" y="24" width="150" height="72" rx="18" fill="#FFE8DC" stroke="#FB923C" stroke-width="2"/>
+              <circle cx="335" cy="60" r="14" fill="#F97316"/>
+              <circle cx="375" cy="60" r="14" fill="#F97316"/>
+              <circle cx="415" cy="60" r="14" fill="#F97316"/>
+              <text x="375" y="116" text-anchor="middle" fill="#C2592B" font-family="Nunito, sans-serif" font-size="13.5" font-weight="800">3 benda</text>
+
+              <text x="475" y="67" text-anchor="middle" fill="#475569" font-family="Nunito, sans-serif" font-size="24" font-weight="900">=</text>
+
+              <rect x="500" y="24" width="75" height="72" rx="18" fill="#FFF6D6" stroke="#FBBF24" stroke-width="2.5"/>
+              <text x="537" y="69" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="26" font-weight="900">8</text>
+            </svg>
+          `
+        },
+        contoh: {
+          soal: "Rani memiliki 8 pensil warna, lalu diberi ayah 4 pensil lagi. Berapa jumlah pensil Rani sekarang?",
+          langkah: [
+            "Simpan bilangan awal di ingatan, yaitu 8.",
+            "Hitung maju sebanyak 4 langkah: 9, 10, 11, 12.",
+            "Jadi, jumlah pensil Rani sekarang adalah 12 batang."
+          ]
+        },
+        kuis: {
+          tanya: "Hasil dari 9 + 5 adalah...",
+          opsi: ["13", "14", "15", "16"],
+          benar: 1,
+          bahas: "Mulai dari 9 lalu hitung maju 5 langkah (10, 11, 12, 13, 14), sehingga hasilnya 14."
+        }
+      },
       {
         id: "sd-pecahan",
         jenjang: "SD",
@@ -1265,6 +1551,15 @@
     const modulesDrawerEl = document.getElementById("modulesDrawer");
     const backdropEl = document.getElementById("backdrop");
 
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "id-ID";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
     function filteredModules() {
       const q = state.query.trim().toLowerCase();
       return MODULES.filter((m) => {
@@ -1286,6 +1581,12 @@
       progressFillEl.style.width = `${Math.round((done / total) * 100)}%`;
     }
 
+    function getChipClass(jenjang) {
+      if (jenjang === "CALISTUNG") return "chip-calistung";
+      if (jenjang === "SD") return "chip-sd";
+      return "chip-smp";
+    }
+
     function renderSidebar() {
       const list = filteredModules();
       moduleCounterEl.textContent = `${list.length} Modul`;
@@ -1299,11 +1600,10 @@
         .map((m) => {
           const isCurrent = m.id === state.activeId;
           const isDone = state.doneIds.has(m.id);
-          const chipClass = m.jenjang === "SD" ? "chip-sd" : "chip-smp";
           return `
             <button type="button" class="mod-card ${isCurrent ? "active" : ""}" data-id="${m.id}">
               <div>
-                <span class="mod-chip ${chipClass}">${m.kelas} · ${m.mapel}</span>
+                <span class="mod-chip ${getChipClass(m.jenjang)}">${m.kelas} · ${m.mapel}</span>
                 <div class="mod-title">${m.judul}</div>
                 <div class="mod-sub">Estimasi ${m.durasi}</div>
               </div>
@@ -1353,6 +1653,29 @@
       const isDone = state.doneIds.has(mod.id);
       const letters = ["A", "B", "C", "D"];
 
+      const interactiveSectionHTML = mod.kartuInteraktif
+        ? `
+          <div class="interactive-deck">
+            <div class="deck-header">
+              <span class="deck-title">${mod.kartuInteraktif.judul}</span>
+              <span class="deck-hint">${mod.kartuInteraktif.petunjuk}</span>
+            </div>
+            <div class="syllable-tiles">
+              ${mod.kartuInteraktif.items
+                .map(
+                  (item, idxItem) => `
+                <button type="button" class="tile-btn" data-say="${item.suara}" data-tile="${idxItem}">
+                  <div class="tile-main">${item.teks}</div>
+                  <div class="tile-sub">${item.info}</div>
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+        : "";
+
       contentStageEl.innerHTML = `
         <article class="story-shell">
           <div class="hero-banner ${mod.theme}">
@@ -1389,6 +1712,8 @@
               <div class="reading-prose">
                 ${mod.paragraf.map((p) => `<p>${p}</p>`).join("")}
               </div>
+
+              ${interactiveSectionHTML}
 
               <div class="takeaway-grid">
                 ${mod.poin
@@ -1504,6 +1829,13 @@
     }
 
     function attachStageListeners(mod, prevMod, nextMod) {
+      document.querySelectorAll(".tile-btn").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          tile.classList.add("spoken");
+          speakText(tile.dataset.say);
+        });
+      });
+
       document.querySelectorAll(".step-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.activeStep = Number(btn.dataset.step);
