@@ -9,8 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-sky: #F4F7FB;
-      --bg-card: #FFFFFF;
+      --bg-sky: #FBF8F3;
+      --bg-card: #FFFDF9;
+      --paper-cream: #FAF5EC;
       --pastel-mint: #DFF5EC;
       --pastel-mint-deep: #1D7A5F;
       --pastel-peach: #FFE8DC;
@@ -23,14 +24,14 @@
       --pastel-blue-deep: #1E60A8;
       --pastel-rose: #FCE7F3;
       --pastel-rose-deep: #BE185D;
-      --text-ink: #1E293B;
-      --text-soft: #475569;
-      --text-muted: #64748B;
-      --border-soft: #E5EBF3;
-      --shadow-card: 0 12px 30px -8px rgba(30, 41, 59, 0.08), 0 4px 10px -2px rgba(30, 41, 59, 0.03);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
+      --text-ink: #2B2D42;
+      --text-soft: #4A5568;
+      --text-muted: #6B7280;
+      --border-soft: #E8E1D5;
+      --shadow-card: 0 14px 32px -10px rgba(74, 63, 53, 0.10), 0 4px 12px -2px rgba(74, 63, 53, 0.04);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
       --font-display: 'Nunito', sans-serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
     }
@@ -42,21 +43,23 @@
       font-family: var(--font-body);
       background-color: var(--bg-sky);
       background-image:
-        radial-gradient(circle at 8% 12%, rgba(223, 245, 236, 0.85) 0%, transparent 28%),
-        radial-gradient(circle at 92% 18%, rgba(236, 232, 255, 0.9) 0%, transparent 32%),
-        radial-gradient(circle at 84% 85%, rgba(255, 232, 220, 0.75) 0%, transparent 30%);
+        radial-gradient(ellipse at 10% 10%, rgba(252, 231, 243, 0.75) 0%, transparent 34%),
+        radial-gradient(ellipse at 88% 14%, rgba(223, 245, 236, 0.85) 0%, transparent 36%),
+        radial-gradient(ellipse at 82% 85%, rgba(255, 246, 214, 0.85) 0%, transparent 36%),
+        radial-gradient(ellipse at 18% 82%, rgba(236, 232, 255, 0.72) 0%, transparent 34%);
       color: var(--text-ink);
       line-height: 1.65;
       min-height: 100vh;
     }
 
+    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 253, 249, 0.90);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1.5px solid var(--border-soft);
     }
 
     .navbar-inner {
@@ -67,7 +70,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
@@ -75,11 +78,11 @@
     .brand-badge {
       width: 44px;
       height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #FBCFE8 0%, #A7E9D2 55%, #C7B9FF 100%);
+      border-radius: 15px;
+      background: linear-gradient(135deg, #FBCFE8 0%, #FDE68A 50%, #A7E9D2 100%);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 14px rgba(91, 70, 184, 0.16);
+      box-shadow: 0 6px 14px rgba(154, 103, 0, 0.14);
       flex-shrink: 0;
     }
 
@@ -91,12 +94,12 @@
       letter-spacing: -0.02em;
     }
 
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .xp-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       background: var(--pastel-butter);
       color: var(--pastel-butter-deep);
       padding: 7px 14px;
@@ -108,7 +111,7 @@
     }
 
     .xp-bar-wrap {
-      width: 76px;
+      width: 72px;
       height: 8px;
       background: rgba(154, 103, 0, 0.15);
       border-radius: 999px;
@@ -125,7 +128,7 @@
 
     .font-switcher {
       display: inline-flex;
-      background: #F1F5F9;
+      background: #F3EFE6;
       padding: 3px;
       border-radius: 12px;
       gap: 2px;
@@ -165,6 +168,7 @@
       cursor: pointer;
     }
 
+    /* Filter & Search Ribbon */
     .filter-ribbon {
       max-width: 1280px;
       margin: 18px auto 0;
@@ -179,8 +183,8 @@
     .pill-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .filter-pill {
-      border: 1.5px solid transparent;
-      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--border-soft);
+      background: rgba(255, 253, 249, 0.92);
       color: var(--text-soft);
       font-family: var(--font-display);
       font-size: 13.5px;
@@ -188,7 +192,7 @@
       padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 8px rgba(74, 63, 53, 0.04);
       transition: all 0.2s ease;
     }
 
@@ -205,7 +209,7 @@
       padding: 10px 14px 10px 38px;
       border-radius: 999px;
       border: 1.5px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 253, 249, 0.95);
       font-family: var(--font-body);
       font-size: 13.5px;
       color: var(--text-ink);
@@ -228,6 +232,7 @@
       pointer-events: none;
     }
 
+    /* Main Grid */
     .stage-grid {
       max-width: 1280px;
       margin: 20px auto 64px;
@@ -238,10 +243,11 @@
       align-items: start;
     }
 
+    /* Left Panel */
     .modules-panel {
       position: sticky;
       top: 90px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 253, 249, 0.94);
       backdrop-filter: blur(12px);
       border: 1.5px solid #FFFFFF;
       border-radius: var(--radius-xl);
@@ -276,8 +282,8 @@
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .mod-card:hover { transform: translateY(-2px); border-color: #CBD5E1; box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05); }
-    .mod-card.active { background: linear-gradient(135deg, #F5F3FF 0%, #EEFDF8 100%); border-color: #A78BFA; box-shadow: 0 8px 20px rgba(91, 70, 184, 0.12); }
+    .mod-card:hover { transform: translateY(-2px); border-color: #D6CFC2; box-shadow: 0 8px 18px rgba(74, 63, 53, 0.06); }
+    .mod-card.active { background: linear-gradient(135deg, #F6F2FF 0%, #EFFBF6 100%); border-color: #A78BFA; box-shadow: 0 8px 20px rgba(91, 70, 184, 0.12); }
 
     .mod-chip { display: inline-block; font-family: var(--font-display); font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-bottom: 5px; }
     .chip-calistung { background: var(--pastel-rose); color: var(--pastel-rose-deep); }
@@ -291,7 +297,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 2px solid #CBD5E1;
+      border: 2px solid #D6CFC2;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -299,31 +305,95 @@
       font-size: 12px;
       font-weight: 900;
       color: transparent;
-      background: #F8FAFC;
+      background: #FAF5EC;
       transition: all 0.2s ease;
     }
 
     .check-orb.done { background: #10B981; border-color: #10B981; color: #FFFFFF; transform: scale(1.06); }
 
+    /* Right Content Canvas */
     .content-stage { min-width: 0; }
     .story-shell { background: var(--bg-card); border-radius: var(--radius-xl); border: 1.5px solid #FFFFFF; box-shadow: var(--shadow-card); overflow: hidden; }
 
-    .hero-banner { padding: 30px 34px 26px; position: relative; border-bottom: 1px solid var(--border-soft); }
-    .hero-banner.theme-rose { background: linear-gradient(135deg, #FCE7F3 0%, #FFF6D6 100%); }
-    .hero-banner.theme-butter { background: linear-gradient(135deg, #FFF6D6 0%, #DFF5EC 100%); }
-    .hero-banner.theme-mint { background: linear-gradient(135deg, #E2F8EF 0%, #F0F9FF 100%); }
-    .hero-banner.theme-peach { background: linear-gradient(135deg, #FFECE2 0%, #FFF8E7 100%); }
-    .hero-banner.theme-lavender { background: linear-gradient(135deg, #EFEAFF 0%, #FCE7F3 100%); }
-    .hero-banner.theme-blue { background: linear-gradient(135deg, #E3F1FF 0%, #ECFDF5 100%); }
+    /* Watercolor Storybook Hero Banner */
+    .hero-banner {
+      padding: 26px 32px 24px;
+      position: relative;
+      border-bottom: 1.5px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 168px;
+      gap: 18px;
+      align-items: center;
+      overflow: hidden;
+    }
 
-    .hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .hero-banner.no-art { grid-template-columns: 1fr; }
+
+    .hero-banner.theme-rose {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(251, 207, 232, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(253, 230, 138, 0.65) 0%, transparent 48%),
+        linear-gradient(135deg, #FDF2F8 0%, #FFFBEB 100%);
+    }
+
+    .hero-banner.theme-butter {
+      background:
+        radial-gradient(circle at 15% 18%, rgba(253, 230, 138, 0.65) 0%, transparent 46%),
+        radial-gradient(circle at 85% 75%, rgba(167, 243, 208, 0.6) 0%, transparent 48%),
+        linear-gradient(135deg, #FFFBEB 0%, #ECFDF5 100%);
+    }
+
+    .hero-banner.theme-mint {
+      background:
+        radial-gradient(circle at 15% 22%, rgba(167, 243, 208, 0.65) 0%, transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(191, 219, 254, 0.6) 0%, transparent 48%),
+        linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%);
+    }
+
+    .hero-banner.theme-peach {
+      background:
+        radial-gradient(circle at 14% 20%, rgba(254, 215, 170, 0.65) 0%, transparent 46%),
+        radial-gradient(circle at 88% 80%, rgba(253, 230, 138, 0.6) 0%, transparent 48%),
+        linear-gradient(135deg, #FFF7ED 0%, #FFFBEB 100%);
+    }
+
+    .hero-banner.theme-lavender {
+      background:
+        radial-gradient(circle at 14% 20%, rgba(221, 214, 254, 0.7) 0%, transparent 46%),
+        radial-gradient(circle at 88% 80%, rgba(251, 207, 232, 0.6) 0%, transparent 48%),
+        linear-gradient(135deg, #F5F3FF 0%, #FDF2F8 100%);
+    }
+
+    .hero-banner.theme-blue {
+      background:
+        radial-gradient(circle at 14% 20%, rgba(191, 219, 254, 0.7) 0%, transparent 46%),
+        radial-gradient(circle at 88% 80%, rgba(167, 243, 208, 0.6) 0%, transparent 48%),
+        linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+    }
+
+    .hero-art-box {
+      width: 168px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 12px rgba(74, 63, 53, 0.10));
+    }
+
+    .hero-art-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
     .tag-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tag-pill { font-family: var(--font-display); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); color: var(--text-ink); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
-    .time-pill { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; color: var(--text-soft); background: rgba(255, 255, 255, 0.78); padding: 4px 12px; border-radius: 999px; }
-    .hero-heading { font-family: var(--font-display); font-size: 28px; font-weight: 900; color: var(--text-ink); line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .hero-desc { font-size: 15.5px; color: var(--text-soft); max-width: 66ch; }
+    .tag-pill { font-family: var(--font-display); font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--text-ink); box-shadow: 0 2px 6px rgba(74, 63, 53, 0.05); }
+    .time-pill { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; color: var(--text-soft); background: rgba(255, 255, 255, 0.84); padding: 4px 12px; border-radius: 999px; }
+    .hero-heading { font-family: var(--font-display); font-size: 26px; font-weight: 900; color: var(--text-ink); line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero-desc { font-size: 15px; color: var(--text-soft); max-width: 64ch; }
 
-    .step-nav { display: flex; align-items: center; gap: 8px; padding: 14px 34px; background: #FAFBFD; border-bottom: 1px solid var(--border-soft); overflow-x: auto; }
+    /* Stepper Tabs */
+    .step-nav { display: flex; align-items: center; gap: 8px; padding: 14px 32px; background: #FAF7F0; border-bottom: 1.5px solid var(--border-soft); overflow-x: auto; }
 
     .step-btn {
       border: 1.5px solid var(--border-soft);
@@ -348,7 +418,7 @@
     .step-num { width: 22px; height: 22px; border-radius: 50%; background: rgba(91, 70, 184, 0.12); display: grid; place-items: center; font-size: 12px; }
     .step-btn.active .step-num { background: var(--pastel-lavender-deep); color: #FFFFFF; }
 
-    .panel-body { padding: 30px 34px 34px; }
+    .panel-body { padding: 28px 32px 32px; }
     .step-pane { display: none; animation: fadeSlide 0.28s ease; }
     .step-pane.active { display: block; }
 
@@ -362,28 +432,36 @@
     body.text-lg .reading-prose { font-size: 18px; }
     .reading-prose p + p { margin-top: 14px; }
 
-    .interactive-deck { margin-top: 22px; background: #F8FAFC; border: 1.5px solid var(--border-soft); border-radius: var(--radius-lg); padding: 18px; }
+    /* Interactive Sound / Picture Cards */
+    .interactive-deck { margin-top: 22px; background: #FAF6EE; border: 1.5px solid var(--border-soft); border-radius: var(--radius-lg); padding: 18px; }
     .deck-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .deck-title { font-family: var(--font-display); font-size: 14px; font-weight: 900; color: var(--text-ink); }
+    .deck-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 900; color: var(--text-ink); }
     .deck-hint { font-size: 12.5px; color: var(--text-muted); }
 
-    .syllable-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
-    .syllable-tiles.compact-grid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; }
+    .syllable-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 11px; }
+    .syllable-tiles.compact-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
 
     .tile-btn {
-      border: 2px solid #E2E8F0;
+      border: 2px solid #E8DFD1;
       background: #FFFFFF;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 13px 8px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .tile-btn:hover { transform: translateY(-3px); border-color: #F472B6; background: #FDF2F8; }
     .tile-btn.spoken { border-color: #10B981; background: #ECFDF5; }
 
-    .tile-main { font-family: var(--font-display); font-size: 20px; font-weight: 900; color: var(--text-ink); line-height: 1.2; }
+    .tile-art { width: 54px; height: 54px; margin-bottom: 6px; }
+    .tile-art svg { width: 100%; height: 100%; }
+
+    .tile-main { font-family: var(--font-display); font-size: 19px; font-weight: 900; color: var(--text-ink); line-height: 1.2; }
     .compact-grid .tile-main { font-size: 18px; }
     .tile-sub { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
 
@@ -395,53 +473,186 @@
     .takeaway-num { font-family: var(--font-display); font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; color: var(--text-soft); }
     .takeaway-text { font-size: 14px; font-weight: 600; color: var(--text-ink); line-height: 1.5; }
 
-    .diagram-box { background: #F8FAFC; border: 1.5px solid var(--border-soft); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; }
-    .diagram-box svg { width: 100%; height: auto; max-height: 290px; display: block; }
-    .diagram-caption { text-align: center; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-top: 10px; }
+    /* Visual Illustration Card */
+    .diagram-box { background: #FAF6EE; border: 1.5px solid var(--border-soft); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; }
+    .diagram-box svg { width: 100%; height: auto; max-height: 310px; display: block; }
+    .diagram-caption { text-align: center; font-size: 13.5px; font-weight: 700; color: var(--text-soft); margin-top: 10px; }
 
+    /* Worked Example */
     .example-box { background: var(--pastel-peach); border: 1.5px solid #FED7AA; border-radius: var(--radius-lg); padding: 20px 22px; }
     .example-tag { display: inline-block; font-family: var(--font-display); font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; background: #FFFFFF; color: var(--pastel-peach-deep); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
     .example-q { font-family: var(--font-display); font-size: 16.5px; font-weight: 800; color: var(--text-ink); margin-bottom: 12px; }
     .step-cards { display: grid; gap: 8px; }
-    .step-item-card { background: rgba(255, 255, 255, 0.92); border-radius: 12px; padding: 11px 14px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-ink); }
+    .step-item-card { background: rgba(255, 255, 255, 0.94); border-radius: 12px; padding: 11px 14px; display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-ink); }
     .step-bullet { width: 22px; height: 22px; border-radius: 50%; background: var(--pastel-peach-deep); color: #FFFFFF; font-family: var(--font-display); font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
 
-    .quiz-box { background: var(--pastel-lavender); border: 1.5px solid #DDD6FE; border-radius: var(--radius-lg); padding: 22px 24px; }
-    .quiz-prompt { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--text-ink); margin-bottom: 14px; }
-    .options-stack { display: grid; gap: 10px; margin-bottom: 16px; }
+    /* Watercolor Interactive Multi-Quiz Box */
+    .quiz-box {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(251, 207, 232, 0.45) 0%, transparent 38%),
+        radial-gradient(circle at 8% 88%, rgba(223, 245, 236, 0.55) 0%, transparent 40%),
+        #F7F3EB;
+      border: 2px solid #E5DCCB;
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      position: relative;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #DFD5C3;
+    }
+
+    .quiz-counter-badge {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      background: #FFFFFF;
+      color: var(--pastel-lavender-deep);
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #DDD6FE;
+    }
+
+    .quiz-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .q-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #D6CFC2;
+      background: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text-soft);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .q-dot.current {
+      border-color: var(--pastel-lavender-deep);
+      background: var(--pastel-lavender);
+      color: var(--pastel-lavender-deep);
+      transform: scale(1.08);
+    }
+
+    .q-dot.solved {
+      border-color: #10B981;
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .quiz-prompt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-prompt {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text-ink);
+      line-height: 1.4;
+    }
+
+    .speak-q-btn {
+      border: 1.5px solid #DDD6FE;
+      background: #FFFFFF;
+      color: var(--pastel-lavender-deep);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .speak-q-btn:hover { background: var(--pastel-lavender); }
+
+    .options-grid-wc {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
 
     .opt-choice {
       width: 100%;
       text-align: left;
-      background: #FFFFFF;
-      border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-family: var(--font-body);
-      font-size: 14.5px;
-      font-weight: 600;
+      background: #FFFDF9;
+      border: 2px solid #E5DEC9;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
       color: var(--text-ink);
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition: all 0.18s ease;
+      box-shadow: 0 3px 8px rgba(74, 63, 53, 0.05);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
     }
 
-    .opt-choice:hover { transform: translateX(3px); border-color: #C4B5FD; }
-    .opt-choice.selected { border-color: var(--pastel-lavender-deep); background: #F5F3FF; }
+    .opt-choice:hover { transform: translateY(-2px); border-color: #B8A9F8; background: #FFFFFF; }
+    .opt-choice.selected { border-color: var(--pastel-lavender-deep); background: #F5F2FF; box-shadow: 0 6px 14px rgba(91, 70, 184, 0.14); }
     .opt-choice.correct { border-color: #059669; background: #ECFDF5; color: #065F46; }
     .opt-choice.wrong { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
 
-    .opt-letter { width: 28px; height: 28px; border-radius: 9px; background: #F1F5F9; font-family: var(--font-display); font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0; }
-    .opt-choice.selected .opt-letter { background: var(--pastel-lavender-deep); color: #FFFFFF; }
+    .mascot-badge {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 3px 5px rgba(74, 63, 53, 0.12));
+    }
+
+    .mascot-badge svg { width: 50px; height: 50px; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #F3EFE6;
+      border: 1.5px solid #DFD6C5;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .opt-choice.selected .opt-letter { background: var(--pastel-lavender-deep); color: #FFFFFF; border-color: var(--pastel-lavender-deep); }
+    .opt-choice.correct .opt-letter { background: #059669; color: #FFFFFF; border-color: #059669; }
 
     .btn-pastel-primary {
       background: var(--pastel-lavender-deep);
       color: #FFFFFF;
       border: none;
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 11px 20px;
       font-family: var(--font-display);
       font-size: 14px;
@@ -453,11 +664,27 @@
 
     .btn-pastel-primary:hover { transform: translateY(-1px); background: #4C38A3; }
 
+    .btn-pastel-mint {
+      background: #1D7A5F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 13px;
+      padding: 11px 20px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 122, 95, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .btn-pastel-mint:hover { transform: translateY(-1px); background: #15624B; }
+
     .btn-pastel-soft {
       background: #FFFFFF;
       color: var(--text-ink);
       border: 1.5px solid var(--border-soft);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 10px 16px;
       font-family: var(--font-display);
       font-size: 14px;
@@ -468,15 +695,15 @@
 
     .btn-pastel-soft:hover { border-color: #A78BFA; color: var(--pastel-lavender-deep); }
 
-    .quiz-result { margin-top: 14px; padding: 13px 16px; border-radius: 12px; font-size: 14px; display: none; }
+    .quiz-result { margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-size: 14.5px; display: none; line-height: 1.55; }
     .quiz-result.visible { display: block; }
     .quiz-result.pass { background: #ECFDF5; border: 1.5px solid #A7F3D0; color: #065F46; }
     .quiz-result.retry { background: #FEF2F2; border: 1.5px solid #FECACA; color: #991B1B; }
 
-    .story-footer { padding: 18px 34px; background: #FAFBFD; border-top: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .story-footer { padding: 18px 32px; background: #FAF7F0; border-top: 1.5px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .nav-pair { display: flex; align-items: center; gap: 10px; }
 
-    .backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.38); backdrop-filter: blur(3px); z-index: 60; }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(43, 45, 66, 0.38); backdrop-filter: blur(3px); z-index: 60; }
     .backdrop.open { display: block; }
 
     @media (max-width: 960px) {
@@ -489,22 +716,65 @@
       .modules-panel.open { transform: translateX(0); }
       .module-cards { max-height: calc(100vh - 90px); }
       .hero-banner, .step-nav, .panel-body, .story-footer { padding-left: 20px; padding-right: 20px; }
-      .hero-heading { font-size: 23px; }
+      .hero-heading { font-size: 22px; }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
+      .hero-banner { grid-template-columns: 1fr; }
+      .hero-art-box { width: 132px; height: 116px; }
+      .options-grid-wc { grid-template-columns: 1fr; }
       .xp-label { display: none; }
       .xp-bar-wrap { width: 52px; }
     }
   </style>
 </head>
 <body>
+  <!-- Global Watercolor SVG Filters & Gradients -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="wc-soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="wc-amber" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#FDE68A"/>
+        <stop offset="65%" stop-color="#F6B966"/>
+        <stop offset="100%" stop-color="#E5984B"/>
+      </radialGradient>
+      <radialGradient id="wc-pink" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#FBCFE8"/>
+        <stop offset="65%" stop-color="#F5A3C7"/>
+        <stop offset="100%" stop-color="#E47FA9"/>
+      </radialGradient>
+      <radialGradient id="wc-blue" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#BAE6FD"/>
+        <stop offset="65%" stop-color="#7CC4FA"/>
+        <stop offset="100%" stop-color="#539EDB"/>
+      </radialGradient>
+      <radialGradient id="wc-mint" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#BBF7D0"/>
+        <stop offset="65%" stop-color="#6EE7B7"/>
+        <stop offset="100%" stop-color="#38B287"/>
+      </radialGradient>
+      <radialGradient id="wc-grey" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#E5E7EB"/>
+        <stop offset="65%" stop-color="#CBD5E1"/>
+        <stop offset="100%" stop-color="#94A3B8"/>
+      </radialGradient>
+      <radialGradient id="wc-skin" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#FFEAD8"/>
+        <stop offset="70%" stop-color="#FAD2B4"/>
+        <stop offset="100%" stop-color="#EDB893"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
   <header class="navbar">
     <div class="navbar-inner">
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L14.8 8.5L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.2 8.5L12 2Z"/>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B46B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.8 8.5L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.2 8.5L12 2Z" fill="#FFF6D6"/>
           </svg>
         </div>
         <span class="brand-title">We Local Heroes</span>
@@ -513,7 +783,7 @@
       <div class="nav-actions">
         <div class="xp-pill" title="Progres belajar">
           <span class="xp-label">Selesai:</span>
-          <span id="progressCount">0/14</span>
+          <span id="progressCount">0/16</span>
           <div class="xp-bar-wrap">
             <div class="xp-bar-fill" id="progressFill"></div>
           </div>
@@ -545,7 +815,7 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="search" id="searchBox" class="search-field" placeholder="Cari abjad, aiueo, ng/ny, porogapit, SD, SMP..." aria-label="Cari materi" />
+      <input type="search" id="searchBox" class="search-field" placeholder="Cari abjad, perkalian, kelas 1 SD, porogapit..." aria-label="Cari materi" />
     </div>
   </div>
 
@@ -555,7 +825,7 @@
     <aside class="modules-panel" id="modulesDrawer" aria-label="Daftar modul belajar">
       <div class="panel-head">
         <span class="panel-label">Urutan Materi</span>
-        <span class="panel-badge" id="moduleCounter">14 Modul</span>
+        <span class="panel-badge" id="moduleCounter">16 Modul</span>
       </div>
       <div class="module-cards" id="moduleCards"></div>
     </aside>
@@ -564,6 +834,148 @@
   </main>
 
   <script>
+    // Soft Gouache Watercolor Animal & Storybook Mascot Library
+    const WC_MASCOTS = {
+      lion: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <circle cx="40" cy="42" r="27" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.6"/>
+        <circle cx="24" cy="24" r="7" fill="#F6B966" stroke="#B4692A" stroke-width="1.5"/>
+        <circle cx="56" cy="24" r="7" fill="#F6B966" stroke="#B4692A" stroke-width="1.5"/>
+        <circle cx="40" cy="43" r="19" fill="#FDE8C4" stroke="#B4692A" stroke-width="1.5"/>
+        <circle cx="33" cy="40" r="2.3" fill="#3B2F2F"/>
+        <circle cx="47" cy="40" r="2.3" fill="#3B2F2F"/>
+        <ellipse cx="29" cy="45" rx="3.5" ry="2" fill="#F5A3C7" opacity="0.65"/>
+        <ellipse cx="51" cy="45" rx="3.5" ry="2" fill="#F5A3C7" opacity="0.65"/>
+        <path d="M37 45 L43 45 L40 48.5 Z" fill="#9A4E24"/>
+        <path d="M35 51 Q40 55 45 51" fill="none" stroke="#3B2F2F" stroke-width="1.6" stroke-linecap="round"/>
+      </g></svg>`,
+      octopus: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <path d="M22 44 C14 50, 14 60, 22 60 C25 60, 26 54, 29 53 C28 62, 34 65, 37 59 C38 56, 38 54, 40 54 C42 54, 42 56, 43 59 C46 65, 52 62, 51 53 C54 54, 55 60, 58 60 C66 60, 66 50, 58 44 Z" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="1.5"/>
+        <path d="M22 44 C20 24, 30 15, 40 15 C50 15, 60 24, 58 44 Z" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="1.6"/>
+        <circle cx="33" cy="34" r="2.3" fill="#3B2F2F"/>
+        <circle cx="47" cy="34" r="2.3" fill="#3B2F2F"/>
+        <ellipse cx="28" cy="38" rx="3.2" ry="1.8" fill="#F472B6" opacity="0.6"/>
+        <ellipse cx="52" cy="38" rx="3.2" ry="1.8" fill="#F472B6" opacity="0.6"/>
+        <path d="M36 40 Q40 44 44 40" fill="none" stroke="#3B2F2F" stroke-width="1.6" stroke-linecap="round"/>
+      </g></svg>`,
+      penguin: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <ellipse cx="40" cy="44" rx="21" ry="26" fill="#52657A" stroke="#334155" stroke-width="1.6"/>
+        <path d="M19 42 Q11 50 18 56" fill="#52657A" stroke="#334155" stroke-width="1.5"/>
+        <path d="M61 42 Q69 50 62 56" fill="#52657A" stroke="#334155" stroke-width="1.5"/>
+        <ellipse cx="40" cy="47" rx="15" ry="20" fill="#FFFDF9"/>
+        <circle cx="33" cy="34" r="2.3" fill="#1E293B"/>
+        <circle cx="47" cy="34" r="2.3" fill="#1E293B"/>
+        <ellipse cx="28" cy="38" rx="3" ry="1.8" fill="#F5A3C7" opacity="0.7"/>
+        <ellipse cx="52" cy="38" rx="3" ry="1.8" fill="#F5A3C7" opacity="0.7"/>
+        <path d="M36 39 L44 39 L40 44 Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.2"/>
+        <ellipse cx="33" cy="69" rx="5" ry="2.5" fill="#F59E0B"/>
+        <ellipse cx="47" cy="69" rx="5" ry="2.5" fill="#F59E0B"/>
+      </g></svg>`,
+      koala: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <circle cx="20" cy="31" r="11" fill="url(#wc-grey)" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="20" cy="31" r="6" fill="#FCE7F3"/>
+        <circle cx="60" cy="31" r="11" fill="url(#wc-grey)" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="60" cy="31" r="6" fill="#FCE7F3"/>
+        <ellipse cx="40" cy="43" rx="22" ry="20" fill="url(#wc-grey)" stroke="#64748B" stroke-width="1.6"/>
+        <circle cx="32" cy="40" r="2.3" fill="#1E293B"/>
+        <circle cx="48" cy="40" r="2.3" fill="#1E293B"/>
+        <ellipse cx="40" cy="45" rx="4.5" ry="6" fill="#475569"/>
+        <ellipse cx="27" cy="46" rx="3.2" ry="1.8" fill="#F5A3C7" opacity="0.65"/>
+        <ellipse cx="53" cy="46" rx="3.2" ry="1.8" fill="#F5A3C7" opacity="0.65"/>
+      </g></svg>`,
+      bunny: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <ellipse cx="31" cy="21" rx="6" ry="16" fill="#FFFDF9" stroke="#94A3B8" stroke-width="1.5"/>
+        <ellipse cx="31" cy="21" rx="3" ry="11" fill="#FBCFE8"/>
+        <ellipse cx="49" cy="21" rx="6" ry="16" fill="#FFFDF9" stroke="#94A3B8" stroke-width="1.5"/>
+        <ellipse cx="49" cy="21" rx="3" ry="11" fill="#FBCFE8"/>
+        <circle cx="40" cy="47" r="20" fill="#FFFDF9" stroke="#94A3B8" stroke-width="1.6"/>
+        <circle cx="33" cy="44" r="2.3" fill="#3B2F2F"/>
+        <circle cx="47" cy="44" r="2.3" fill="#3B2F2F"/>
+        <ellipse cx="28" cy="49" rx="3.5" ry="2" fill="#F5A3C7" opacity="0.7"/>
+        <ellipse cx="52" cy="49" rx="3.5" ry="2" fill="#F5A3C7" opacity="0.7"/>
+        <circle cx="40" cy="49" r="2.2" fill="#F472B6"/>
+        <path d="M36 53 Q40 56 44 53" fill="none" stroke="#3B2F2F" stroke-width="1.5" stroke-linecap="round"/>
+      </g></svg>`,
+      owl: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <ellipse cx="40" cy="44" rx="22" ry="24" fill="url(#wc-blue)" stroke="#3B74A8" stroke-width="1.6"/>
+        <circle cx="32" cy="38" r="8" fill="#FFFDF9" stroke="#3B74A8" stroke-width="1.4"/>
+        <circle cx="48" cy="38" r="8" fill="#FFFDF9" stroke="#3B74A8" stroke-width="1.4"/>
+        <circle cx="32" cy="38" r="2.5" fill="#1E293B"/>
+        <circle cx="48" cy="38" r="2.5" fill="#1E293B"/>
+        <path d="M37 43 L43 43 L40 48 Z" fill="#F59E0B"/>
+        <ellipse cx="40" cy="56" rx="12" ry="8" fill="#E0F2FE"/>
+      </g></svg>`,
+      cat: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <path d="M21 34 L24 16 L36 27 Z" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.5"/>
+        <path d="M59 34 L56 16 L44 27 Z" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.5"/>
+        <ellipse cx="40" cy="45" rx="22" ry="19" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.6"/>
+        <circle cx="32" cy="42" r="2.3" fill="#3B2F2F"/>
+        <circle cx="48" cy="42" r="2.3" fill="#3B2F2F"/>
+        <ellipse cx="27" cy="47" rx="3.4" ry="1.9" fill="#F5A3C7" opacity="0.7"/>
+        <ellipse cx="53" cy="47" rx="3.4" ry="1.9" fill="#F5A3C7" opacity="0.7"/>
+        <circle cx="40" cy="47" r="2" fill="#E11D48"/>
+        <path d="M35 51 Q40 55 45 51" fill="none" stroke="#3B2F2F" stroke-width="1.5" stroke-linecap="round"/>
+      </g></svg>`,
+      bee: `<svg viewBox="0 0 80 80"><g filter="url(#wc-soft)">
+        <ellipse cx="30" cy="25" rx="9" ry="6" fill="#E0F2FE" stroke="#60A5FA" stroke-width="1.4"/>
+        <ellipse cx="50" cy="25" rx="9" ry="6" fill="#E0F2FE" stroke="#60A5FA" stroke-width="1.4"/>
+        <ellipse cx="40" cy="46" rx="21" ry="17" fill="#FDE68A" stroke="#B45309" stroke-width="1.6"/>
+        <path d="M25 38 Q40 41 55 38" fill="none" stroke="#451A03" stroke-width="3.2"/>
+        <path d="M23 48 Q40 51 57 48" fill="none" stroke="#451A03" stroke-width="3.2"/>
+        <circle cx="33" cy="43" r="2.2" fill="#1E293B"/>
+        <circle cx="47" cy="43" r="2.2" fill="#1E293B"/>
+        <path d="M37 47 Q40 50 43 47" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round"/>
+      </g></svg>`
+    };
+
+    // Hero Watercolor Storybook Art for Calistung & SD
+    const HERO_ART = {
+      blocksKid: `<svg viewBox="0 0 180 155"><g filter="url(#wc-soft)">
+        <!-- Floating Pastel Numbers -->
+        <text x="24" y="42" fill="#7CC4FA" stroke="#3B74A8" stroke-width="1.2" font-family="Nunito, sans-serif" font-size="24" font-weight="900">1</text>
+        <text x="152" y="34" fill="#F6B966" stroke="#B4692A" stroke-width="1.2" font-family="Nunito, sans-serif" font-size="22" font-weight="900">2</text>
+        <text x="156" y="72" fill="#6EE7B7" stroke="#1D7A5F" stroke-width="1.2" font-family="Nunito, sans-serif" font-size="22" font-weight="900">3</text>
+        <!-- ABC Blocks -->
+        <rect x="14" y="88" width="44" height="44" rx="10" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="1.8" transform="rotate(-7 36 110)"/>
+        <text x="36" y="118" text-anchor="middle" fill="#FFFDF9" stroke="#9D174D" stroke-width="1" font-family="Nunito, sans-serif" font-size="24" font-weight="900" transform="rotate(-7 36 110)">A</text>
+        <rect x="54" y="64" width="34" height="34" rx="8" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.6"/>
+        <text x="71" y="87" text-anchor="middle" fill="#FFFDF9" font-family="Nunito, sans-serif" font-size="18" font-weight="900">B</text>
+        <!-- Cute Kid Mascot -->
+        <circle cx="114" cy="54" r="24" fill="url(#wc-skin)" stroke="#9C6B4E" stroke-width="1.6"/>
+        <path d="M90 50 C90 30, 138 30, 138 50 C134 38, 122 36, 114 40 C106 36, 94 38, 90 50 Z" fill="#4A3728"/>
+        <circle cx="106" cy="54" r="2.4" fill="#2B2D42"/>
+        <circle cx="122" cy="54" r="2.4" fill="#2B2D42"/>
+        <ellipse cx="101" cy="59" rx="3.8" ry="2.1" fill="#F5A3C7" opacity="0.7"/>
+        <ellipse cx="127" cy="59" rx="3.8" ry="2.1" fill="#F5A3C7" opacity="0.7"/>
+        <path d="M109 62 Q114 67 119 62" fill="none" stroke="#8C4A32" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M94 82 Q114 76 134 82 L138 122 L90 122 Z" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.6"/>
+        <path d="M96 122 L132 122 L135 142 L93 142 Z" fill="url(#wc-blue)" stroke="#3B74A8" stroke-width="1.6"/>
+      </g></svg>`,
+      storybookAnimals: `<svg viewBox="0 0 180 155"><g filter="url(#wc-soft)">
+        <ellipse cx="90" cy="132" rx="70" ry="14" fill="#DFF5EC"/>
+        <g transform="translate(16, 44) scale(0.95)">${WC_MASCOTS.bunny}</g>
+        <g transform="translate(88, 48) scale(0.95)">${WC_MASCOTS.cat}</g>
+        <path d="M74 22 L77 29 L85 30 L79 35 L81 42 L74 38 L67 42 L69 35 L63 30 L71 29 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>
+        <path d="M135 16 L137 21 L143 22 L138 26 L140 31 L135 28 L130 31 L132 26 L127 22 L133 21 Z" fill="#FBCFE8" stroke="#DB2777" stroke-width="1.4"/>
+      </g></svg>`,
+      mathGarden: `<svg viewBox="0 0 180 155"><g filter="url(#wc-soft)">
+        <rect x="22" y="34" width="56" height="56" rx="14" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+        <text x="50" y="70" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="28" font-weight="900">×</text>
+        <rect x="98" y="24" width="56" height="56" rx="14" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.8"/>
+        <text x="126" y="60" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="28" font-weight="900">÷</text>
+        <g transform="translate(52, 74) scale(0.92)">${WC_MASCOTS.owl}</g>
+      </g></svg>`
+    };
+
+    // Item Watercolor Mini-Icons for Sound/Picture Cards
+    const ITEM_ART = {
+      apel: `<svg viewBox="0 0 60 60"><g filter="url(#wc-soft)"><circle cx="30" cy="34" r="17" fill="url(#wc-pink)" stroke="#BE185D" stroke-width="1.6"/><path d="M30 17 Q33 10 38 11" fill="none" stroke="#78350F" stroke-width="2"/><ellipse cx="36" cy="14" rx="5" ry="3" fill="#6EE7B7" stroke="#1D7A5F" stroke-width="1.2"/></g></svg>`,
+      ikan: `<svg viewBox="0 0 60 60"><g filter="url(#wc-soft)"><ellipse cx="28" cy="30" rx="16" ry="11" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="1.6"/><path d="M43 30 L53 21 L53 39 Z" fill="#7CC4FA" stroke="#1E60A8" stroke-width="1.5"/><circle cx="20" cy="28" r="2" fill="#1E293B"/></g></svg>`,
+      kucing: `<svg viewBox="0 0 60 60"><g transform="scale(0.75)">${WC_MASCOTS.cat}</g></svg>`,
+      bunga: `<svg viewBox="0 0 60 60"><g filter="url(#wc-soft)"><circle cx="30" cy="18" r="7" fill="#FBCFE8"/><circle cx="42" cy="28" r="7" fill="#FBCFE8"/><circle cx="37" cy="41" r="7" fill="#FBCFE8"/><circle cx="23" cy="41" r="7" fill="#FBCFE8"/><circle cx="18" cy="28" r="7" fill="#FBCFE8"/><circle cx="30" cy="30" r="7" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/></g></svg>`,
+      pantai: `<svg viewBox="0 0 60 60"><g filter="url(#wc-soft)"><circle cx="42" cy="18" r="7" fill="#FDE68A"/><path d="M8 38 Q30 30 52 38 L52 48 L8 48 Z" fill="#7CC4FA"/><path d="M8 44 Q30 39 52 44 L52 52 L8 52 Z" fill="#FDE68A"/></g></svg>`,
+      bintang: `<svg viewBox="0 0 60 60"><g filter="url(#wc-soft)"><path d="M30 10 L36 22 L49 24 L39 33 L42 46 L30 40 L18 46 L21 33 L11 24 L24 22 Z" fill="url(#wc-amber)" stroke="#B45309" stroke-width="1.5"/></g></svg>`
+    };
+
     const MODULES = [
       {
         id: "calistung-abjad-angka",
@@ -573,6 +985,7 @@
         elemen: "Huruf A–Z & Angka 1–20",
         durasi: "5 menit",
         theme: "theme-rose",
+        heroArt: HERO_ART.blocksKid,
         judul: "Mengenal Huruf Abjad A–Z dan Angka Dasar",
         ringkas: "Langkah paling awal mengenal bentuk dan bunyi 26 huruf abjad (A sampai Z) serta lambang angka 1 sampai 20.",
         paragraf: [
@@ -601,21 +1014,23 @@
           "Latih menyebutkan huruf dan angka secara acak agar tidak hanya hafal urutan lagu."
         ],
         visual: {
-          caption: "Pengenalan huruf vokal utama dan deret angka dasar 1 sampai 10.",
+          caption: "Kartu balok huruf watercolor dan deret angka dasar 1 sampai 10.",
           svg: `
-            <svg viewBox="0 0 600 140" role="img" aria-label="Kartu huruf A B C D E dan angka 1 sampai 10">
-              <rect x="24" y="20" width="96" height="46" rx="14" fill="#FCE7F3" stroke="#F472B6" stroke-width="2"/>
-              <text x="72" y="49" text-anchor="middle" fill="#BE185D" font-family="Nunito, sans-serif" font-size="20" font-weight="900">A a</text>
-              <rect x="136" y="20" width="96" height="46" rx="14" fill="#FFF6D6" stroke="#FBBF24" stroke-width="2"/>
-              <text x="184" y="49" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="20" font-weight="900">B b</text>
-              <rect x="248" y="20" width="96" height="46" rx="14" fill="#DFF5EC" stroke="#34D399" stroke-width="2"/>
-              <text x="296" y="49" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="20" font-weight="900">C c</text>
-              <rect x="360" y="20" width="96" height="46" rx="14" fill="#E2F0FF" stroke="#60A5FA" stroke-width="2"/>
-              <text x="408" y="49" text-anchor="middle" fill="#1E60A8" font-family="Nunito, sans-serif" font-size="20" font-weight="900">D d</text>
-              <rect x="472" y="20" width="104" height="46" rx="14" fill="#ECE8FF" stroke="#A78BFA" stroke-width="2"/>
-              <text x="524" y="49" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="20" font-weight="900">E e ... Z z</text>
-              <rect x="24" y="80" width="552" height="44" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-              <text x="300" y="108" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="18" font-weight="900">Angka:  1   ·   2   ·   3   ·   4   ·   5   ·   6   ·   7   ·   8   ·   9   ·   10</text>
+            <svg viewBox="0 0 600 148" role="img" aria-label="Kartu huruf A B C D E dan angka 1 sampai 10">
+              <g filter="url(#wc-soft)">
+                <rect x="24" y="18" width="96" height="52" rx="16" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="1.8"/>
+                <text x="72" y="51" text-anchor="middle" fill="#831843" font-family="Nunito, sans-serif" font-size="22" font-weight="900">A a</text>
+                <rect x="136" y="18" width="96" height="52" rx="16" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.8"/>
+                <text x="184" y="51" text-anchor="middle" fill="#78350F" font-family="Nunito, sans-serif" font-size="22" font-weight="900">B b</text>
+                <rect x="248" y="18" width="96" height="52" rx="16" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="296" y="51" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">C c</text>
+                <rect x="360" y="18" width="96" height="52" rx="16" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="1.8"/>
+                <text x="408" y="51" text-anchor="middle" fill="#1E3A8A" font-family="Nunito, sans-serif" font-size="22" font-weight="900">D d</text>
+                <rect x="472" y="18" width="104" height="52" rx="16" fill="#ECE8FF" stroke="#7C3AED" stroke-width="1.8"/>
+                <text x="524" y="51" text-anchor="middle" fill="#4C1D95" font-family="Nunito, sans-serif" font-size="20" font-weight="900">E e ... Z z</text>
+                <rect x="24" y="84" width="552" height="46" rx="16" fill="#FFFDF9" stroke="#D6CFC2" stroke-width="1.8"/>
+                <text x="300" y="113" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="18" font-weight="900">Angka:  1   ·   2   ·   3   ·   4   ·   5   ·   6   ·   7   ·   8   ·   9   ·   10</text>
+              </g>
             </svg>
           `
         },
@@ -627,12 +1042,36 @@
             "Coba tunjuk huruf 'b' pada kata 'bola' dan huruf 'd' pada kata 'dadu'."
           ]
         },
-        kuis: {
-          tanya: "Huruf setelah M dan N dalam urutan abjad adalah...",
-          opsi: ["L", "O", "P", "K"],
-          benar: 1,
-          bahas: "Urutan abjadnya adalah L, M, N, lalu huruf O."
-        }
+        kuisList: [
+          {
+            tanya: "Huruf setelah M dan N dalam urutan abjad adalah...",
+            opsi: ["L", "O", "P", "K"],
+            mascots: ["lion", "octopus", "penguin", "koala"],
+            benar: 1,
+            bahas: "Urutan abjadnya adalah L, M, N, lalu huruf O."
+          },
+          {
+            tanya: "Manakah huruf kecil yang berpasangan dengan huruf kapital 'B'?",
+            opsi: ["d", "p", "b", "q"],
+            mascots: ["bunny", "owl", "cat", "bee"],
+            benar: 2,
+            bahas: "Huruf kapital 'B' berpasangan dengan huruf kecil 'b' yang perutnya menghadap ke kanan."
+          },
+          {
+            tanya: "Angka yang terletak tepat di antara 14 dan 16 adalah...",
+            opsi: ["13", "15", "17", "12"],
+            mascots: ["penguin", "lion", "koala", "octopus"],
+            benar: 1,
+            bahas: "Urutan menghitungnya adalah 14, 15, lalu 16."
+          },
+          {
+            tanya: "Huruf paling akhir dalam urutan abjad A sampai Z adalah...",
+            opsi: ["X", "Y", "W", "Z"],
+            mascots: ["bee", "bunny", "owl", "cat"],
+            benar: 3,
+            bahas: "Abjad dimulai dari huruf A dan ditutup oleh huruf Z."
+          }
+        ]
       },
       {
         id: "calistung-aiueo-kata-mudah",
@@ -642,6 +1081,7 @@
         elemen: "Vokal & Kata Mudah",
         durasi: "6 menit",
         theme: "theme-butter",
+        heroArt: HERO_ART.storybookAnimals,
         judul: "Belajar a-i-u-e-o & Membaca Kata Mudah",
         ringkas: "Melatih bunyi vokal a, i, u, e, o pada setiap konsonan (ba-bi-bu-be-bo) lalu merangkainya menjadi kata dua suku kata yang mudah.",
         paragraf: [
@@ -669,23 +1109,25 @@
           caption: "Pola pembentukan suku kata dari konsonan + huruf vokal a, i, u, e, o.",
           svg: `
             <svg viewBox="0 0 600 140" role="img" aria-label="Pola huruf b bertemu a i u e o">
-              <circle cx="95" cy="70" r="36" fill="#FFF6D6" stroke="#F59E0B" stroke-width="2.5"/>
-              <text x="95" y="79" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="28" font-weight="900">b +</text>
-              <rect x="175" y="24" width="72" height="92" rx="16" fill="#FCE7F3" stroke="#F472B6" stroke-width="2"/>
-              <text x="211" y="56" text-anchor="middle" fill="#BE185D" font-family="Nunito, sans-serif" font-size="16" font-weight="800">a</text>
-              <text x="211" y="92" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">ba</text>
-              <rect x="259" y="24" width="72" height="92" rx="16" fill="#DFF5EC" stroke="#34D399" stroke-width="2"/>
-              <text x="295" y="56" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="16" font-weight="800">i</text>
-              <text x="295" y="92" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bi</text>
-              <rect x="343" y="24" width="72" height="92" rx="16" fill="#E2F0FF" stroke="#60A5FA" stroke-width="2"/>
-              <text x="379" y="56" text-anchor="middle" fill="#1E60A8" font-family="Nunito, sans-serif" font-size="16" font-weight="800">u</text>
-              <text x="379" y="92" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bu</text>
-              <rect x="427" y="24" width="72" height="92" rx="16" fill="#ECE8FF" stroke="#A78BFA" stroke-width="2"/>
-              <text x="463" y="56" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="16" font-weight="800">e</text>
-              <text x="463" y="92" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">be</text>
-              <rect x="511" y="24" width="72" height="92" rx="16" fill="#FFE8DC" stroke="#FB923C" stroke-width="2"/>
-              <text x="547" y="56" text-anchor="middle" fill="#C2592B" font-family="Nunito, sans-serif" font-size="16" font-weight="800">o</text>
-              <text x="547" y="92" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bo</text>
+              <g filter="url(#wc-soft)">
+                <circle cx="95" cy="70" r="36" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="2"/>
+                <text x="95" y="79" text-anchor="middle" fill="#78350F" font-family="Nunito, sans-serif" font-size="28" font-weight="900">b +</text>
+                <rect x="175" y="24" width="72" height="92" rx="18" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="1.8"/>
+                <text x="211" y="56" text-anchor="middle" fill="#831843" font-family="Nunito, sans-serif" font-size="16" font-weight="800">a</text>
+                <text x="211" y="92" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="22" font-weight="900">ba</text>
+                <rect x="259" y="24" width="72" height="92" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="295" y="56" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="16" font-weight="800">i</text>
+                <text x="295" y="92" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bi</text>
+                <rect x="343" y="24" width="72" height="92" rx="18" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="1.8"/>
+                <text x="379" y="56" text-anchor="middle" fill="#1E3A8A" font-family="Nunito, sans-serif" font-size="16" font-weight="800">u</text>
+                <text x="379" y="92" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bu</text>
+                <rect x="427" y="24" width="72" height="92" rx="18" fill="#ECE8FF" stroke="#7C3AED" stroke-width="1.8"/>
+                <text x="463" y="56" text-anchor="middle" fill="#4C1D95" font-family="Nunito, sans-serif" font-size="16" font-weight="800">e</text>
+                <text x="463" y="92" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="22" font-weight="900">be</text>
+                <rect x="511" y="24" width="72" height="92" rx="18" fill="#FFE8DC" stroke="#C2592B" stroke-width="1.8"/>
+                <text x="547" y="56" text-anchor="middle" fill="#9A3412" font-family="Nunito, sans-serif" font-size="16" font-weight="800">o</text>
+                <text x="547" y="92" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bo</text>
+              </g>
             </svg>
           `
         },
@@ -697,12 +1139,36 @@
             "Gabungkan tanpa jeda panjang menjadi kata 'sapi'."
           ]
         },
-        kuis: {
-          tanya: "Huruf 'k' jika bertemu dengan huruf vokal 'u' dibaca...",
-          opsi: ["ka", "ki", "ku", "ko"],
-          benar: 2,
-          bahas: "Konsonan 'k' yang diikuti huruf vokal 'u' dibaca 'ku'."
-        }
+        kuisList: [
+          {
+            tanya: "Huruf 'k' jika bertemu dengan huruf vokal 'u' dibaca...",
+            opsi: ["ka", "ki", "ku", "ko"],
+            mascots: ["cat", "bunny", "lion", "owl"],
+            benar: 2,
+            bahas: "Konsonan 'k' yang diikuti huruf vokal 'u' dibaca 'ku'."
+          },
+          {
+            tanya: "Suku kata 'bu' digabung dengan 'ku' membentuk kata...",
+            opsi: ["baju", "buku", "batu", "biru"],
+            mascots: ["koala", "penguin", "bee", "octopus"],
+            benar: 1,
+            bahas: "bu + ku dibaca menyatu menjadi 'buku'."
+          },
+          {
+            tanya: "Manakah yang termasuk lima huruf vokal (huruf hidup)?",
+            opsi: ["b, c, d, f, g", "a, i, u, e, o", "m, n, p, r, s", "k, l, t, w, y"],
+            mascots: ["lion", "bunny", "cat", "koala"],
+            benar: 1,
+            bahas: "Lima huruf vokal dalam abjad adalah a, i, u, e, dan o."
+          },
+          {
+            tanya: "Kata 'roti' terdiri dari gabungan suku kata...",
+            opsi: ["ra - ti", "ro - ta", "ro - ti", "ri - to"],
+            mascots: ["owl", "bee", "octopus", "penguin"],
+            benar: 2,
+            bahas: "Kata 'roti' berasal dari suku kata 'ro' dan 'ti'."
+          }
+        ]
       },
       {
         id: "calistung-akhiran-konsonan",
@@ -712,6 +1178,7 @@
         elemen: "Akhiran Huruf Mati (b, c, d, h, k, l, m, n, p, r, s, t)",
         durasi: "7 menit",
         theme: "theme-peach",
+        heroArt: HERO_ART.storybookAnimals,
         judul: "Membaca Kata Berakhiran Huruf Mati (b, d, k, l, m, n, r, s, t)",
         ringkas: "Berlatih membaca kata yang ditutup oleh huruf konsonan di akhir suku kata seperti i-kan, a-pel, ru-mah, dan mo-bil.",
         paragraf: [
@@ -720,18 +1187,16 @@
         ],
         kartuInteraktif: {
           judul: "Klik Kata Berakhiran Konsonan untuk Mendengar Bunyi Akhirnya",
-          petunjuk: "Perhatikan huruf mati berwarna tebal di ujung kata",
+          petunjuk: "Perhatikan huruf mati penutup di ujung kata",
           items: [
-            { teks: "i - kan", info: "Akhiran huruf -n", suara: "i, kan, ikan" },
+            { teks: "i - kan", info: "Akhiran huruf -n", suara: "i, kan, ikan", art: ITEM_ART.ikan },
+            { teks: "a - pel", info: "Akhiran huruf -l", suara: "a, pel, apel", art: ITEM_ART.apel },
             { teks: "a - dik", info: "Akhiran huruf -k", suara: "a, dik, adik" },
-            { teks: "a - pel", info: "Akhiran huruf -l", suara: "a, pel, apel" },
             { teks: "a - yam", info: "Akhiran huruf -m", suara: "a, yam, ayam" },
             { teks: "pa - sar", info: "Akhiran huruf -r", suara: "pa, sar, pasar" },
             { teks: "ge - las", info: "Akhiran huruf -s", suara: "ge, las, gelas" },
             { teks: "se - mut", info: "Akhiran huruf -t", suara: "se, mut, semut" },
-            { teks: "ga - jah", info: "Akhiran huruf -h", suara: "ga, jah, gajah" },
-            { teks: "ja - wab", info: "Akhiran huruf -b", suara: "ja, wab, jawab" },
-            { teks: "mu - rid", info: "Akhiran huruf -d", suara: "mu, rid, murid" }
+            { teks: "ga - jah", info: "Akhiran huruf -h", suara: "ga, jah, gajah" }
           ]
         },
         poin: [
@@ -743,18 +1208,20 @@
           caption: "Cara menyambung suku kata depan dengan huruf mati penutup di akhir kata.",
           svg: `
             <svg viewBox="0 0 600 135" role="img" aria-label="Ilustrasi kata i-kan dan mo-bil">
-              <rect x="28" y="25" width="90" height="66" rx="16" fill="#E2F0FF" stroke="#60A5FA" stroke-width="2"/>
-              <text x="73" y="65" text-anchor="middle" fill="#1E60A8" font-family="Nunito, sans-serif" font-size="24" font-weight="900">mo</text>
-              <text x="135" y="65" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">+</text>
-              <rect x="152" y="25" width="90" height="66" rx="16" fill="#FFF6D6" stroke="#FBBF24" stroke-width="2"/>
-              <text x="197" y="65" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="24" font-weight="900">bi</text>
-              <text x="259" y="65" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">+</text>
-              <rect x="276" y="25" width="76" height="66" rx="16" fill="#FCE7F3" stroke="#F472B6" stroke-width="2.5"/>
-              <text x="314" y="65" text-anchor="middle" fill="#BE185D" font-family="Nunito, sans-serif" font-size="24" font-weight="900">l</text>
-              <text x="376" y="65" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">=</text>
-              <rect x="400" y="25" width="170" height="66" rx="16" fill="#DFF5EC" stroke="#34D399" stroke-width="2.5"/>
-              <text x="485" y="65" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="24" font-weight="900">mobil</text>
-              <text x="300" y="115" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Huruf 'l' di ujung menutup bunyi suku kata 'bi' menjadi 'bil'</text>
+              <g filter="url(#wc-soft)">
+                <rect x="28" y="25" width="90" height="66" rx="18" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="1.8"/>
+                <text x="73" y="65" text-anchor="middle" fill="#1E3A8A" font-family="Nunito, sans-serif" font-size="24" font-weight="900">mo</text>
+                <text x="135" y="65" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">+</text>
+                <rect x="152" y="25" width="90" height="66" rx="18" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.8"/>
+                <text x="197" y="65" text-anchor="middle" fill="#78350F" font-family="Nunito, sans-serif" font-size="24" font-weight="900">bi</text>
+                <text x="259" y="65" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">+</text>
+                <rect x="276" y="25" width="76" height="66" rx="18" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="2"/>
+                <text x="314" y="65" text-anchor="middle" fill="#831843" font-family="Nunito, sans-serif" font-size="24" font-weight="900">l</text>
+                <text x="376" y="65" text-anchor="middle" fill="#64748B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">=</text>
+                <rect x="400" y="25" width="170" height="66" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="2"/>
+                <text x="485" y="65" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="24" font-weight="900">mobil</text>
+                <text x="300" y="115" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">Huruf 'l' di ujung menutup bunyi suku kata 'bi' menjadi 'bil'</text>
+              </g>
             </svg>
           `
         },
@@ -766,12 +1233,36 @@
             "Gabungkan keduanya sehingga terbaca 'balon'."
           ]
         },
-        kuis: {
-          tanya: "Kata 'ke-las' diakhiri oleh bunyi huruf mati...",
-          opsi: ["l", "a", "s", "k"],
-          benar: 2,
-          bahas: "Suku kata kedua 'las' ditutup oleh huruf konsonan 's' di bagian paling akhir."
-        }
+        kuisList: [
+          {
+            tanya: "Kata 'ke-las' diakhiri oleh bunyi huruf mati...",
+            opsi: ["l", "a", "s", "k"],
+            mascots: ["penguin", "lion", "bunny", "koala"],
+            benar: 2,
+            bahas: "Suku kata kedua 'las' ditutup oleh huruf konsonan 's' di bagian paling akhir."
+          },
+          {
+            tanya: "Manakah kata yang diakhiri huruf konsonan '-m'?",
+            opsi: ["i - kan", "a - yam", "a - pel", "o - bat"],
+            mascots: ["octopus", "cat", "owl", "bee"],
+            benar: 1,
+            bahas: "Kata 'ayam' ditutup oleh huruf konsonan 'm' di bagian akhir."
+          },
+          {
+            tanya: "Huruf mati penutup pada kata 'ga-jah' adalah...",
+            opsi: ["g", "j", "a", "h"],
+            mascots: ["koala", "lion", "penguin", "bunny"],
+            benar: 3,
+            bahas: "Suku kata 'jah' ditutup dengan bunyi huruf 'h'."
+          },
+          {
+            tanya: "Suku kata 'te' + 'lur' dibaca menjadi...",
+            opsi: ["telur", "terung", "teman", "tebal"],
+            mascots: ["bee", "cat", "octopus", "owl"],
+            benar: 0,
+            bahas: "Gabungan 'te' dan 'lur' membentuk kata 'telur'."
+          }
+        ]
       },
       {
         id: "calistung-ng-ny",
@@ -781,6 +1272,7 @@
         elemen: "Bunyi Sengau ng & ny",
         durasi: "6 menit",
         theme: "theme-lavender",
+        heroArt: HERO_ART.storybookAnimals,
         judul: "Membaca Kata dengan Gabungan Huruf 'ng' dan 'ny'",
         ringkas: "Mengenali bunyi sengau 'ng' (nga-ngi-ngu-nge-ngo) dan 'ny' (nya-nyi-nyu-nye-nyo) yang dibaca menyatu sebagai satu bunyi.",
         paragraf: [
@@ -791,10 +1283,10 @@
           judul: "Klik Kartu 'ng' dan 'ny' untuk Mendengar Pelafalannya",
           petunjuk: "Dengarkan perbedaan bunyi sengau ng dan ny",
           items: [
+            { teks: "bu - nga", info: "ng di tengah kata", suara: "bu, nga, bunga", art: ITEM_ART.bunga },
+            { teks: "ku - cing", info: "ng di akhir kata", suara: "ku, cing, kucing", art: ITEM_ART.kucing },
             { teks: "nga ngi ngu nge ngo", info: "Bunyi dasar ng", suara: "nga, ngi, ngu, nge, ngo" },
             { teks: "nya nyi nyu nye nyo", info: "Bunyi dasar ny", suara: "nya, nyi, nyu, nye, nyo" },
-            { teks: "bu - nga", info: "ng di tengah kata", suara: "bu, nga, bunga" },
-            { teks: "ku - cing", info: "ng di akhir kata", suara: "ku, cing, kucing" },
             { teks: "pi - sang", info: "ng di akhir kata", suara: "pi, sang, pisang" },
             { teks: "nya - muk", info: "ny di awal kata", suara: "nya, muk, nyamuk" },
             { teks: "pe - nyu", info: "ny di tengah kata", suara: "pe, nyu, penyu" },
@@ -810,15 +1302,17 @@
           caption: "Pemenggalan suku kata yang tepat untuk bunyi 'ng' dan 'ny'.",
           svg: `
             <svg viewBox="0 0 600 135" role="img" aria-label="Contoh kata bunga, kucing, dan nyamuk">
-              <rect x="24" y="24" width="170" height="76" rx="16" fill="#ECE8FF" stroke="#A78BFA" stroke-width="2.2"/>
-              <text x="109" y="57" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bu - nga</text>
-              <text x="109" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">'ng' menyatu di 'nga'</text>
-              <rect x="215" y="24" width="170" height="76" rx="16" fill="#DFF5EC" stroke="#34D399" stroke-width="2.2"/>
-              <text x="300" y="57" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="22" font-weight="900">ku - cing</text>
-              <text x="300" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">'ng' menutup di akhir</text>
-              <rect x="406" y="24" width="170" height="76" rx="16" fill="#FCE7F3" stroke="#F472B6" stroke-width="2.2"/>
-              <text x="491" y="57" text-anchor="middle" fill="#BE185D" font-family="Nunito, sans-serif" font-size="22" font-weight="900">nya - muk</text>
-              <text x="491" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">'ny' menyatu di 'nya'</text>
+              <g filter="url(#wc-soft)">
+                <rect x="24" y="24" width="170" height="76" rx="18" fill="#ECE8FF" stroke="#7C3AED" stroke-width="1.8"/>
+                <text x="109" y="57" text-anchor="middle" fill="#4C1D95" font-family="Nunito, sans-serif" font-size="22" font-weight="900">bu - nga</text>
+                <text x="109" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">'ng' menyatu di 'nga'</text>
+                <rect x="215" y="24" width="170" height="76" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="300" y="57" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">ku - cing</text>
+                <text x="300" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">'ng' menutup di akhir</text>
+                <rect x="406" y="24" width="170" height="76" rx="18" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="1.8"/>
+                <text x="491" y="57" text-anchor="middle" fill="#831843" font-family="Nunito, sans-serif" font-size="22" font-weight="900">nya - muk</text>
+                <text x="491" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">'ny' menyatu di 'nya'</text>
+              </g>
             </svg>
           `
         },
@@ -830,12 +1324,36 @@
             "Ucapkan lancar menjadi 'payung' dan 'penyu'."
           ]
         },
-        kuis: {
-          tanya: "Manakah pemenggalan suku kata yang benar untuk kata 'singa'?",
-          opsi: ["sin - ga", "si - nga", "s - inga", "sing - a"],
-          benar: 1,
-          bahas: "Gabungan konsonan 'ng' merupakan satu bunyi konsonan sehingga dipenggal menjadi 'si - nga'."
-        }
+        kuisList: [
+          {
+            tanya: "Manakah pemenggalan suku kata yang benar untuk kata 'singa'?",
+            opsi: ["sin - ga", "si - nga", "s - inga", "sing - a"],
+            mascots: ["lion", "cat", "koala", "penguin"],
+            benar: 1,
+            bahas: "Gabungan konsonan 'ng' merupakan satu bunyi konsonan sehingga dipenggal menjadi 'si - nga'."
+          },
+          {
+            tanya: "Kata manakah yang mengandung bunyi 'ny'?",
+            opsi: ["payung", "kucing", "penyu", "pisang"],
+            mascots: ["octopus", "bunny", "owl", "bee"],
+            benar: 2,
+            bahas: "Kata 'penyu' (pe-nyu) memiliki gabungan huruf 'ny'."
+          },
+          {
+            tanya: "Pemenggalan yang tepat untuk kata 'menyanyi' adalah...",
+            opsi: ["men - yan - yi", "me - nya - nyi", "me - nyan - yi", "men - ya - nyi"],
+            mascots: ["bunny", "bee", "lion", "octopus"],
+            benar: 1,
+            bahas: "Setiap bunyi 'ny' melebur dengan vokal di depannya sehingga menjadi 'me - nya - nyi'."
+          },
+          {
+            tanya: "Gabungan huruf 'ng' pada kata 'burung' terletak di bagian...",
+            opsi: ["awal kata", "tengah kata", "akhir kata", "tidak ada"],
+            mascots: ["owl", "koala", "cat", "penguin"],
+            benar: 2,
+            bahas: "Pada kata 'bu-rung', huruf 'ng' menutup di akhir kata."
+          }
+        ]
       },
       {
         id: "calistung-kh-sy-diftong",
@@ -845,6 +1363,7 @@
         elemen: "Huruf Rangkap kh, sy & Vokal ai, au, oi",
         durasi: "6 menit",
         theme: "theme-rose",
+        heroArt: HERO_ART.storybookAnimals,
         judul: "Mengenal Gabungan 'kh', 'sy' dan Diftong (ai, au, oi)",
         ringkas: "Jembatan membaca lancar dengan mengenali bunyi konsonan rangkap kh, sy serta vokal ganda ai, au, dan oi dalam kata sehari-hari.",
         paragraf: [
@@ -855,11 +1374,11 @@
           judul: "Klik Kartu kh, sy, dan Diftong untuk Mendengar Pelafalannya",
           petunjuk: "Perhatikan bunyi menyatu pada tiap suku kata",
           items: [
+            { teks: "pan - tai", info: "Diftong -ai (bukan pan-ta-i)", suara: "pan, tai, pantai", art: ITEM_ART.pantai },
             { teks: "a - khir", info: "Gabungan kh: kha-khi-khu-khe-kho", suara: "a, khir, akhir" },
             { teks: "khu - sus", info: "kh di awal kata", suara: "khu, sus, khusus" },
             { teks: "syu - kur", info: "Gabungan sy: sya-syi-syu-sye-syo", suara: "syu, kur, syukur" },
             { teks: "a - syik", info: "sy di tengah kata", suara: "a, syik, asyik" },
-            { teks: "pan - tai", info: "Diftong -ai (bukan pan-ta-i)", suara: "pan, tai, pantai" },
             { teks: "ker - bau", info: "Diftong -au (bukan ker-ba-u)", suara: "ker, bau, kerbau" },
             { teks: "pu - lau", info: "Diftong -au di akhir kata", suara: "pu, lau, pulau" },
             { teks: "se - poi", info: "Diftong -oi di akhir kata", suara: "se, poi, sepoi" }
@@ -874,18 +1393,20 @@
           caption: "Pemenggalan suku kata yang tepat untuk kh, sy, dan vokal ganda (diftong).",
           svg: `
             <svg viewBox="0 0 600 135" role="img" aria-label="Ilustrasi kata akhir, syukur, pantai, dan kerbau">
-              <rect x="20" y="24" width="130" height="76" rx="16" fill="#FCE7F3" stroke="#F472B6" stroke-width="2.2"/>
-              <text x="85" y="57" text-anchor="middle" fill="#BE185D" font-family="Nunito, sans-serif" font-size="20" font-weight="900">a - khir</text>
-              <text x="85" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">'kh' menyatu</text>
-              <rect x="164" y="24" width="130" height="76" rx="16" fill="#ECE8FF" stroke="#A78BFA" stroke-width="2.2"/>
-              <text x="229" y="57" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="20" font-weight="900">syu - kur</text>
-              <text x="229" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">'sy' menyatu</text>
-              <rect x="308" y="24" width="130" height="76" rx="16" fill="#FFF6D6" stroke="#FBBF24" stroke-width="2.2"/>
-              <text x="373" y="57" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="20" font-weight="900">pan - tai</text>
-              <text x="373" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Diftong -ai</text>
-              <rect x="452" y="24" width="130" height="76" rx="16" fill="#DFF5EC" stroke="#34D399" stroke-width="2.2"/>
-              <text x="517" y="57" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="20" font-weight="900">ker - bau</text>
-              <text x="517" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Diftong -au</text>
+              <g filter="url(#wc-soft)">
+                <rect x="20" y="24" width="130" height="76" rx="18" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="1.8"/>
+                <text x="85" y="57" text-anchor="middle" fill="#831843" font-family="Nunito, sans-serif" font-size="20" font-weight="900">a - khir</text>
+                <text x="85" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">'kh' menyatu</text>
+                <rect x="164" y="24" width="130" height="76" rx="18" fill="#ECE8FF" stroke="#7C3AED" stroke-width="1.8"/>
+                <text x="229" y="57" text-anchor="middle" fill="#4C1D95" font-family="Nunito, sans-serif" font-size="20" font-weight="900">syu - kur</text>
+                <text x="229" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">'sy' menyatu</text>
+                <rect x="308" y="24" width="130" height="76" rx="18" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.8"/>
+                <text x="373" y="57" text-anchor="middle" fill="#78350F" font-family="Nunito, sans-serif" font-size="20" font-weight="900">pan - tai</text>
+                <text x="373" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Diftong -ai</text>
+                <rect x="452" y="24" width="130" height="76" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="517" y="57" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="20" font-weight="900">ker - bau</text>
+                <text x="517" y="81" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Diftong -au</text>
+              </g>
             </svg>
           `
         },
@@ -897,12 +1418,36 @@
             "Ucapkan lancar menjadi 'pulau' dan 'asyik'."
           ]
         },
-        kuis: {
-          tanya: "Manakah pemenggalan suku kata yang benar untuk kata 'pantai'?",
-          opsi: ["pan - ta - i", "pa - ntai", "pan - tai", "p - an - tai"],
-          benar: 2,
-          bahas: "Huruf vokal ganda 'ai' merupakan diftong yang dibaca menyatu dalam satu suku kata sehingga dipenggal menjadi 'pan - tai'."
-        }
+        kuisList: [
+          {
+            tanya: "Manakah pemenggalan suku kata yang benar untuk kata 'pantai'?",
+            opsi: ["pan - ta - i", "pa - ntai", "pan - tai", "p - an - tai"],
+            mascots: ["octopus", "penguin", "lion", "bunny"],
+            benar: 2,
+            bahas: "Huruf vokal ganda 'ai' merupakan diftong yang dibaca menyatu dalam satu suku kata sehingga dipenggal menjadi 'pan - tai'."
+          },
+          {
+            tanya: "Kata yang menggunakan gabungan huruf 'sy' adalah...",
+            opsi: ["khusus", "syukur", "akhir", "pulau"],
+            mascots: ["koala", "owl", "cat", "bee"],
+            benar: 1,
+            bahas: "Kata 'syukur' (syu-kur) diawali dengan gabungan konsonan 'sy'."
+          },
+          {
+            tanya: "Diftong '-au' terdapat pada kata...",
+            opsi: ["kerbau", "pantai", "sepoi", "akhir"],
+            mascots: ["cat", "lion", "octopus", "penguin"],
+            benar: 0,
+            bahas: "Kata 'kerbau' (ker-bau) memiliki vokal ganda diftong '-au' di akhir."
+          },
+          {
+            tanya: "Bagaimana cara memenggal kata 'khusus' dengan benar?",
+            opsi: ["k - hu - sus", "khu - sus", "khus - us", "khu - su - s"],
+            mascots: ["bunny", "koala", "bee", "owl"],
+            benar: 1,
+            bahas: "Gabungan 'kh' dibaca menyatu sehingga dipenggal menjadi 'khu - sus'."
+          }
+        ]
       },
       {
         id: "calistung-kalimat-tanda-baca",
@@ -912,6 +1457,7 @@
         elemen: "Intonasi Tanda Baca & Pemahaman",
         durasi: "7 menit",
         theme: "theme-butter",
+        heroArt: HERO_ART.storybookAnimals,
         judul: "Jembatan Membaca: Kalimat Pendek & Tanda Baca Dasar",
         ringkas: "Melatih kelancaran membaca kalimat utuh dengan jeda tanda koma (,), titik (.), dan tanda tanya (?) serta memahami isi bacaan.",
         paragraf: [
@@ -937,15 +1483,17 @@
           caption: "Panduan nada suara untuk tiga tanda baca utama saat membaca kalimat.",
           svg: `
             <svg viewBox="0 0 600 135" role="img" aria-label="Tanda baca titik, koma, dan tanda tanya">
-              <rect x="24" y="24" width="170" height="78" rx="16" fill="#E2F0FF" stroke="#60A5FA" stroke-width="2.2"/>
-              <text x="109" y="56" text-anchor="middle" fill="#1E60A8" font-family="Nunito, sans-serif" font-size="22" font-weight="900">Tanda Koma ( , )</text>
-              <text x="109" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Jeda napas sebentar</text>
-              <rect x="215" y="24" width="170" height="78" rx="16" fill="#DFF5EC" stroke="#34D399" stroke-width="2.2"/>
-              <text x="300" y="56" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="22" font-weight="900">Tanda Titik ( . )</text>
-              <text x="300" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Berhenti penuh, nada turun</text>
-              <rect x="406" y="24" width="170" height="78" rx="16" fill="#FFF6D6" stroke="#FBBF24" stroke-width="2.2"/>
-              <text x="491" y="56" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="22" font-weight="900">Tanda Tanya ( ? )</text>
-              <text x="491" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Nada naik di akhir kalimat</text>
+              <g filter="url(#wc-soft)">
+                <rect x="24" y="24" width="170" height="78" rx="18" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="1.8"/>
+                <text x="109" y="56" text-anchor="middle" fill="#1E3A8A" font-family="Nunito, sans-serif" font-size="22" font-weight="900">Tanda Koma ( , )</text>
+                <text x="109" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Jeda napas sebentar</text>
+                <rect x="215" y="24" width="170" height="78" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="300" y="56" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">Tanda Titik ( . )</text>
+                <text x="300" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Berhenti penuh, nada turun</text>
+                <rect x="406" y="24" width="170" height="78" rx="18" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.8"/>
+                <text x="491" y="56" text-anchor="middle" fill="#78350F" font-family="Nunito, sans-serif" font-size="22" font-weight="900">Tanda Tanya ( ? )</text>
+                <text x="491" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Nada naik di akhir kalimat</text>
+              </g>
             </svg>
           `
         },
@@ -957,21 +1505,46 @@
             "Dari kalimat pertama diketahui bahwa yang pergi ke pasar adalah Dina dan Ibu."
           ]
         },
-        kuis: {
-          tanya: "Tanda baca yang digunakan di akhir kalimat pertanyaan seperti 'Di mana rumah Beni...' adalah...",
-          opsi: ["Tanda titik (.)", "Tanda koma (,)", "Tanda tanya (?)", "Tanda hubung (-)"],
-          benar: 2,
-          bahas: "Kalimat pertanyaan selalu diakhiri dengan tanda tanya (?) dan dibaca dengan intonasi naik."
-        }
+        kuisList: [
+          {
+            tanya: "Tanda baca yang digunakan di akhir kalimat pertanyaan seperti 'Di mana rumah Beni...' adalah...",
+            opsi: ["Tanda titik (.)", "Tanda koma (,)", "Tanda tanya (?)", "Tanda hubung (-)"],
+            mascots: ["penguin", "koala", "owl", "cat"],
+            benar: 2,
+            bahas: "Kalimat pertanyaan selalu diakhiri dengan tanda tanya (?) dan dibaca dengan intonasi naik."
+          },
+          {
+            tanya: "Saat bertemu tanda koma (,) di tengah kalimat, pembaca sebaiknya...",
+            opsi: ["berhenti sangat lama", "berhenti sebentar lalu lanjut", "berteriak keras", "mengulang dari awal"],
+            mascots: ["bunny", "lion", "bee", "octopus"],
+            benar: 1,
+            bahas: "Tanda koma berfungsi memberi jeda napas sebentar sebelum melanjutkan bagian kalimat berikutnya."
+          },
+          {
+            tanya: "'Budi bermain bola di lapangan.' Kata tanya yang tepat untuk jawaban 'di lapangan' adalah...",
+            opsi: ["Siapa", "Kapan", "Di mana", "Berapa"],
+            mascots: ["lion", "penguin", "bunny", "koala"],
+            benar: 2,
+            bahas: "Kata tanya 'Di mana' digunakan untuk menanyakan tempat kejadian."
+          },
+          {
+            tanya: "Kalimat berita seperti 'Siti menyiram bunga melati' diakhiri dengan...",
+            opsi: ["tanda tanya (?)", "tanda titik (.)", "tanda koma (,)", "tanda petik"],
+            mascots: ["cat", "bee", "octopus", "owl"],
+            benar: 1,
+            bahas: "Kalimat pernyataan atau berita selalu ditutup oleh tanda titik (.)."
+          }
+        ]
       },
       {
         id: "calistung-menulis",
         jenjang: "CALISTUNG",
-        kelas: "Calistung · Tahap 10",
+        kelas: "Calistung · Tahap 7",
         mapel: "Menulis Permulaan",
         elemen: "Huruf Kapital, Spasi & Kalimat Sederhana",
         durasi: "5 menit",
         theme: "theme-mint",
+        heroArt: HERO_ART.blocksKid,
         judul: "Menulis Rapi: Arah Goresan, Huruf Kapital & Spasi",
         ringkas: "Melatih arah tarikan garis huruf yang benar, penggunaan huruf kapital di awal kalimat, dan jarak spasi antar kata.",
         paragraf: [
@@ -1000,7 +1573,7 @@
               <line x1="40" y1="32" x2="560" y2="32" stroke="#CBD5E1" stroke-width="1.5"/>
               <line x1="40" y1="64" x2="560" y2="64" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="6 5"/>
               <line x1="40" y1="96" x2="560" y2="96" stroke="#F472B6" stroke-width="2"/>
-              <text x="65" y="93" fill="#1E293B" font-family="Nunito, sans-serif" font-size="54" font-weight="800">Bola baru</text>
+              <text x="65" y="93" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="54" font-weight="800">Bola baru</text>
               <rect x="195" y="42" width="26" height="52" rx="6" fill="rgba(251, 191, 36, 0.35)" stroke="#F59E0B" stroke-dasharray="3 3"/>
               <text x="208" y="122" text-anchor="middle" fill="#9A6700" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Spasi 1 jari</text>
             </svg>
@@ -1014,12 +1587,36 @@
             "Hasil penulisan yang rapi adalah: 'Rani makan pisang'."
           ]
         },
-        kuis: {
-          tanya: "Manakah penulisan kalimat di bawah ini yang paling rapi dan tepat?",
-          opsi: ["budibeli buku", "Budi beli buku", "budi BeliBuku", "BudiBelibuku"],
-          benar: 1,
-          bahas: "'Budi beli buku' diawali huruf kapital pada nama orang dan memiliki spasi di antara tiap kata."
-        }
+        kuisList: [
+          {
+            tanya: "Manakah penulisan kalimat di bawah ini yang paling rapi dan tepat?",
+            opsi: ["budibeli buku", "Budi beli buku", "budi BeliBuku", "BudiBelibuku"],
+            mascots: ["koala", "lion", "penguin", "octopus"],
+            benar: 1,
+            bahas: "'Budi beli buku' diawali huruf kapital pada nama orang dan memiliki spasi di antara tiap kata."
+          },
+          {
+            tanya: "Huruf pertama pada nama orang seperti 'siti' seharusnya ditulis...",
+            opsi: ["siti", "Siti", "sIti", "sitI"],
+            mascots: ["bunny", "cat", "bee", "owl"],
+            benar: 1,
+            bahas: "Nama orang selalu diawali huruf kapital sehingga ditulis 'Siti'."
+          },
+          {
+            tanya: "Jarak pemisah di antara dua kata saat menulis kalimat disebut...",
+            opsi: ["titik", "spasi", "koma", "garis"],
+            mascots: ["owl", "bee", "cat", "bunny"],
+            benar: 1,
+            bahas: "Spasi memberi jarak antar kata agar tulisan mudah dibaca."
+          },
+          {
+            tanya: "Arah tarikan garis tegak yang benar saat menulis huruf 'l' atau 't' adalah...",
+            opsi: ["dari bawah ke atas", "dari atas ke bawah", "dari kanan ke kiri", "melingkar acak"],
+            mascots: ["lion", "koala", "octopus", "penguin"],
+            benar: 1,
+            bahas: "Menarik garis dari atas ke bawah membuat tinggi huruf lebih rapi dan sejajar."
+          }
+        ]
       },
       {
         id: "calistung-tambah-kurang",
@@ -1029,6 +1626,7 @@
         elemen: "Penjumlahan & Pengurangan",
         durasi: "6 menit",
         theme: "theme-blue",
+        heroArt: HERO_ART.mathGarden,
         judul: "Berhitung Dasar: Penjumlahan (+) dan Pengurangan (-)",
         ringkas: "Belajar menambah dengan teknik hitung maju dan mengurangi dengan teknik hitung mundur serta susun pendek.",
         paragraf: [
@@ -1054,12 +1652,14 @@
           caption: "Perbandingan hitung maju pada penjumlahan dan hitung mundur pada pengurangan.",
           svg: `
             <svg viewBox="0 0 600 135" role="img" aria-label="Ilustrasi penjumlahan dan pengurangan">
-              <rect x="24" y="22" width="262" height="84" rx="18" fill="#DFF5EC" stroke="#34D399" stroke-width="2.2"/>
-              <text x="155" y="50" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="14" font-weight="900">TAMBAH (+) = Hitung Maju</text>
-              <text x="155" y="78" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="20" font-weight="900">8 + 3 → 9, 10, 11</text>
-              <rect x="314" y="22" width="262" height="84" rx="18" fill="#FFE8DC" stroke="#FB923C" stroke-width="2.2"/>
-              <text x="445" y="50" text-anchor="middle" fill="#C2592B" font-family="Nunito, sans-serif" font-size="14" font-weight="900">KURANG (-) = Hitung Mundur</text>
-              <text x="445" y="78" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="20" font-weight="900">11 - 3 → 10, 9, 8</text>
+              <g filter="url(#wc-soft)">
+                <rect x="24" y="22" width="262" height="84" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="155" y="50" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="14" font-weight="900">TAMBAH (+) = Hitung Maju</text>
+                <text x="155" y="78" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="20" font-weight="900">8 + 3 → 9, 10, 11</text>
+                <rect x="314" y="22" width="262" height="84" rx="18" fill="#FFE8DC" stroke="#C2592B" stroke-width="1.8"/>
+                <text x="445" y="50" text-anchor="middle" fill="#9A3412" font-family="Nunito, sans-serif" font-size="14" font-weight="900">KURANG (-) = Hitung Mundur</text>
+                <text x="445" y="78" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="20" font-weight="900">11 - 3 → 10, 9, 8</text>
+              </g>
             </svg>
           `
         },
@@ -1071,12 +1671,36 @@
             "Selalu periksa kembali hitunganmu dengan jari atau garis bilangan."
           ]
         },
-        kuis: {
-          tanya: "Ibu membeli 15 jeruk, lalu dimakan keluarga sebanyak 6 jeruk. Sisa jeruk Ibu adalah...",
-          opsi: ["8 jeruk", "9 jeruk", "10 jeruk", "11 jeruk"],
-          benar: 1,
-          bahas: "15 dikurangi 6 dihitung mundur 6 langkah dari 15 menghasilkan sisa 9 jeruk."
-        }
+        kuisList: [
+          {
+            tanya: "Ibu membeli 15 jeruk, lalu dimakan keluarga sebanyak 6 jeruk. Sisa jeruk Ibu adalah...",
+            opsi: ["8 jeruk", "9 jeruk", "10 jeruk", "11 jeruk"],
+            mascots: ["bunny", "cat", "lion", "penguin"],
+            benar: 1,
+            bahas: "15 dikurangi 6 dihitung mundur 6 langkah dari 15 menghasilkan sisa 9 jeruk."
+          },
+          {
+            tanya: "Hasil dari penjumlahan 9 + 7 adalah...",
+            opsi: ["15", "16", "17", "18"],
+            mascots: ["owl", "bee", "koala", "octopus"],
+            benar: 1,
+            bahas: "Simpan 9 lalu hitung maju 7 langkah: 10, 11, 12, 13, 14, 15, 16."
+          },
+          {
+            tanya: "Di keranjang ada 12 apel, lalu ditambah 8 apel lagi. Jumlah apel sekarang adalah...",
+            opsi: ["19 apel", "20 apel", "21 apel", "18 apel"],
+            mascots: ["penguin", "lion", "bunny", "cat"],
+            benar: 1,
+            bahas: "12 + 8 = 20 apel."
+          },
+          {
+            tanya: "Hasil dari 18 - 9 adalah...",
+            opsi: ["7", "8", "9", "10"],
+            mascots: ["koala", "octopus", "owl", "bee"],
+            benar: 2,
+            bahas: "18 dikurangi 9 menghasilkan 9 (karena 9 + 9 = 18)."
+          }
+        ]
       },
       {
         id: "calistung-perkalian-dasar",
@@ -1086,6 +1710,7 @@
         elemen: "Penjumlahan Berulang & Tabel 1–10",
         durasi: "7 menit",
         theme: "theme-mint",
+        heroArt: HERO_ART.mathGarden,
         judul: "Perkalian Dasar (×): Penjumlahan Berulang & Bekal Porogapit",
         ringkas: "Memahami arti perkalian sebagai penjumlahan berulang serta pola perkalian dasar sebelum masuk ke pembagian dan porogapit.",
         paragraf: [
@@ -1096,8 +1721,8 @@
           judul: "Klik Kartu Perkalian Dasar untuk Mendengar Polanya",
           petunjuk: "Sentuh kartu untuk melihat bentuk penjumlahan berulangnya",
           items: [
-            { teks: "2 × 3 = 6", info: "3 + 3 = 6", suara: "dua kali tiga sama dengan enam" },
-            { teks: "3 × 4 = 12", info: "4 + 4 + 4 = 12", suara: "tiga kali empat sama dengan dua belas" },
+            { teks: "2 × 3 = 6", info: "3 + 3 = 6", suara: "dua kali tiga sama dengan enam", art: ITEM_ART.bintang },
+            { teks: "3 × 4 = 12", info: "4 + 4 + 4 = 12", suara: "tiga kali empat sama dengan dua belas", art: ITEM_ART.apel },
             { teks: "4 × 5 = 20", info: "5 + 5 + 5 + 5 = 20", suara: "empat kali lima sama dengan dua puluh" },
             { teks: "5 × 6 = 30", info: "5 kelompok berisi 6", suara: "lima kali enam sama dengan tiga puluh" },
             { teks: "3 × 6 = 18", info: "Bekal porogapit 48 ÷ 3", suara: "tiga kali enam sama dengan delapan belas" },
@@ -1113,18 +1738,20 @@
           caption: "Ilustrasi 3 × 4 sebagai 3 keranjang yang masing-masing berisi 4 bintang.",
           svg: `
             <svg viewBox="0 0 600 140" role="img" aria-label="Ilustrasi perkalian 3 kali 4 sama dengan 12">
-              <rect x="24" y="22" width="124" height="76" rx="16" fill="#DFF5EC" stroke="#34D399" stroke-width="2.2"/>
-              <text x="86" y="54" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="18" font-weight="900">● ● ● ●</text>
-              <text x="86" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Kelompok 1 (4)</text>
-              <rect x="164" y="22" width="124" height="76" rx="16" fill="#FFF6D6" stroke="#FBBF24" stroke-width="2.2"/>
-              <text x="226" y="54" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="18" font-weight="900">● ● ● ●</text>
-              <text x="226" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Kelompok 2 (4)</text>
-              <rect x="304" y="22" width="124" height="76" rx="16" fill="#E2F0FF" stroke="#60A5FA" stroke-width="2.2"/>
-              <text x="366" y="54" text-anchor="middle" fill="#1E60A8" font-family="Nunito, sans-serif" font-size="18" font-weight="900">● ● ● ●</text>
-              <text x="366" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Kelompok 3 (4)</text>
-              <rect x="444" y="22" width="132" height="76" rx="16" fill="#ECE8FF" stroke="#A78BFA" stroke-width="2.5"/>
-              <text x="510" y="56" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="21" font-weight="900">3 × 4 = 12</text>
-              <text x="510" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">4 + 4 + 4 = 12</text>
+              <g filter="url(#wc-soft)">
+                <rect x="24" y="22" width="124" height="76" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="86" y="54" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="18" font-weight="900">★ ★ ★ ★</text>
+                <text x="86" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Kelompok 1 (4)</text>
+                <rect x="164" y="22" width="124" height="76" rx="18" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="1.8"/>
+                <text x="226" y="54" text-anchor="middle" fill="#78350F" font-family="Nunito, sans-serif" font-size="18" font-weight="900">★ ★ ★ ★</text>
+                <text x="226" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Kelompok 2 (4)</text>
+                <rect x="304" y="22" width="124" height="76" rx="18" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="1.8"/>
+                <text x="366" y="54" text-anchor="middle" fill="#1E3A8A" font-family="Nunito, sans-serif" font-size="18" font-weight="900">★ ★ ★ ★</text>
+                <text x="366" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Kelompok 3 (4)</text>
+                <rect x="444" y="22" width="132" height="76" rx="18" fill="#ECE8FF" stroke="#7C3AED" stroke-width="2"/>
+                <text x="510" y="56" text-anchor="middle" fill="#4C1D95" font-family="Nunito, sans-serif" font-size="21" font-weight="900">3 × 4 = 12</text>
+                <text x="510" y="80" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">4 + 4 + 4 = 12</text>
+              </g>
             </svg>
           `
         },
@@ -1136,12 +1763,36 @@
             "Hasilnya adalah 20 kue."
           ]
         },
-        kuis: {
-          tanya: "Bentuk perkalian yang tepat untuk penjumlahan berulang 6 + 6 + 6 adalah...",
-          opsi: ["6 × 6", "3 × 6", "2 × 6", "6 × 4"],
-          benar: 1,
-          bahas: "Angka 6 dijumlahkan berulang sebanyak 3 kali sehingga bentuk perkaliannya adalah 3 × 6 = 18."
-        }
+        kuisList: [
+          {
+            tanya: "Bentuk perkalian yang tepat untuk penjumlahan berulang 6 + 6 + 6 adalah...",
+            opsi: ["6 × 6", "3 × 6", "2 × 6", "6 × 4"],
+            mascots: ["lion", "owl", "bunny", "cat"],
+            benar: 1,
+            bahas: "Angka 6 dijumlahkan berulang sebanyak 3 kali sehingga bentuk perkaliannya adalah 3 × 6 = 18."
+          },
+          {
+            tanya: "Hasil dari 4 × 5 adalah...",
+            opsi: ["15", "20", "25", "16"],
+            mascots: ["penguin", "bee", "koala", "octopus"],
+            benar: 1,
+            bahas: "4 × 5 = 5 + 5 + 5 + 5 = 20."
+          },
+          {
+            tanya: "Berapakah hasil dari 9 × 0?",
+            opsi: ["9", "1", "0", "90"],
+            mascots: ["cat", "bunny", "lion", "penguin"],
+            benar: 2,
+            bahas: "Setiap bilangan yang dikalikan 0 hasilnya selalu 0."
+          },
+          {
+            tanya: "Ada 3 kotak pensil, setiap kotak berisi 7 pensil. Jumlah seluruh pensil adalah...",
+            opsi: ["18 pensil", "21 pensil", "24 pensil", "10 pensil"],
+            mascots: ["octopus", "owl", "bee", "koala"],
+            benar: 1,
+            bahas: "3 × 7 = 7 + 7 + 7 = 21 pensil."
+          }
+        ]
       },
       {
         id: "calistung-bagi-porogapit",
@@ -1151,6 +1802,7 @@
         elemen: "Konsep Bagi & Susun Porogapit",
         durasi: "8 menit",
         theme: "theme-peach",
+        heroArt: HERO_ART.mathGarden,
         judul: "Belajar Pembagian (÷) & Contoh Cara Porogapit",
         ringkas: "Memahami konsep membagi sama rata hingga langkah demi langkah pembagian bersusun (porogapit) yang mudah diikuti.",
         paragraf: [
@@ -1176,27 +1828,27 @@
           caption: "Skema langkah porogapit untuk menghitung 48 ÷ 3 = 16.",
           svg: `
             <svg viewBox="0 0 600 250" role="img" aria-label="Diagram porogapit 48 dibagi 3 sama dengan 16">
-              <rect x="28" y="16" width="245" height="218" rx="18" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2.5"/>
+              <rect x="28" y="16" width="245" height="218" rx="18" fill="#FFFDF9" stroke="#FED7AA" stroke-width="2.5"/>
               <text x="165" y="48" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="24" font-weight="900">1 6</text>
-              <path d="M 118 58 L 215 58" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-              <path d="M 118 58 Q 108 82 118 106" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 118 58 L 215 58" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 118 58 Q 108 82 118 106" fill="none" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"/>
               <text x="92" y="90" text-anchor="middle" fill="#C2592B" font-family="Nunito, sans-serif" font-size="24" font-weight="900">3</text>
-              <text x="165" y="90" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="24" font-weight="900">4 8</text>
+              <text x="165" y="90" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="24" font-weight="900">4 8</text>
               <text x="150" y="122" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="22" font-weight="800">3</text>
               <line x1="126" y1="130" x2="205" y2="130" stroke="#64748B" stroke-width="2"/>
               <text x="215" y="128" fill="#64748B" font-family="Nunito, sans-serif" font-size="16" font-weight="900">−</text>
-              <text x="165" y="158" text-anchor="middle" fill="#1E293B" font-family="Nunito, sans-serif" font-size="22" font-weight="900">1 8</text>
+              <text x="165" y="158" text-anchor="middle" fill="#2B2D42" font-family="Nunito, sans-serif" font-size="22" font-weight="900">1 8</text>
               <text x="165" y="186" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="22" font-weight="800">1 8</text>
               <line x1="126" y1="194" x2="205" y2="194" stroke="#64748B" stroke-width="2"/>
               <text x="215" y="192" fill="#64748B" font-family="Nunito, sans-serif" font-size="16" font-weight="900">−</text>
               <text x="178" y="220" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="22" font-weight="900">0</text>
-              <rect x="292" y="16" width="284" height="48" rx="12" fill="#FFF6D6"/>
+              <rect x="292" y="16" width="284" height="48" rx="14" fill="#FFF6D6"/>
               <text x="306" y="45" fill="#9A6700" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">1. Bagi puluhan: 4 ÷ 3 = 1 (tulis 1 di atas)</text>
-              <rect x="292" y="72" width="284" height="48" rx="12" fill="#ECE8FF"/>
+              <rect x="292" y="72" width="284" height="48" rx="14" fill="#ECE8FF"/>
               <text x="306" y="101" fill="#5B46B8" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">2. Kali &amp; kurang: 1 × 3 = 3, lalu 4 − 3 = 1</text>
-              <rect x="292" y="128" width="284" height="48" rx="12" fill="#E2F0FF"/>
+              <rect x="292" y="128" width="284" height="48" rx="14" fill="#E2F0FF"/>
               <text x="306" y="157" fill="#1E60A8" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">3. Turunkan angka 8 sehingga menjadi 18</text>
-              <rect x="292" y="184" width="284" height="50" rx="12" fill="#DFF5EC"/>
+              <rect x="292" y="184" width="284" height="50" rx="14" fill="#DFF5EC"/>
               <text x="306" y="214" fill="#1D7A5F" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">4. Bagi lagi: 18 ÷ 3 = 6 → 6 × 3 = 18 (sisa 0)</text>
             </svg>
           `
@@ -1210,12 +1862,211 @@
             "Bagi 25 ÷ 5 = 5 (tulis angka 5 di atap di sebelah 1). Kalikan 5 × 5 = 25, kurangkan 25 - 25 = 0. Jadi hasilnya 15."
           ]
         },
-        kuis: {
-          tanya: "Dengan cara porogapit, hasil dari 56 ÷ 4 adalah...",
-          opsi: ["12", "13", "14", "15"],
-          benar: 2,
-          bahas: "5 ÷ 4 = 1 (sisa 1), turunkan 6 menjadi 16, lalu 16 ÷ 4 = 4. Jadi hasilnya 14."
-        }
+        kuisList: [
+          {
+            tanya: "Dengan cara porogapit, hasil dari 56 ÷ 4 adalah...",
+            opsi: ["12", "13", "14", "15"],
+            mascots: ["penguin", "lion", "owl", "koala"],
+            benar: 2,
+            bahas: "5 ÷ 4 = 1 (sisa 1), turunkan 6 menjadi 16, lalu 16 ÷ 4 = 4. Jadi hasilnya 14."
+          },
+          {
+            tanya: "18 permen dibagikan sama rata kepada 3 anak. Setiap anak mendapat...",
+            opsi: ["5 permen", "6 permen", "7 permen", "9 permen"],
+            mascots: ["bunny", "bee", "cat", "octopus"],
+            benar: 1,
+            bahas: "18 ÷ 3 = 6 permen (karena 3 × 6 = 18)."
+          },
+          {
+            tanya: "Urutan langkah pada porogapit setelah membagi dan mengalikan adalah...",
+            opsi: ["Menjumlahkan", "Mengurangkan lalu menurunkan angka", "Langsung selesai", "Membalik angka"],
+            mascots: ["koala", "owl", "penguin", "lion"],
+            benar: 1,
+            bahas: "Urutan porogapit: Bagi → Kali → Kurangkan → Turunkan angka berikutnya."
+          },
+          {
+            tanya: "Hasil pembagian 64 ÷ 2 adalah...",
+            opsi: ["22", "31", "32", "34"],
+            mascots: ["cat", "octopus", "bunny", "bee"],
+            benar: 2,
+            bahas: "6 ÷ 2 = 3, lalu 4 ÷ 2 = 2, sehingga hasilnya 32."
+          }
+        ]
+      },
+      {
+        id: "sd1-baca-cerita-bergambar",
+        jenjang: "SD",
+        kelas: "Kelas 1 SD",
+        mapel: "Bahasa Indonesia",
+        elemen: "Membaca & Memahami Cerita",
+        durasi: "6 menit",
+        theme: "theme-rose",
+        heroArt: HERO_ART.storybookAnimals,
+        judul: "Membaca Cerita Bergambar & Mengenal Kosakata Baru",
+        ringkas: "Berlatih membaca cerita pendek 3–4 kalimat bertema hewan dan alam sekitar sambil menemukan makna kosakata baru.",
+        paragraf: [
+          "Di Kelas 1 SD, anak mulai membaca cerita pendek bergambar yang terdiri dari beberapa kalimat yang saling terhubung. Gambar membantu anak membayangkan tokoh, tempat, dan peristiwa dalam cerita.",
+          "Saat menemukan kata baru seperti 'hinggap', 'riang', atau 'teduh', ajak anak mengamati ilustrasi di sekitarnya agar arti kata mudah dipahami tanpa menghafal kamus."
+        ],
+        kartuInteraktif: {
+          judul: "Klik Kartu Cerita Bergambar untuk Mendengar Bacaan & Maknanya",
+          petunjuk: "Sentuh ilustrasi watercolor di bawah ini",
+          items: [
+            { teks: "Kelinci Putih", info: "Tokoh cerita yang ramah", suara: "Kelinci putih melompat riang di taman bunga.", art: ITEM_ART.bunga },
+            { teks: "Kucing Oren", info: "Suka bermain bola benang", suara: "Kucing oren tidur siang di bawah pohon teduh.", art: ITEM_ART.kucing },
+            { teks: "Ikan Kecil", info: "Berenang di kolam jernih", suara: "Ikan kecil berenang lincah di dalam kolam.", art: ITEM_ART.ikan },
+            { teks: "Apel Merah", info: "Buah segar kaya vitamin", suara: "Beni memetik dua buah apel merah yang manis.", art: ITEM_ART.apel }
+          ]
+        },
+        poin: [
+          "Amati gambar cerita terlebih dahulu untuk menebak tokoh dan suasana cerita.",
+          "Baca setiap kalimat hingga tanda titik dengan suara jelas dan tidak terburu-buru.",
+          "Jawab pertanyaan siapa tokohnya, di mana kejadiannya, dan apa yang dilakukan tokoh."
+        ],
+        visual: {
+          caption: "Ilustrasi cerita pendek: Taman Sahabat Hewan di Pagi Hari.",
+          svg: `
+            <svg viewBox="0 0 600 165" role="img" aria-label="Ilustrasi cerita Kelinci, Kucing, dan Burung Hantu di taman">
+              <g filter="url(#wc-soft)">
+                <rect x="20" y="14" width="560" height="138" rx="22" fill="#FFFDF9" stroke="#E5DEC9" stroke-width="2"/>
+                <ellipse cx="300" cy="134" rx="250" ry="14" fill="#DFF5EC"/>
+                <g transform="translate(55, 36) scale(1.1)">${WC_MASCOTS.bunny}</g>
+                <g transform="translate(255, 36) scale(1.1)">${WC_MASCOTS.cat}</g>
+                <g transform="translate(455, 36) scale(1.1)">${WC_MASCOTS.owl}</g>
+                <text x="100" y="136" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="13" font-weight="900">Kiki Kelinci</text>
+                <text x="300" y="136" text-anchor="middle" fill="#9A6700" font-family="Nunito, sans-serif" font-size="13" font-weight="900">Momo Kucing</text>
+                <text x="500" y="136" text-anchor="middle" fill="#1E60A8" font-family="Nunito, sans-serif" font-size="13" font-weight="900">Oli Burung Hantu</text>
+              </g>
+            </svg>
+          `
+        },
+        contoh: {
+          soal: "Bacalah cerita singkat: 'Pagi itu, Kiki Kelinci menyiram bunga matahari. Lebah kecil datang hinggap di kelopak bunga.' Di mana lebah kecil hinggap?",
+          langkah: [
+            "Temukan kata 'hinggap' pada kalimat kedua.",
+            "Baca kelanjutan kalimatnya: 'hinggap di kelopak bunga'.",
+            "Jadi, lebah kecil hinggap di kelopak bunga matahari."
+          ]
+        },
+        kuisList: [
+          {
+            tanya: "'Momo Kucing tidur di bawah pohon yang teduh.' Arti kata 'teduh' adalah...",
+            opsi: ["terik dan panas", "terlindung dari panas matahari", "gelap gulita", "basah kuyup"],
+            mascots: ["cat", "bunny", "owl", "bee"],
+            benar: 1,
+            bahas: "Teduh berarti sejuk dan terlindung dari terik sinar matahari."
+          },
+          {
+            tanya: "Siapa tokoh yang menyiram bunga matahari pada contoh cerita di atas?",
+            opsi: ["Momo Kucing", "Kiki Kelinci", "Oli Burung Hantu", "Lebah Kecil"],
+            mascots: ["penguin", "bunny", "lion", "koala"],
+            benar: 1,
+            bahas: "Pada kalimat pertama disebutkan bahwa Kiki Kelinci yang menyiram bunga matahari."
+          },
+          {
+            tanya: "Saat melihat gambar anak membawa payung di bawah awan mendung, cerita tersebut bertema...",
+            opsi: ["musim hujan", "berenang di pantai", "ulang tahun", "berkemah malam"],
+            mascots: ["octopus", "lion", "cat", "bunny"],
+            benar: 0,
+            bahas: "Awan mendung dan payung menunjukkan suasana hujan."
+          },
+          {
+            tanya: "Kata 'riang' memiliki arti yang sama dengan...",
+            opsi: ["sedih", "gembira", "takut", "mengantuk"],
+            mascots: ["bee", "owl", "koala", "penguin"],
+            benar: 1,
+            bahas: "Riang berarti merasa gembira atau senang hati."
+          }
+        ]
+      },
+      {
+        id: "sd1-bangun-datar-pola",
+        jenjang: "SD",
+        kelas: "Kelas 1 SD",
+        mapel: "Matematika",
+        elemen: "Geometri & Pola Gambar",
+        durasi: "6 menit",
+        theme: "theme-butter",
+        heroArt: HERO_ART.blocksKid,
+        judul: "Mengenal Bangun Datar & Pola Gambar Warna-Warni",
+        ringkas: "Mengenali bentuk lingkaran, segitiga, persegi, dan persegi panjang pada benda sekitar serta melengkapi pola gambar.",
+        paragraf: [
+          "Benda-benda di sekitar kita memiliki permukaan berbentuk bangun datar. Roda sepeda dan jam dinding berbentuk lingkaran, penggaris segitiga berbentuk segitiga, sedangkan buku tulis dan pintu berbentuk persegi panjang.",
+          "Kita juga bisa menyusun bangun datar menjadi pola berulang yang indah, misalnya: Lingkaran – Segitiga – Lingkaran – Segitiga."
+        ],
+        kartuInteraktif: {
+          judul: "Klik Bentuk Bangun Datar untuk Mendengar Ciri-Cirinya",
+          petunjuk: "Sentuh tiap kartu bentuk geometri",
+          items: [
+            { teks: "Lingkaran ●", info: "1 sisi lengkung, tanpa sudut", suara: "Lingkaran memiliki satu sisi lengkung seperti roda dan bola." },
+            { teks: "Segitiga ▲", info: "3 sisi lurus dan 3 sudut", suara: "Segitiga memiliki tiga sisi dan tiga titik sudut." },
+            { teks: "Persegi ■", info: "4 sisi sama panjang", suara: "Persegi memiliki empat sisi yang semuanya sama panjang." },
+            { teks: "Persegi Panjang ▬", info: "2 sisi panjang, 2 sisi pendek", suara: "Persegi panjang berbentuk seperti buku tulis dan pintu." }
+          ]
+        },
+        poin: [
+          "Lingkaran tidak memiliki titik sudut sehingga mudah menggelinding.",
+          "Segitiga memiliki 3 sisi dan 3 sudut, sedangkan segiempat (persegi & persegi panjang) memiliki 4 sisi.",
+          "Untuk melanjutkan pola gambar, perhatikan urutan bentuk atau warna yang berulang."
+        ],
+        visual: {
+          caption: "Empat bangun datar dasar dalam gaya ilustrasi pastel lembut.",
+          svg: `
+            <svg viewBox="0 0 600 145" role="img" aria-label="Lingkaran, segitiga, persegi, dan persegi panjang">
+              <g filter="url(#wc-soft)">
+                <circle cx="85" cy="64" r="36" fill="url(#wc-pink)" stroke="#B85D84" stroke-width="2"/>
+                <text x="85" y="124" text-anchor="middle" fill="#831843" font-family="Nunito, sans-serif" font-size="14" font-weight="900">Lingkaran</text>
+
+                <polygon points="225,26 185,98 265,98" fill="url(#wc-amber)" stroke="#B4692A" stroke-width="2"/>
+                <text x="225" y="124" text-anchor="middle" fill="#78350F" font-family="Nunito, sans-serif" font-size="14" font-weight="900">Segitiga</text>
+
+                <rect x="328" y="28" width="70" height="70" rx="10" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="2"/>
+                <text x="363" y="124" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="14" font-weight="900">Persegi</text>
+
+                <rect x="445" y="36" width="120" height="56" rx="10" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="2"/>
+                <text x="505" y="124" text-anchor="middle" fill="#1E3A8A" font-family="Nunito, sans-serif" font-size="14" font-weight="900">Persegi Panjang</text>
+              </g>
+            </svg>
+          `
+        },
+        contoh: {
+          soal: "Lanjutkan pola berikut: ● , ▲ , ● , ▲ , ● , ...",
+          langkah: [
+            "Amati dua bentuk pertama yang terus berulang: Lingkaran (●) lalu Segitiga (▲).",
+            "Setelah tanda Lingkaran (●) terakhir, bentuk berikutnya adalah Segitiga (▲).",
+            "Jadi urutan polanya menjadi: ● , ▲ , ● , ▲ , ● , ▲."
+          ]
+        },
+        kuisList: [
+          {
+            tanya: "Benda di rumah yang permukaannya berbentuk lingkaran adalah...",
+            opsi: ["pintu rumah", "uang koin", "buku tulis", "penggaris panjang"],
+            mascots: ["bunny", "lion", "penguin", "koala"],
+            benar: 1,
+            bahas: "Uang koin memiliki bentuk bulat melingkar tanpa sudut."
+          },
+          {
+            tanya: "Bangun datar yang memiliki 3 sisi dan 3 sudut disebut...",
+            opsi: ["lingkaran", "persegi", "segitiga", "persegi panjang"],
+            mascots: ["cat", "owl", "bee", "octopus"],
+            benar: 2,
+            bahas: "Segitiga memiliki tiga sisi lurus dan tiga titik sudut."
+          },
+          {
+            tanya: "Lanjutkan pola berikut: ■ , ● , ● , ■ , ● , ...",
+            opsi: ["■", "●", "▲", "▬"],
+            mascots: ["koala", "bunny", "lion", "cat"],
+            benar: 1,
+            bahas: "Polanya adalah 1 persegi diikuti 2 lingkaran (■, ●, ●), sehingga setelah 1 lingkaran berikutnya adalah ●."
+          },
+          {
+            tanya: "Permukaan papan tulis dan daun pintu umumnya berbentuk...",
+            opsi: ["lingkaran", "segitiga", "persegi panjang", "bintang"],
+            mascots: ["penguin", "bee", "owl", "octopus"],
+            benar: 2,
+            bahas: "Papan tulis dan pintu memiliki dua sisi panjang dan dua sisi lebar sehingga berbentuk persegi panjang."
+          }
+        ]
       },
       {
         id: "sd-pecahan",
@@ -1225,6 +2076,7 @@
         elemen: "Bilangan",
         durasi: "6 menit",
         theme: "theme-mint",
+        heroArt: HERO_ART.mathGarden,
         judul: "Petualangan Pecahan Senilai & Garis Bilangan",
         ringkas: "Mengenal cara menemukan pecahan yang bernilai sama besar lewat potongan bagian dan garis bilangan.",
         paragraf: [
@@ -1263,12 +2115,29 @@
             "Jadi, pecahan senilai yang dicari adalah 8/12."
           ]
         },
-        kuis: {
-          tanya: "Manakah pecahan yang senilai dengan 3/5?",
-          opsi: ["6/15", "9/15", "6/8", "12/15"],
-          benar: 1,
-          bahas: "Pembilang dan penyebut 3/5 sama-sama dikalikan 3 menghasilkan (3×3)/(5×3) = 9/15."
-        }
+        kuisList: [
+          {
+            tanya: "Manakah pecahan yang senilai dengan 3/5?",
+            opsi: ["6/15", "9/15", "6/8", "12/15"],
+            mascots: ["owl", "lion", "penguin", "koala"],
+            benar: 1,
+            bahas: "Pembilang dan penyebut 3/5 sama-sama dikalikan 3 menghasilkan (3×3)/(5×3) = 9/15."
+          },
+          {
+            tanya: "Bentuk pecahan paling sederhana dari 6/8 adalah...",
+            opsi: ["2/4", "3/4", "3/8", "1/2"],
+            mascots: ["bunny", "cat", "bee", "octopus"],
+            benar: 1,
+            bahas: "Bagi pembilang dan penyebut dengan 2: (6÷2)/(8÷2) = 3/4."
+          },
+          {
+            tanya: "Pecahan yang senilai dengan 1/4 adalah...",
+            opsi: ["2/6", "3/12", "2/10", "4/8"],
+            mascots: ["koala", "owl", "lion", "bunny"],
+            benar: 1,
+            bahas: "1/4 dikalikan 3/3 menghasilkan 3/12."
+          }
+        ]
       },
       {
         id: "sd-siklus-air",
@@ -1278,6 +2147,7 @@
         elemen: "Sains & Lingkungan",
         durasi: "7 menit",
         theme: "theme-blue",
+        heroArt: HERO_ART.storybookAnimals,
         judul: "Perjalanan Siklus Air & Penjaga Resapan Lokal",
         ringkas: "Menelusuri bagaimana air berputar dari sungai dan laut ke awan lalu kembali menjaga kesuburan lingkungan sekitar.",
         paragraf: [
@@ -1293,18 +2163,20 @@
           caption: "Empat tahap berputarnya air di alam setiap hari.",
           svg: `
             <svg viewBox="0 0 600 135" role="img" aria-label="Tahapan siklus air">
-              <rect x="16" y="28" width="126" height="72" rx="16" fill="#E2F0FF" stroke="#60A5FA" stroke-width="2"/>
-              <text x="79" y="58" text-anchor="middle" fill="#1E60A8" font-family="Nunito, sans-serif" font-size="14" font-weight="900">1. Evaporasi</text>
-              <text x="79" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Air menguap</text>
-              <rect x="163" y="28" width="126" height="72" rx="16" fill="#ECE8FF" stroke="#A78BFA" stroke-width="2"/>
-              <text x="226" y="58" text-anchor="middle" fill="#5B46B8" font-family="Nunito, sans-serif" font-size="14" font-weight="900">2. Kondensasi</text>
-              <text x="226" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Membentuk awan</text>
-              <rect x="310" y="28" width="126" height="72" rx="16" fill="#FFE8DC" stroke="#FB923C" stroke-width="2"/>
-              <text x="373" y="58" text-anchor="middle" fill="#C2592B" font-family="Nunito, sans-serif" font-size="14" font-weight="900">3. Presipitasi</text>
-              <text x="373" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Turun hujan</text>
-              <rect x="457" y="28" width="126" height="72" rx="16" fill="#DFF5EC" stroke="#34D399" stroke-width="2"/>
-              <text x="520" y="58" text-anchor="middle" fill="#1D7A5F" font-family="Nunito, sans-serif" font-size="14" font-weight="900">4. Infiltrasi</text>
-              <text x="520" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Meresap ke tanah</text>
+              <g filter="url(#wc-soft)">
+                <rect x="16" y="28" width="126" height="72" rx="18" fill="url(#wc-blue)" stroke="#1E60A8" stroke-width="1.8"/>
+                <text x="79" y="58" text-anchor="middle" fill="#1E3A8A" font-family="Nunito, sans-serif" font-size="14" font-weight="900">1. Evaporasi</text>
+                <text x="79" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Air menguap</text>
+                <rect x="163" y="28" width="126" height="72" rx="18" fill="#ECE8FF" stroke="#7C3AED" stroke-width="1.8"/>
+                <text x="226" y="58" text-anchor="middle" fill="#4C1D95" font-family="Nunito, sans-serif" font-size="14" font-weight="900">2. Kondensasi</text>
+                <text x="226" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Membentuk awan</text>
+                <rect x="310" y="28" width="126" height="72" rx="18" fill="#FFE8DC" stroke="#C2592B" stroke-width="1.8"/>
+                <text x="373" y="58" text-anchor="middle" fill="#9A3412" font-family="Nunito, sans-serif" font-size="14" font-weight="900">3. Presipitasi</text>
+                <text x="373" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Turun hujan</text>
+                <rect x="457" y="28" width="126" height="72" rx="18" fill="url(#wc-mint)" stroke="#1D7A5F" stroke-width="1.8"/>
+                <text x="520" y="58" text-anchor="middle" fill="#064E3B" font-family="Nunito, sans-serif" font-size="14" font-weight="900">4. Infiltrasi</text>
+                <text x="520" y="78" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Meresap ke tanah</text>
+              </g>
             </svg>
           `
         },
@@ -1316,12 +2188,29 @@
             "Cadangan air bersih di dalam tanah tetap terjaga saat musim kemarau."
           ]
         },
-        kuis: {
-          tanya: "Tahap meresapnya air hujan ke dalam pori-pori tanah disebut...",
-          opsi: ["Evaporasi", "Kondensasi", "Infiltrasi", "Transpirasi"],
-          benar: 2,
-          bahas: "Infiltrasi adalah proses masuk dan meresapnya air permukaan ke dalam lapisan tanah."
-        }
+        kuisList: [
+          {
+            tanya: "Tahap meresapnya air hujan ke dalam pori-pori tanah disebut...",
+            opsi: ["Evaporasi", "Kondensasi", "Infiltrasi", "Transpirasi"],
+            mascots: ["penguin", "octopus", "bunny", "owl"],
+            benar: 2,
+            bahas: "Infiltrasi adalah proses masuk dan meresapnya air permukaan ke dalam lapisan tanah."
+          },
+          {
+            tanya: "Penguapan air laut dan sungai akibat panas matahari disebut...",
+            opsi: ["Evaporasi", "Presipitasi", "Infiltrasi", "Abrasi"],
+            mascots: ["bee", "cat", "lion", "koala"],
+            benar: 0,
+            bahas: "Evaporasi adalah proses berubahnya air permukaan menjadi uap air yang naik ke atmosfer."
+          },
+          {
+            tanya: "Proses pendinginan uap air di langit hingga membentuk awan disebut...",
+            opsi: ["Presipitasi", "Kondensasi", "Transpirasi", "Erosi"],
+            mascots: ["owl", "penguin", "octopus", "bunny"],
+            benar: 1,
+            bahas: "Kondensasi mengubah uap air menjadi titik-titik air penyusun awan."
+          }
+        ]
       },
       {
         id: "smp-plsv",
@@ -1364,12 +2253,26 @@
             "Cek kembali: 3(7) - 5 = 21 - 5 = 16 (sesuai)."
           ]
         },
-        kuis: {
-          tanya: "Penyelesaian dari persamaan 5x + 3 = 28 adalah...",
-          opsi: ["x = 4", "x = 5", "x = 6", "x = 7"],
-          benar: 1,
-          bahas: "5x + 3 = 28 → 5x = 28 - 3 → 5x = 25 → x = 5."
-        }
+        kuisList: [
+          {
+            tanya: "Penyelesaian dari persamaan 5x + 3 = 28 adalah...",
+            opsi: ["x = 4", "x = 5", "x = 6", "x = 7"],
+            benar: 1,
+            bahas: "5x + 3 = 28 → 5x = 28 - 3 → 5x = 25 → x = 5."
+          },
+          {
+            tanya: "Nilai y yang memenuhi 4y - 6 = 18 adalah...",
+            opsi: ["y = 3", "y = 4", "y = 6", "y = 8"],
+            benar: 2,
+            bahas: "4y = 18 + 6 → 4y = 24 → y = 6."
+          },
+          {
+            tanya: "Jika 2(x + 3) = 16, maka nilai x adalah...",
+            opsi: ["x = 5", "x = 6", "x = 7", "x = 8"],
+            benar: 0,
+            bahas: "Bagi kedua ruas dengan 2 → x + 3 = 8 → x = 5."
+          }
+        ]
       },
       {
         id: "smp-eksposisi",
@@ -1414,18 +2317,38 @@
             "Pastikan setiap alasan langsung berkaitan dengan tesis yang diajukan."
           ]
         },
-        kuis: {
-          tanya: "Bagian teks eksposisi yang berisi pengenalan isu serta pandangan utama penulis disebut...",
-          opsi: ["Tesis", "Orientasi", "Komplikasi", "Koda"],
-          benar: 0,
-          bahas: "Tesis merupakan bagian pembuka yang memuat isu pokok dan sudut pandang penulis."
-        }
+        kuisList: [
+          {
+            tanya: "Bagian teks eksposisi yang berisi pengenalan isu serta pandangan utama penulis disebut...",
+            opsi: ["Tesis", "Orientasi", "Komplikasi", "Koda"],
+            benar: 0,
+            bahas: "Tesis merupakan bagian pembuka yang memuat isu pokok dan sudut pandang penulis."
+          },
+          {
+            tanya: "Untuk memperkuat argumen, penulis teks eksposisi perlu menyertakan...",
+            opsi: ["cerita khayalan", "data dan fakta nyata", "dialog tokoh fiksi", "pantun jenaka"],
+            benar: 1,
+            bahas: "Fakta dan data membuat argumen bersifat objektif dan dapat dipercaya."
+          },
+          {
+            tanya: "Bagian penutup yang merangkum kembali inti pendapat penulis disebut...",
+            opsi: ["Abstrak", "Penegasan ulang", "Resolusi", "Koda"],
+            benar: 1,
+            bahas: "Penegasan ulang terletak di akhir teks untuk menegaskan kembali tesis berdasarkan argumen."
+          }
+        ]
       }
     ];
 
     const state = {
-      cat: "ALL", query: "", activeId: MODULES[0].id, activeStep: 0,
-      doneIds: new Set(), pickedOption: null, checked: false
+      cat: "ALL",
+      query: "",
+      activeId: MODULES[0].id,
+      activeStep: 0,
+      doneIds: new Set(),
+      quizIndexByMod: {},
+      pickedByKey: {},
+      checkedByKey: {}
     };
 
     const moduleCardsEl = document.getElementById("moduleCards");
@@ -1484,7 +2407,7 @@
             <div>
               <span class="mod-chip ${getChipClass(m.jenjang)}">${m.kelas} · ${m.mapel}</span>
               <div class="mod-title">${m.judul}</div>
-              <div class="mod-sub">Estimasi ${m.durasi}</div>
+              <div class="mod-sub">${m.kuisList.length} Soal Kuis · ${m.durasi}</div>
             </div>
             <span class="check-orb ${isDone ? "done" : ""}" aria-label="${isDone ? "Selesai" : "Belum selesai"}">✓</span>
           </button>
@@ -1523,6 +2446,15 @@
       const isDone = state.doneIds.has(mod.id);
       const letters = ["A", "B", "C", "D"];
 
+      // Quiz state for current module
+      const qList = mod.kuisList;
+      const qIdx = state.quizIndexByMod[mod.id] || 0;
+      const currentQ = qList[qIdx];
+      const qKey = `${mod.id}__${qIdx}`;
+      const pickedOption = state.pickedByKey[qKey] !== undefined ? state.pickedByKey[qKey] : null;
+      const checked = Boolean(state.checkedByKey[qKey]);
+      const isLastQ = qIdx === qList.length - 1;
+
       const interactiveSectionHTML = mod.kartuInteraktif ? `
         <div class="interactive-deck">
           <div class="deck-header">
@@ -1532,6 +2464,7 @@
           <div class="syllable-tiles ${mod.kartuInteraktif.compact ? "compact-grid" : ""}">
             ${mod.kartuInteraktif.items.map((item, idxItem) => `
               <button type="button" class="tile-btn" data-say="${item.suara}" data-tile="${idxItem}">
+                ${item.art ? `<div class="tile-art">${item.art}</div>` : ""}
                 <div class="tile-main">${item.teks}</div>
                 <div class="tile-sub">${item.info}</div>
               </button>
@@ -1542,17 +2475,20 @@
 
       contentStageEl.innerHTML = `
         <article class="story-shell">
-          <div class="hero-banner ${mod.theme}">
-            <div class="hero-top-row">
-              <div class="tag-cluster">
-                <span class="tag-pill">${mod.kelas}</span>
-                <span class="tag-pill">${mod.mapel}</span>
-                <span class="tag-pill">${mod.elemen}</span>
+          <div class="hero-banner ${mod.theme} ${mod.heroArt ? "" : "no-art"}">
+            <div>
+              <div class="hero-top-row">
+                <div class="tag-cluster">
+                  <span class="tag-pill">${mod.kelas}</span>
+                  <span class="tag-pill">${mod.mapel}</span>
+                  <span class="tag-pill">${mod.elemen}</span>
+                </div>
+                <span class="time-pill">${mod.durasi} baca</span>
               </div>
-              <span class="time-pill">${mod.durasi} baca</span>
+              <h1 class="hero-heading">${mod.judul}</h1>
+              <p class="hero-desc">${mod.ringkas}</p>
             </div>
-            <h1 class="hero-heading">${mod.judul}</h1>
-            <p class="hero-desc">${mod.ringkas}</p>
+            ${mod.heroArt ? `<div class="hero-art-box" aria-hidden="true">${mod.heroArt}</div>` : ""}
           </div>
 
           <div class="step-nav" role="tablist" aria-label="Tahap belajar">
@@ -1563,11 +2499,12 @@
               <span class="step-num">2</span><span>Visual &amp; Contoh</span>
             </button>
             <button type="button" class="step-btn ${state.activeStep === 2 ? "active" : ""}" data-step="2">
-              <span class="step-num">3</span><span>Kuis Singkat</span>
+              <span class="step-num">3</span><span>Kuis Interaktif (${qList.length} Soal)</span>
             </button>
           </div>
 
           <div class="panel-body">
+            <!-- Step 1 -->
             <div class="step-pane ${state.activeStep === 0 ? "active" : ""}">
               <div class="reading-prose">${mod.paragraf.map((p) => `<p>${p}</p>`).join("")}</div>
               ${interactiveSectionHTML}
@@ -1584,6 +2521,7 @@
               </div>
             </div>
 
+            <!-- Step 2 -->
             <div class="step-pane ${state.activeStep === 1 ? "active" : ""}">
               <div class="diagram-box">
                 ${mod.visual.svg}
@@ -1602,36 +2540,67 @@
               </div>
               <div style="margin-top:24px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
                 <button type="button" class="btn-pastel-soft" id="backStep1Btn">← Kembali ke Konsep</button>
-                <button type="button" class="btn-pastel-primary" id="toStep3Btn">Lanjut ke Kuis Singkat →</button>
+                <button type="button" class="btn-pastel-primary" id="toStep3Btn">Mulai Kuis Interaktif →</button>
               </div>
             </div>
 
+            <!-- Step 3: Multi-Question Watercolor Quiz -->
             <div class="step-pane ${state.activeStep === 2 ? "active" : ""}">
               <div class="quiz-box">
-                <div class="quiz-prompt">${mod.kuis.tanya}</div>
-                <div class="options-stack">
-                  ${mod.kuis.opsi.map((op, i) => {
+                <div class="quiz-topbar">
+                  <span class="quiz-counter-badge">Soal ${qIdx + 1} dari ${qList.length}</span>
+                  <div class="quiz-dots" role="tablist" aria-label="Nomor soal kuis">
+                    ${qList.map((_, dIdx) => {
+                      const dKey = `${mod.id}__${dIdx}`;
+                      const isSolved = state.checkedByKey[dKey] && state.pickedByKey[dKey] === qList[dIdx].benar;
+                      return `<button type="button" class="q-dot ${dIdx === qIdx ? "current" : ""} ${isSolved ? "solved" : ""}" data-qdot="${dIdx}">${dIdx + 1}</button>`;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <div class="quiz-prompt-row">
+                  <div class="quiz-prompt">${currentQ.tanya}</div>
+                  <button type="button" class="speak-q-btn" id="speakQuestionBtn" title="Bacakan soal">🔊 Bacakan</button>
+                </div>
+
+                <div class="options-grid-wc">
+                  ${currentQ.opsi.map((op, i) => {
                     let cls = "opt-choice";
-                    if (!state.checked && state.pickedOption === i) cls += " selected";
-                    if (state.checked) {
-                      if (i === mod.kuis.benar) cls += " correct";
-                      else if (i === state.pickedOption) cls += " wrong";
+                    if (!checked && pickedOption === i) cls += " selected";
+                    if (checked) {
+                      if (i === currentQ.benar) cls += " correct";
+                      else if (i === pickedOption) cls += " wrong";
                     }
+                    const mascotKey = currentQ.mascots ? currentQ.mascots[i] : null;
+                    const mascotHTML = mascotKey && WC_MASCOTS[mascotKey]
+                      ? `<span class="mascot-badge" aria-hidden="true">${WC_MASCOTS[mascotKey]}</span>`
+                      : "";
                     return `
                       <button type="button" class="${cls}" data-opt="${i}">
-                        <span class="opt-letter">${letters[i]}</span><span>${op}</span>
+                        ${mascotHTML}
+                        <span class="opt-letter">${letters[i]}</span>
+                        <span>${op}</span>
                       </button>
                     `;
                   }).join("")}
                 </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button type="button" class="btn-pastel-primary" id="submitQuizBtn">Cek Jawaban</button>
-                  <button type="button" class="btn-pastel-soft" id="retryQuizBtn">Ulangi</button>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn-pastel-primary" id="submitQuizBtn">Cek Jawaban</button>
+                    <button type="button" class="btn-pastel-soft" id="retryQuizBtn">Ulangi</button>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-pastel-soft" id="prevQBtn" ${qIdx === 0 ? "disabled style='opacity:0.45; cursor:not-allowed;'" : ""}>← Soal Sebelumnya</button>
+                    ${!isLastQ ? `<button type="button" class="btn-pastel-mint" id="nextQBtn">Soal Berikutnya →</button>` : ""}
+                  </div>
                 </div>
-                <div class="quiz-result ${state.checked ? "visible " + (state.pickedOption === mod.kuis.benar ? "pass" : "retry") : ""}" id="quizResultBox">
-                  ${state.checked ? (state.pickedOption === mod.kuis.benar ? `<strong>Hebat, jawabanmu tepat!</strong> ${mod.kuis.bahas}` : `<strong>Belum tepat, yuk coba lagi!</strong> ${mod.kuis.bahas}`) : ""}
+
+                <div class="quiz-result ${checked ? "visible " + (pickedOption === currentQ.benar ? "pass" : "retry") : ""}" id="quizResultBox">
+                  ${checked ? (pickedOption === currentQ.benar ? `<strong>Hebat, jawabanmu tepat!</strong> ${currentQ.bahas}` : `<strong>Belum tepat, yuk coba lagi!</strong> ${currentQ.bahas}`) : ""}
                 </div>
               </div>
+
               <div style="margin-top:20px;">
                 <button type="button" class="btn-pastel-soft" id="backStep2Btn">← Lihat Visual &amp; Contoh</button>
               </div>
@@ -1649,10 +2618,10 @@
           </div>
         </article>
       `;
-      attachStageListeners(mod, prevMod, nextMod);
+      attachStageListeners(mod, prevMod, nextMod, qIdx, qKey, currentQ);
     }
 
-    function attachStageListeners(mod, prevMod, nextMod) {
+    function attachStageListeners(mod, prevMod, nextMod, qIdx, qKey, currentQ) {
       document.querySelectorAll(".tile-btn").forEach((tile) => {
         tile.addEventListener("click", () => { tile.classList.add("spoken"); speakText(tile.dataset.say); });
       });
@@ -1668,27 +2637,69 @@
       const backStep2 = document.getElementById("backStep2Btn");
       if (backStep2) backStep2.addEventListener("click", () => { state.activeStep = 1; renderStage(); });
 
+      const speakQBtn = document.getElementById("speakQuestionBtn");
+      if (speakQBtn) speakQBtn.addEventListener("click", () => speakText(currentQ.tanya));
+
+      document.querySelectorAll(".q-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          state.quizIndexByMod[mod.id] = Number(dot.dataset.qdot);
+          renderStage();
+        });
+      });
+
       document.querySelectorAll(".opt-choice").forEach((btn) => {
-        btn.addEventListener("click", () => { state.pickedOption = Number(btn.dataset.opt); state.checked = false; renderStage(); });
+        btn.addEventListener("click", () => {
+          state.pickedByKey[qKey] = Number(btn.dataset.opt);
+          state.checkedByKey[qKey] = false;
+          renderStage();
+        });
       });
 
       const submitQuiz = document.getElementById("submitQuizBtn");
       if (submitQuiz) {
         submitQuiz.addEventListener("click", () => {
-          if (state.pickedOption === null) {
+          const picked = state.pickedByKey[qKey];
+          if (picked === undefined || picked === null) {
             const box = document.getElementById("quizResultBox");
             box.className = "quiz-result visible retry";
             box.innerHTML = "Pilih salah satu jawaban terlebih dahulu ya.";
             return;
           }
-          state.checked = true;
-          if (state.pickedOption === mod.kuis.benar) { state.doneIds.add(mod.id); syncProgress(); renderSidebar(); }
+          state.checkedByKey[qKey] = true;
+          if (picked === currentQ.benar) {
+            speakText("Hebat, jawabanmu tepat!");
+            const allSolved = mod.kuisList.every((qItem, i) => {
+              const k = `${mod.id}__${i}`;
+              return state.checkedByKey[k] && state.pickedByKey[k] === qItem.benar;
+            });
+            if (allSolved) {
+              state.doneIds.add(mod.id);
+              syncProgress();
+              renderSidebar();
+            }
+          }
           renderStage();
         });
       }
 
       const retryQuiz = document.getElementById("retryQuizBtn");
-      if (retryQuiz) retryQuiz.addEventListener("click", () => { state.pickedOption = null; state.checked = false; renderStage(); });
+      if (retryQuiz) {
+        retryQuiz.addEventListener("click", () => {
+          delete state.pickedByKey[qKey];
+          state.checkedByKey[qKey] = false;
+          renderStage();
+        });
+      }
+
+      const prevQBtn = document.getElementById("prevQBtn");
+      if (prevQBtn && qIdx > 0) {
+        prevQBtn.addEventListener("click", () => { state.quizIndexByMod[mod.id] = qIdx - 1; renderStage(); });
+      }
+
+      const nextQBtn = document.getElementById("nextQBtn");
+      if (nextQBtn && qIdx < mod.kuisList.length - 1) {
+        nextQBtn.addEventListener("click", () => { state.quizIndexByMod[mod.id] = qIdx + 1; renderStage(); });
+      }
 
       const markDone = document.getElementById("markDoneBtn");
       if (markDone) {
@@ -1706,7 +2717,8 @@
     }
 
     function openModule(id) {
-      state.activeId = id; state.activeStep = 0; state.pickedOption = null; state.checked = false;
+      state.activeId = id;
+      state.activeStep = 0;
       renderSidebar(); renderStage(); window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1720,7 +2732,7 @@
         state.cat = pill.dataset.cat;
         const list = filteredModules();
         if (list.length && !list.some((item) => item.id === state.activeId)) {
-          state.activeId = list[0].id; state.activeStep = 0; state.pickedOption = null; state.checked = false;
+          state.activeId = list[0].id; state.activeStep = 0;
         }
         renderSidebar(); renderStage();
       });
