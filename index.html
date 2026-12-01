@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>We Local Heroes - Petualangan Huruf & Calistung</title>
+  <title>We Local Heroes - Belajar Seru Bersama Kiko & Tigo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
       background-position: 0 0, 20px 20px;
       color: var(--text-navy);
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 54px;
     }
 
     h1, h2, h3, .brand-title, .syllable-big, .card-letter {
@@ -56,7 +56,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 251, 242, 0.94);
+      background: rgba(255, 251, 242, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 3px solid #F1E8D6;
       padding: 12px 18px;
@@ -75,6 +75,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
     }
 
     .brand-logo {
@@ -92,7 +93,6 @@
       font-size: 1.3rem;
       font-weight: 700;
       color: var(--text-navy);
-      letter-spacing: 0.2px;
     }
 
     .stats-bar {
@@ -114,14 +114,13 @@
       box-shadow: 0 3px 0 #E2E8F0;
     }
 
-    /* Main Container */
     main {
       max-width: 960px;
       margin: 0 auto;
       padding: 18px 16px 0;
     }
 
-    /* Hero Mascot Banner */
+    /* Hero Duo Mascot Banner */
     .mascot-hero {
       background: linear-gradient(135deg, #4D96FF 0%, #8367C7 100%);
       border-radius: 26px;
@@ -132,7 +131,7 @@
       justify-content: space-between;
       gap: 16px;
       box-shadow: 0 7px 0 #564294;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       position: relative;
       overflow: hidden;
     }
@@ -156,10 +155,10 @@
     .speech-bubble {
       background: #FFFFFF;
       color: var(--text-navy);
-      padding: 10px 14px;
+      padding: 10px 15px;
       border-radius: 18px;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 1rem;
       display: inline-block;
       box-shadow: 0 4px 0 rgba(30, 41, 59, 0.15);
       margin-bottom: 10px;
@@ -169,7 +168,7 @@
       font-size: 1.45rem;
       font-weight: 700;
       margin-bottom: 10px;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .btn-sound-hero {
@@ -218,7 +217,7 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* Section Title */
+    /* Section Head */
     .section-head {
       display: flex;
       align-items: center;
@@ -233,12 +232,138 @@
       gap: 8px;
     }
 
+    /* Pilihan Kelas Grid */
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .class-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .class-card {
+      border-radius: 24px;
+      padding: 16px;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 165px;
+      transition: transform 0.12s ease, outline 0.12s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .class-card:active {
+      transform: translateY(4px);
+    }
+
+    .class-card.active {
+      outline: 4px solid #1E293B;
+      outline-offset: 2px;
+    }
+
+    .class-dots {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .class-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .class-dots span.on {
+      background: #FFFFFF;
+    }
+
+    .class-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      margin: 4px auto 12px;
+    }
+
+    .class-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .class-meta {
+      font-size: 0.85rem;
+      font-weight: 800;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    /* Themes */
+    .theme-coral { background: var(--coral); box-shadow: 0 6px 0 var(--coral-dark); }
+    .theme-sky { background: var(--sky); box-shadow: 0 6px 0 var(--sky-dark); }
+    .theme-mint { background: var(--mint); box-shadow: 0 6px 0 var(--mint-dark); }
+    .theme-amber { background: var(--amber); color: var(--text-navy); box-shadow: 0 6px 0 var(--amber-dark); }
+    .theme-purple { background: var(--purple); box-shadow: 0 6px 0 var(--purple-dark); }
+
+    /* Sub-view container */
+    .view-panel {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border: 2.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 0 #E2E8F0;
+    }
+
+    .btn-back {
+      background: #F1F5F9;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     /* Vowel Quick Strip */
     .vowel-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .vowel-btn {
@@ -266,9 +391,7 @@
       border-radius: 99px;
     }
 
-    .vowel-btn:active {
-      transform: translateY(4px);
-    }
+    .vowel-btn:active { transform: translateY(4px); }
 
     .v-a { background: var(--coral); box-shadow: 0 5px 0 var(--coral-dark); }
     .v-i { background: var(--mint); box-shadow: 0 5px 0 var(--mint-dark); }
@@ -284,15 +407,11 @@
     }
 
     @media (min-width: 600px) {
-      .consonant-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .consonant-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (min-width: 840px) {
-      .consonant-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .consonant-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
     .letter-card {
@@ -309,15 +428,7 @@
       user-select: none;
     }
 
-    .letter-card:active {
-      transform: translateY(4px);
-    }
-
-    .theme-coral { background: var(--coral); box-shadow: 0 6px 0 var(--coral-dark); }
-    .theme-sky { background: var(--sky); box-shadow: 0 6px 0 var(--sky-dark); }
-    .theme-mint { background: var(--mint); box-shadow: 0 6px 0 var(--mint-dark); }
-    .theme-amber { background: var(--amber); color: var(--text-navy); box-shadow: 0 6px 0 var(--amber-dark); }
-    .theme-purple { background: var(--purple); box-shadow: 0 6px 0 var(--purple-dark); }
+    .letter-card:active { transform: translateY(4px); }
 
     .card-top {
       display: flex;
@@ -368,11 +479,47 @@
       font-size: 0.85rem;
     }
 
-    .letter-card.completed .done-badge {
+    .letter-card.completed .done-badge { display: grid; }
+
+    /* Visual Math & Grade Modules */
+    .math-grid {
       display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 14px;
     }
 
-    /* Interactive Modal / Bottom Sheet */
+    @media (min-width: 640px) {
+      .math-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .visual-card {
+      background: #FFFFFF;
+      border: 3px solid #E2E8F0;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 6px 0 #E2E8F0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.12s ease;
+    }
+
+    .visual-card:active { transform: translateY(3px); }
+
+    .visual-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -385,9 +532,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: var(--bg-cream);
@@ -460,12 +605,9 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      transition: transform 0.1s ease;
     }
 
-    .syl-btn:active, .syl-btn.speaking {
-      transform: scale(0.94);
-    }
+    .syl-btn:active { transform: scale(0.94); }
 
     .word-examples {
       background: #FFFFFF;
@@ -496,11 +638,6 @@
       gap: 6px;
     }
 
-    .word-chip:active {
-      background: #FFE6B3;
-      border-color: var(--amber);
-    }
-
     .modal-footer {
       display: flex;
       gap: 10px;
@@ -519,11 +656,6 @@
       box-shadow: 0 5px 0 var(--orange-btn-shadow);
     }
 
-    .btn-primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--orange-btn-shadow);
-    }
-
     .btn-secondary {
       background: var(--sky);
       color: #FFFFFF;
@@ -537,21 +669,10 @@
     }
 
     @media (max-width: 480px) {
-      .mascot-hero {
-        flex-direction: column;
-        text-align: center;
-      }
-      .mascot-svg {
-        width: 80px;
-        height: 92px;
-      }
-      .syllable-row {
-        gap: 6px;
-      }
-      .syl-btn {
-        font-size: 1.3rem;
-        padding: 14px 2px;
-      }
+      .mascot-hero { flex-direction: column; text-align: center; }
+      .mascot-svg { width: 80px; height: 92px; }
+      .syllable-row { gap: 6px; }
+      .syl-btn { font-size: 1.3rem; padding: 14px 2px; }
     }
   </style>
 </head>
@@ -559,7 +680,7 @@
 
   <header>
     <div class="header-inner">
-      <div class="brand">
+      <div class="brand" onclick="switchView('home')">
         <div class="brand-logo" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
             <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
@@ -575,7 +696,7 @@
           </svg>
           <span id="starCount">0</span>
         </div>
-        <div class="stat-pill" title="Modul Selesai">
+        <div class="stat-pill" title="Huruf Dikuasai">
           <span id="progressText">0/21</span>
         </div>
       </div>
@@ -583,12 +704,12 @@
   </header>
 
   <main>
-    <!-- Hero Duo Mascot: Kucing & Harimau Astronot -->
+    <!-- Hero Duo Mascot Banner -->
     <section class="mascot-hero">
       <div class="hero-speech">
-        <div class="speech-bubble" id="mascotGreeting">Halo Juara! Aku Kiko &amp; Tigo!</div>
-        <h1 class="hero-title">Petualangan Suku Kata A - Z</h1>
-        <button class="btn-sound-hero" onclick="speakText('Halo Juara! Ayo ketuk kartu huruf untuk belajar membaca bersama Kiko dan Tigo!')">
+        <div class="speech-bubble" id="mascotGreeting">Hallo sahabat We Local Heroes!</div>
+        <h1 class="hero-title" id="heroSubtitle">Pilih kelas petualanganmu bersama Kiko &amp; Tigo!</h1>
+        <button class="btn-sound-hero" onclick="speakText('Hallo sahabat We Local Heroes! Ayo pilih kelas petualanganmu bersama Kiko dan Tigo!')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
           </svg>
@@ -599,25 +720,18 @@
       <div class="mascots-stage">
         <!-- Maskot 1: Kucing Astronot (Kiko) -->
         <svg class="mascot-svg cat" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kucing Astronot">
-          <!-- Antena -->
           <line x1="60" y1="14" x2="60" y2="5" stroke="#FFB703" stroke-width="4" stroke-linecap="round"/>
           <circle cx="60" cy="5" r="4.5" fill="#FF7A6B"/>
-          <!-- Badan Baju Astronot -->
           <rect x="33" y="76" width="54" height="44" rx="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
           <rect x="46" y="88" width="28" height="18" rx="6" fill="#4D96FF" stroke="#1E293B" stroke-width="2.5"/>
           <circle cx="53" cy="97" r="3" fill="#FFB703"/>
           <circle cx="61" cy="97" r="3" fill="#FF7A6B"/>
-          <!-- Lengan -->
           <rect x="18" y="80" width="18" height="28" rx="9" transform="rotate(18 18 80)" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
           <rect x="85" y="76" width="18" height="28" rx="9" transform="rotate(-22 85 76)" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
-          <!-- Helm Kaca -->
           <circle cx="60" cy="48" r="34" fill="#E0F2FE" fill-opacity="0.88" stroke="#1E293B" stroke-width="3.5"/>
-          <!-- Telinga Kucing -->
           <path d="M36 33L33 17L48 25Z" fill="#FFF7ED" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
           <path d="M84 33L87 17L72 25Z" fill="#FFF7ED" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Kepala Kucing -->
           <circle cx="60" cy="50" r="24" fill="#FFF7ED" stroke="#1E293B" stroke-width="3"/>
-          <!-- Mata & Kumis -->
           <circle cx="51" cy="48" r="3.5" fill="#1E293B"/>
           <circle cx="69" cy="48" r="3.5" fill="#1E293B"/>
           <circle cx="52" cy="47" r="1.2" fill="#FFFFFF"/>
@@ -626,69 +740,214 @@
           <path d="M55 59Q60 63 65 59" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
           <circle cx="44" cy="54" r="3.5" fill="#FF7A6B" fill-opacity="0.5"/>
           <circle cx="76" cy="54" r="3.5" fill="#FF7A6B" fill-opacity="0.5"/>
-          <!-- Ring Leher -->
           <rect x="38" y="74" width="44" height="8" rx="4" fill="#FF7A6B" stroke="#1E293B" stroke-width="2.5"/>
         </svg>
 
         <!-- Maskot 2: Harimau Astronot (Tigo) -->
         <svg class="mascot-svg tiger" viewBox="0 0 120 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Harimau Astronot">
-          <!-- Badan Baju Astronot -->
           <rect x="31" y="76" width="58" height="44" rx="20" fill="#FFB703" stroke="#1E293B" stroke-width="3.5"/>
           <rect x="46" y="88" width="28" height="18" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
           <path d="M60 91L62 95L66 95.5L63 98.5L63.8 102.5L60 100.5L56.2 102.5L57 98.5L54 95.5L58 95Z" fill="#FF5A36"/>
-          <!-- Lengan -->
           <rect x="16" y="78" width="18" height="28" rx="9" transform="rotate(15 16 78)" fill="#FFB703" stroke="#1E293B" stroke-width="3.5"/>
           <rect x="86" y="78" width="18" height="28" rx="9" transform="rotate(-15 86 78)" fill="#FFB703" stroke="#1E293B" stroke-width="3.5"/>
-          <!-- Helm Kaca -->
           <circle cx="60" cy="48" r="34" fill="#FEF3C7" fill-opacity="0.85" stroke="#1E293B" stroke-width="3.5"/>
-          <!-- Telinga Harimau -->
           <circle cx="38" cy="26" r="8" fill="#FF8C42" stroke="#1E293B" stroke-width="3"/>
           <circle cx="82" cy="26" r="8" fill="#FF8C42" stroke="#1E293B" stroke-width="3"/>
-          <!-- Kepala Harimau -->
           <circle cx="60" cy="50" r="24" fill="#FF8C42" stroke="#1E293B" stroke-width="3"/>
-          <!-- Loreng Harimau -->
           <path d="M56 27V33M60 26V34M64 27V33" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
           <path d="M37 48H43M77 48H83" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Moncong Putih -->
           <ellipse cx="60" cy="57" rx="11" ry="8" fill="#FFFBEB"/>
-          <!-- Mata & Hidung -->
           <circle cx="51" cy="47" r="3.5" fill="#1E293B"/>
           <circle cx="69" cy="47" r="3.5" fill="#1E293B"/>
           <circle cx="52" cy="46" r="1.2" fill="#FFFFFF"/>
           <circle cx="70" cy="46" r="1.2" fill="#FFFFFF"/>
           <path d="M56 53H64L60 57Z" fill="#1E293B"/>
           <path d="M55 60Q60 64 65 60" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-          <!-- Ring Leher -->
           <rect x="38" y="74" width="44" height="8" rx="4" fill="#2EC4B6" stroke="#1E293B" stroke-width="2.5"/>
         </svg>
       </div>
     </section>
 
-    <!-- Tahap 1: Huruf Vokal -->
-    <div class="section-head">
-      <h2>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF7A6B"><circle cx="12" cy="12" r="10"/></svg>
-        1. Huruf Vokal (Ketuk Bunyinya!)
-      </h2>
+    <!-- HALAMAN 1: PILIH KELAS -->
+    <div id="view-home" class="view-panel active">
+      <div class="section-head">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF7A6B"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z"/></svg>
+          Pilih Kelas Belajar
+        </h2>
+      </div>
+
+      <section class="class-grid">
+        <!-- Kelas 1: PAUD / TK Calistung A-Z -->
+        <div class="class-card theme-coral" onclick="switchView('calistung')">
+          <div class="class-dots"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+          <div class="class-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="7" width="12" height="12" rx="3" fill="#FFF" stroke="#1E293B" stroke-width="2.2"/>
+              <text x="11" y="16" text-anchor="middle" fill="#1E293B" font-family="Fredoka" font-weight="700" font-size="9">A</text>
+              <rect x="19" y="7" width="12" height="12" rx="3" fill="#FFB703" stroke="#1E293B" stroke-width="2.2"/>
+              <text x="25" y="16" text-anchor="middle" fill="#1E293B" font-family="Fredoka" font-weight="700" font-size="9">B</text>
+              <rect x="12" y="20" width="12" height="12" rx="3" fill="#2EC4B6" stroke="#1E293B" stroke-width="2.2"/>
+              <text x="18" y="29" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="9">C</text>
+            </svg>
+          </div>
+          <div>
+            <div class="class-title">TK &amp; Calistung</div>
+            <div class="class-meta">Huruf A - Z &amp; Suku Kata</div>
+          </div>
+        </div>
+
+        <!-- Kelas 2: Kelas 1-2 SD -->
+        <div class="class-card theme-sky" onclick="switchView('sd12')">
+          <div class="class-dots"><span class="on"></span><span></span><span></span><span></span></div>
+          <div class="class-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <path d="M18 5C23 10 24 19 22 25H14C12 19 13 10 18 5Z" fill="#FFF" stroke="#1E293B" stroke-width="2.3"/>
+              <circle cx="18" cy="16" r="3" fill="#4D96FF"/>
+              <path d="M14 25L11 30H25L22 25" fill="#FFB703" stroke="#1E293B" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="class-title">Kelas 1 - 2 SD</div>
+            <div class="class-meta">Angka, Bentuk &amp; Kata</div>
+          </div>
+        </div>
+
+        <!-- Kelas 3: Kelas 3-4 SD -->
+        <div class="class-card theme-mint" onclick="switchView('sd34')">
+          <div class="class-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+          <div class="class-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="11" fill="#FFB703" stroke="#1E293B" stroke-width="2.3"/>
+              <ellipse cx="18" cy="18" rx="16" ry="5" transform="rotate(-20 18 18)" stroke="#FFF" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="class-title">Kelas 3 - 4 SD</div>
+            <div class="class-meta">Pecahan &amp; Bangun Datar</div>
+          </div>
+        </div>
+
+        <!-- Kelas 4: Kelas 5-6 SD -->
+        <div class="class-card theme-purple" onclick="switchView('sd56')">
+          <div class="class-dots"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+          <div class="class-icon-wrap">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <polygon points="18,5 30,12 30,24 18,31 6,24 6,12" fill="#FFF" stroke="#1E293B" stroke-width="2.3"/>
+              <path d="M18 5V18M18 18L30 12M18 18L6 12" stroke="#8367C7" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="class-title">Kelas 5 - 6 SD</div>
+            <div class="class-meta">Ruang &amp; Logika Visual</div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <section class="vowel-strip" aria-label="Huruf Vokal">
-      <button class="vowel-btn v-a" onclick="speakText('A... Apel')">a<span class="hint">apel</span></button>
-      <button class="vowel-btn v-i" onclick="speakText('I... Ikan')">i<span class="hint">ikan</span></button>
-      <button class="vowel-btn v-u" onclick="speakText('U... Ular')">u<span class="hint">ular</span></button>
-      <button class="vowel-btn v-e" onclick="speakText('E... Elang')">e<span class="hint">elang</span></button>
-      <button class="vowel-btn v-o" onclick="speakText('O... Obat')">o<span class="hint">obat</span></button>
-    </section>
+    <!-- HALAMAN 2: MODUL CALISTUNG A-Z -->
+    <div id="view-calistung" class="view-panel">
+      <div class="back-bar">
+        <button class="btn-back" onclick="switchView('home')">← Pilih Kelas</button>
+        <strong style="font-family: 'Fredoka', sans-serif; font-size: 1.05rem;">TK &amp; Calistung (A - Z)</strong>
+      </div>
 
-    <!-- Tahap 2: Semua Konsonan B sampai Z -->
-    <div class="section-head">
-      <h2>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="#4D96FF"><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
-        2. Suku Kata Lengkap (B - Z)
-      </h2>
+      <div class="section-head">
+        <h2>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FF7A6B"><circle cx="12" cy="12" r="10"/></svg>
+          1. Huruf Vokal
+        </h2>
+      </div>
+
+      <section class="vowel-strip" aria-label="Huruf Vokal">
+        <button class="vowel-btn v-a" onclick="speakText('A... Apel')">a<span class="hint">apel</span></button>
+        <button class="vowel-btn v-i" onclick="speakText('I... Ikan')">i<span class="hint">ikan</span></button>
+        <button class="vowel-btn v-u" onclick="speakText('U... Ular')">u<span class="hint">ular</span></button>
+        <button class="vowel-btn v-e" onclick="speakText('E... Elang')">e<span class="hint">elang</span></button>
+        <button class="vowel-btn v-o" onclick="speakText('O... Obat')">o<span class="hint">obat</span></button>
+      </section>
+
+      <div class="section-head">
+        <h2>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#4D96FF"><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
+          2. Suku Kata Lengkap (B - Z)
+        </h2>
+      </div>
+
+      <section class="consonant-grid" id="consonantGrid"></section>
     </div>
 
-    <section class="consonant-grid" id="consonantGrid"></section>
+    <!-- HALAMAN 3: KELAS 1-2 SD -->
+    <div id="view-sd12" class="view-panel">
+      <div class="back-bar">
+        <button class="btn-back" onclick="switchView('home')">← Pilih Kelas</button>
+        <strong style="font-family: 'Fredoka', sans-serif; font-size: 1.05rem;">Kelas 1 - 2 SD</strong>
+      </div>
+      <div class="math-grid">
+        <div class="visual-card" onclick="speakText('Mengenal Bentuk: Lingkaran, Segitiga, dan Persegi!')">
+          <div class="visual-badge" style="background: var(--coral);">▲●■</div>
+          <div>
+            <h3>Bentuk Dasar</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Ketuk &amp; kenali bentuk</p>
+          </div>
+        </div>
+        <div class="visual-card" onclick="speakText('Berhitung Buah: Tiga apel ditambah dua apel sama dengan lima apel!')">
+          <div class="visual-badge" style="background: var(--sky);">1+2</div>
+          <div>
+            <h3>Hitung Gambar</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Tambah &amp; kurang visual</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 4: KELAS 3-4 SD -->
+    <div id="view-sd34" class="view-panel">
+      <div class="back-bar">
+        <button class="btn-back" onclick="switchView('home')">← Pilih Kelas</button>
+        <strong style="font-family: 'Fredoka', sans-serif; font-size: 1.05rem;">Kelas 3 - 4 SD</strong>
+      </div>
+      <div class="math-grid">
+        <div class="visual-card" onclick="speakText('Bilangan Pecahan: Satu potong pizza dari empat bagian disebut satu per empat!')">
+          <div class="visual-badge" style="background: var(--mint);">¼</div>
+          <div>
+            <h3>Bilangan Pecahan</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Potongan kue &amp; pizza</p>
+          </div>
+        </div>
+        <div class="visual-card" onclick="speakText('Keliling Bangun Datar: Menghitung semua sisi di sekeliling taman!')">
+          <div class="visual-badge" style="background: var(--amber); color: var(--text-navy);">★</div>
+          <div>
+            <h3>Keliling Bangun</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Ukur sisi dengan gambar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HALAMAN 5: KELAS 5-6 SD -->
+    <div id="view-sd56" class="view-panel">
+      <div class="back-bar">
+        <button class="btn-back" onclick="switchView('home')">← Pilih Kelas</button>
+        <strong style="font-family: 'Fredoka', sans-serif; font-size: 1.05rem;">Kelas 5 - 6 SD</strong>
+      </div>
+      <div class="math-grid">
+        <div class="visual-card" onclick="speakText('Bangun Ruang 3D: Kubus, Balok, dan Tabung di luar angkasa!')">
+          <div class="visual-badge" style="background: var(--purple);">3D</div>
+          <div>
+            <h3>Bangun Ruang</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Kubus &amp; balok interaktif</p>
+          </div>
+        </div>
+        <div class="visual-card" onclick="speakText('Tantangan Logika: Susun pola bintang bersama Kiko dan Tigo!')">
+          <div class="visual-badge" style="background: var(--coral);">?</div>
+          <div>
+            <h3>Pola &amp; Logika</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Tebak gambar selanjutnya</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- Modal Belajar Suku Kata -->
@@ -720,7 +979,6 @@
   </div>
 
   <script>
-    // Ikon SVG sederhana berbentuk benda & hewan familiar untuk anak
     const icons = {
       bola: `<svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/><path d="M18 4V32M4 18H32" stroke="#FF5A36" stroke-width="2.5"/></svg>`,
       cabai: `<svg width="36" height="36" viewBox="0 0 36 36"><path d="M24 8C26 16 22 27 11 29C9 29 8 27 10 25C16 21 19 15 19 9Z" fill="#EF4444" stroke="#1E293B" stroke-width="2.2"/><path d="M21 9C22 6 25 5 27 6" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/></svg>`,
@@ -771,6 +1029,13 @@
 
     const completedSet = new Set(JSON.parse(localStorage.getItem('wlh_calistung_done') || '[]'));
     let activeItem = null;
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-panel').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
