@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We Local Heroes</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#5E64E8',
+              indigoDark: '#484EC7',
+              yellow: '#FACC15',
+              orange: '#F97316',
+              bg: '#F8FAFC'
+            }
+          },
+          boxShadow: {
+            'soft-card': '0 8px 20px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'pill': '0 2px 8px rgba(15, 23, 42, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Efek Washi Tape di bagian atas kartu kelas */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 66px;
+      height: 19px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(3px);
+      border-left: 2px dashed rgba(148, 163, 184, 0.45);
+      border-right: 2px dashed rgba(148, 163, 184, 0.45);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      border-radius: 3px;
+      z-index: 10;
+    }
+
+    .grade-card:nth-child(even) .washi-tape {
+      transform: translateX(-50%) rotate(2deg);
+    }
+
+    /* Animasi interaktif kartu */
+    .interactive-card {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-4px);
+    }
+    .interactive-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Transisi halaman */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-animate {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall 1.3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.5); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- NAVBAR ATAS PUTIH BERSIH (Sesuai Identitas Asli We Local Heroes) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Logo Ikon Bintang Oranye + Teks 'We Local Heroes' (Tanpa Tagline) -->
+      <button onclick="switchMainTab('petualangan')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white fill-white" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-800">
+          We Local Heroes
+        </span>
+      </button>
+
+      <!-- Tab Navigasi Utama di Tengah -->
+      <nav class="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-1.5 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <button id="tab-petualangan" onclick="switchMainTab('petualangan')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
+          Petualangan
+        </button>
+        <button id="tab-latihan" onclick="switchMainTab('latihan')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
+          Latihan Soal
+        </button>
+        <button id="tab-dongeng" onclick="switchMainTab('dongeng')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
+          Pojok Dongeng
+        </button>
+      </nav>
+
+      <!-- Indikator Kanan Navbar: Badge Bintang & Progres -->
+      <div class="order-2 sm:order-3 flex items-center gap-2">
+        <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full shadow-pill" title="Total Bintang">
+          <span class="text-amber-500 text-xs sm:text-sm">★</span>
+          <span id="nav-stars" class="font-display font-bold text-xs sm:text-sm text-slate-700">0</span>
+        </div>
+        <div class="flex items-center bg-slate-50 border border-slate-200 px-3 py-1 rounded-full shadow-pill" title="Bab Selesai">
+          <span id="nav-progress" class="font-display font-bold text-xs sm:text-sm text-slate-700">0/21</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="app-root" class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-12">
+    <!-- Konten dirender dinamis -->
+  </main>
+
+  <!-- FOOTER RINGKAS -->
+  <footer class="border-t border-slate-200/80 bg-white/80 py-4 px-4 text-center">
+    <p class="font-display font-semibold text-sm text-slate-700">We Local Heroes</p>
+    <p class="text-xs text-slate-500 mt-0.5">Belajar Interaktif &amp; Petualangan Seru Bersama Kiko &amp; Tigo</p>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div class="bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
+      <span>✨</span>
+      <span id="toast-text">Pesan</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 2. ASET ILUSTRASI (MASCOT KIKO & TIGO, JENJANG KELAS, & MAPEL)
+    // =========================================================================
+    const KIKO_TIGO_IMG = `
+      <img
+        src="GEM_PHOTO_31721F34-BB07-4E9C-86BE-27CBB82DA8D9_L0_001_2B223785-8266-48CA-8382-D6320CC348E6_IMG_1127.jpeg"
+        alt="Maskot Kiko dan Tigo"
+        onerror="this.onerror=null; this.src='https://placehold.co/240x240/FDF3E7/475569?text=Kiko+%26+Tigo';"
+        class="w-full h-full object-contain rounded-[22px]"
+      />
+    `;
+
+    const GRADE_SVGS = {
+      calistung: `<!-- Balok Huruf & Angka (Calistung) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <rect x="16" y="46" width="30" height="30" rx="8" fill="#FCA5A5" stroke="#DC2626" stroke-width="3"/>
+          <text x="24" y="67" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">A</text>
+          <rect x="52" y="46" width="30" height="30" rx="8" fill="#6EE7B7" stroke="#059669" stroke-width="3"/>
+          <text x="61" y="67" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">B</text>
+          <rect x="34" y="16" width="30" height="30" rx="8" fill="#FDE047" stroke="#D97706" stroke-width="3"/>
+          <text x="41" y="37" fill="#92400E" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">123</text>
+        </svg>`,
+      1: `<!-- Matahari Tersenyum (Kelas 1 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <g stroke="#F59E0B" stroke-width="5" stroke-linecap="round">
+            <line x1="50" y1="10" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="90"/>
+            <line x1="10" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="90" y2="50"/>
+            <line x1="22" y1="22" x2="29" y2="29"/><line x1="71" y1="71" x2="78" y2="78"/>
+            <line x1="78" y1="22" x2="71" y2="29"/><line x1="29" y1="71" x2="22" y2="78"/>
+          </g>
+          <circle cx="50" cy="50" r="24" fill="#FDE047" stroke="#F59E0B" stroke-width="3.5"/>
+          <circle cx="42" cy="46" r="2.8" fill="#78350F"/>
+          <circle cx="58" cy="46" r="2.8" fill="#78350F"/>
+          <path d="M43 55C45 59 55 59 57 55" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      2: `<!-- Bintang Ceria (Kelas 2 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <path d="M50 14L60.5 36.5L85 39.8L67 57L71.5 81.5L50 69.8L28.5 81.5L33 57L15 39.8L39.5 36.5L50 14Z" fill="#FDE68A" stroke="#D97706" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="44" cy="48" r="2.5" fill="#78350F"/>
+          <circle cx="56" cy="48" r="2.5" fill="#78350F"/>
+          <path d="M46 54C48 57 52 57 54 54" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 20L24 25L29 27L24 29L22 34L20 29L15 27L20 25L22 20Z" fill="#FFFFFF"/>
+        </svg>`,
+      3: `<!-- Roket Petualang (Kelas 3 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <path d="M35 62L22 72L28 52L35 62Z" fill="#F87171"/>
+          <path d="M62 35L72 22L52 28L62 35Z" fill="#F87171"/>
+          <path d="M28 72C24 78 22 84 22 84C22 84 28 82 34 78L28 72Z" fill="#FBBF24"/>
+          <path d="M32 68C44 68 68 48 76 24C52 32 32 56 32 68Z" fill="#FFFBEB" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M62 28C67 26 72 25 76 24C75 28 74 33 72 38L62 28Z" fill="#FB7185"/>
+          <circle cx="53" cy="47" r="7" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+        </svg>`,
+      4: `<!-- Astronot Cilik (Kelas 4 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <rect x="26" y="56" width="48" height="26" rx="12" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+          <circle cx="50" cy="42" r="22" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+          <rect x="35" y="31" width="30" height="20" rx="10" fill="#1E293B"/>
+          <path d="M40 36C42 34 46 34 49 35" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="42" y="64" width="16" height="10" rx="3" fill="#FEF08A" stroke="#D97706" stroke-width="2"/>
+        </svg>`,
+      5: `<!-- Planet Bercincin (Kelas 5 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="21" fill="#FCD34D" stroke="#D97706" stroke-width="3"/>
+          <ellipse cx="50" cy="50" rx="38" ry="11" transform="rotate(-22 50 50)" stroke="#FFFBEB" stroke-width="5"/>
+          <ellipse cx="50" cy="50" rx="38" ry="11" transform="rotate(-22 50 50)" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="22" cy="63" r="5" fill="#6EE7B7" stroke="#059669" stroke-width="2"/>
+        </svg>`,
+      6: `<!-- Pesawat Kertas (Kelas 6 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <path d="M16 48L84 22L64 78L46 60L16 48Z" fill="#FFFBEB" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M84 22L46 60L48 75L57 66" fill="#FDE68A" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="24" cy="70" r="3" fill="#6EE7B7"/>
+          <circle cx="33" cy="74" r="2.5" fill="#6EE7B7"/>
+        </svg>`,
+      smp: `<!-- Teleskop Sains (SMP Kelas 7-9) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <path d="M24 54L72 30L78 42L30 62L24 54Z" fill="#E0E7FF" stroke="#4338CA" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="50" y1="48" x2="36" y2="82" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="50" y1="48" x2="64" y2="82" stroke="#475569" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="80" cy="24" r="4" fill="#FDE047"/>
+        </svg>`
+    };
+
+    const SUBJECT_SVGS = {
+      matematika: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <rect x="10" y="10" width="44" height="44" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+        <path d="M22 24H30M26 20V28" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 24H44" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 38L28 44M28 38L22 44" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 41H44" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="40" cy="36.5" r="1.8" fill="#7C3AED"/><circle cx="40" cy="45.5" r="1.8" fill="#7C3AED"/>
+      </svg>`,
+      ipas: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="20" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+        <path d="M22 24C26 21 31 23 32 27C33 31 27 33 26 38C25 42 29 45 33 46" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+        <path d="M41 20C44 23 46 28 43 32C40 36 37 34 38 29C39 24 38 22 41 20Z" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+        <circle cx="48" cy="16" r="4" fill="#FDE047"/>
+      </svg>`,
+      bindo: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <path d="M14 18C14 15.8 15.8 14 18 14H30C31.1 14 32 14.9 32 16V48C32 46.9 31.1 46 30 46H18C15.8 46 14 44.2 14 42V18Z" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/>
+        <path d="M50 18C50 15.8 48.2 14 46 14H34C32.9 14 32 14.9 32 16V48C32 46.9 32.9 46 34 46H46C48.2 46 50 44.2 50 42V18Z" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
+        <line x1="19" y1="23" x2="27" y2="23" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="19" y1="30" x2="27" y2="30" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="37" y1="23" x2="45" y2="23" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="37" y1="30" x2="45" y2="30" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      binggris: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <rect x="12" y="14" width="32" height="24" rx="8" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2.5"/>
+        <path d="M20 38L16 45L26 38" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="20" y="30" fill="#6D28D9" font-family="Fredoka, sans-serif" font-weight="700" font-size="12">Hi!</text>
+        <rect x="28" y="30" width="24" height="18" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+        <text x="33" y="42" fill="#B45309" font-family="Fredoka, sans-serif" font-weight="700" font-size="10">ABC</text>
+      </svg>`,
+      pancasila: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <path d="M32 12L48 18V32C48 42.5 41 49.5 32 53C23 49.5 16 42.5 16 32V18L32 12Z" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+        <path d="M32 21L34.8 26.8L41 27.6L36.5 32L37.6 38.2L32 35.2L26.4 38.2L27.5 32L23 27.6L29.2 26.8L32 21Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.8"/>
+      </svg>`,
+      bjawa: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <rect x="12" y="12" width="40" height="40" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+        <path d="M32 18C25 25 21 33 21 44H43C43 33 39 25 32 18Z" fill="#FDE68A" stroke="#92400E" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="32" y1="22" x2="32" y2="44" stroke="#92400E" stroke-width="2"/>
+        <circle cx="32" cy="33" r="3" fill="#D97706"/>
+      </svg>`,
+      agama: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <path d="M32 50C32 50 14 39 14 25C14 19 18.5 15 24 15C27.5 15 30.5 17 32 19.5C33.5 17 36.5 15 40 15C45.5 15 50 19 50 25C50 39 32 50 32 50Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
+        <path d="M32 25V37M26 31H38" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      seni: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <path d="M32 14C20.9 14 12 22.1 12 32C12 41.9 20.9 50 32 50C34.8 50 37 47.8 37 45C37 43.7 36.5 42.5 35.7 41.6C35 40.8 34.6 39.8 34.6 38.7C34.6 36.2 36.6 34.2 39.1 34.2H43C48 34.2 52 30.2 52 25.2C52 18.8 43 14 32 14Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.5"/>
+        <circle cx="23" cy="28" r="3" fill="#F59E0B"/>
+        <circle cx="31" cy="22" r="3" fill="#3B82F6"/>
+        <circle cx="41" cy="24" r="3" fill="#10B981"/>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 3. DATA JENJANG KELAS, MAPEL SIBI + BAHASA JAWA, CALISTUNG, & DONGENG
+    // =========================================================================
+    // TANPA label 'Fase A', 'Fase B', 'Fase C' sesuai aturan wajib
+    const GRADES_META = [
+      {
+        id: 'calistung',
+        title: 'Calistung',
+        subtitle: 'Baca, Tulis, & Hitung',
+        cardBg: 'bg-[#FAD1DC]',
+        borderCol: 'border-[#E8A5B8]',
+        badgeBg: 'bg-white/80 text-[#9D3B56]',
+        countText: '4 modul interaktif'
+      },
+      {
+        id: 1,
+        title: 'Kelas 1 SD',
+        subtitle: '7 Mata Pelajaran',
+        cardBg: 'bg-[#F8C4B4]',
+        borderCol: 'border-[#E6A38E]',
+        badgeBg: 'bg-white/80 text-[#9C4A33]',
+        countText: '24 bab tersedia'
+      },
+      {
+        id: 2,
+        title: 'Kelas 2 SD',
+        subtitle: '7 Mata Pelajaran',
+        cardBg: 'bg-[#B4D8F8]',
+        borderCol: 'border-[#8CBDE8]',
+        badgeBg: 'bg-white/80 text-[#2B6294]',
+        countText: '25 bab tersedia'
+      },
+      {
+        id: 3,
+        title: 'Kelas 3 SD',
+        subtitle: '7 Mata Pelajaran',
+        cardBg: 'bg-[#B5E2CF]',
+        borderCol: 'border-[#89C9AE]',
+        badgeBg: 'bg-white/80 text-[#256950]',
+        countText: '28 bab tersedia'
+      },
+      {
+        id: 4,
+        title: 'Kelas 4 SD',
+        subtitle: '7 Mata Pelajaran',
+        cardBg: 'bg-[#D2C2F2]',
+        borderCol: 'border-[#B39DE0]',
+        badgeBg: 'bg-white/80 text-[#543B8A]',
+        countText: '29 bab tersedia'
+      },
+      {
+        id: 5,
+        title: 'Kelas 5 SD',
+        subtitle: '7 Mata Pelajaran',
+        cardBg: 'bg-[#FCE3A6]',
+        borderCol: 'border-[#E8C674]',
+        badgeBg: 'bg-white/80 text-[#8A620D]',
+        countText: '30 bab tersedia'
+      },
+      {
+        id: 6,
+        title: 'Kelas 6 SD',
+        subtitle: '7 Mata Pelajaran',
+        cardBg: 'bg-[#F6C1D2]',
+        borderCol: 'border-[#E099B0]',
+        badgeBg: 'bg-white/80 text-[#8F3553]',
+        countText: '28 bab tersedia'
+      },
+      {
+        id: 'smp',
+        title: 'SMP (Kelas 7–9)',
+        subtitle: '6 Mata Pelajaran',
+        cardBg: 'bg-[#C7D2FE]',
+        borderCol: 'border-[#99A8F0]',
+        badgeBg: 'bg-white/80 text-[#3730A3]',
+        countText: '24 bab tersedia'
+      }
+    ];
+
+    function getSubjectsForGrade(grade) {
+      if (grade === 1 || grade === 2) {
+        return [
+          {
+            id: 'pancasila',
+            name: 'Pendidikan Pancasila',
+            desc: 'Simbol Garuda Pancasila, aturan di rumah & sekolah',
+            cardBg: 'bg-[#F8C8B8]',
+            pillBg: 'bg-white/85 text-[#994830]',
+            icon: SUBJECT_SVGS.pancasila
+          },
+          {
+            id: 'bindo',
+            name: 'Bahasa Indonesia',
+            desc: grade === 1 ? 'Bunyi huruf, suku kata, membaca, & cerita' : 'Membaca lancar, tanda baca, & menulis kalimat',
+            cardBg: 'bg-[#FAD1DC]',
+            pillBg: 'bg-white/85 text-[#9D3B56]',
+            icon: SUBJECT_SVGS.bindo
+          },
+          {
+            id: 'matematika',
+            name: 'Matematika',
+            desc: grade === 1 ? 'Bilangan 1–20, penjumlahan, & bangun datar' : 'Bilangan s.d. 100, waktu, berat, & panjang',
+            cardBg: 'bg-[#FCE4A6]',
+            pillBg: 'bg-white/85 text-[#8F640C]',
+            icon: SUBJECT_SVGS.matematika
+          },
+          {
+            id: 'binggris',
+            name: 'Bahasa Inggris',
+            desc: 'Greetings, numbers, colors, & family',
+            cardBg: 'bg-[#D6C7F5]',
+            pillBg: 'bg-white/85 text-[#573D8C]',
+            icon: SUBJECT_SVGS.binggris
+          },
+          {
+            id: 'agama',
+            name: 'Pendidikan Agama & Budi Pekerti',
+            desc: 'Kasih sayang, jujur, hormat orang tua & guru',
+            cardBg: 'bg-[#B9DCF9]',
+            pillBg: 'bg-white/85 text-[#2A608F]',
+            icon: SUBJECT_SVGS.agama
+          },
+          {
+            id: 'seni',
+            name: 'Seni Budaya',
+            desc: 'Menggambar bentuk, warna primer, & irama lagu',
+            cardBg: 'bg-[#F7D6BF]',
+            pillBg: 'bg-white/85 text-[#8C522B]',
+            icon: SUBJECT_SVGS.seni
+          },
+          {
+            id: 'bjawa',
+            name: 'Bahasa Jawa',
+            desc: 'Perangan awak, tembang dolanan, & basa krama',
+            cardBg: 'bg-[#BEE3D3]',
+            pillBg: 'bg-white/85 text-[#26694F]',
+            icon: SUBJECT_SVGS.bjawa
+          }
+        ];
+      }
+
+      if (grade === 'smp') {
+        return [
+          {
+            id: 'matematika',
+            name: 'Matematika SMP',
+            desc: 'Bilangan bulat, aljabar, persamaan linear, & geometri',
+            cardBg: 'bg-[#F8C8B8]',
+            pillBg: 'bg-white/85 text-[#994830]',
+            icon: SUBJECT_SVGS.matematika
+          },
+          {
+            id: 'ipas',
+            name: 'IPA Terpadu',
+            desc: 'Pengukuran, zat & perubahannya, energi, & ekosistem',
+            cardBg: 'bg-[#B8E3D1]',
+            pillBg: 'bg-white/85 text-[#23694E]',
+            icon: SUBJECT_SVGS.ipas
+          },
+          {
+            id: 'bindo',
+            name: 'Bahasa Indonesia',
+            desc: 'Teks deskripsi, cerita fantasi, teks prosedur, & berita',
+            cardBg: 'bg-[#B6D9F8]',
+            pillBg: 'bg-white/85 text-[#296191]',
+            icon: SUBJECT_SVGS.bindo
+          },
+          {
+            id: 'binggris',
+            name: 'Bahasa Inggris',
+            desc: 'Introduction, descriptive text, & daily routines',
+            cardBg: 'bg-[#D5C6F4]',
+            pillBg: 'bg-white/85 text-[#573D8C]',
+            icon: SUBJECT_SVGS.binggris
+          },
+          {
+            id: 'pancasila',
+            name: 'Pendidikan Pancasila',
+            desc: 'Sejarah kelahiran Pancasila, norma, & UUD 1945',
+            cardBg: 'bg-[#FAD1DC]',
+            pillBg: 'bg-white/85 text-[#9D3B56]',
+            icon: SUBJECT_SVGS.pancasila
+          },
+          {
+            id: 'bjawa',
+            name: 'Bahasa Jawa',
+            desc: 'Teks narasi, aksara Jawa pasangan, & unggah-ungguh',
+            cardBg: 'bg-[#FCE3A6]',
+            pillBg: 'bg-white/85 text-[#8A610C]',
+            icon: SUBJECT_SVGS.bjawa
+          }
+        ];
+      }
+
+      // Kelas 3, 4, 5, 6 SD (IPAS hadir menggantikan IPA & IPS terpisah)
+      return [
+        {
+          id: 'matematika',
+          name: 'Matematika',
+          desc: grade === 3 ? 'Bilangan 1.000, perkalian, porogapit, & ukur' :
+                grade === 4 ? 'Pecahan, luas bangun datar, & piktogram' :
+                grade === 5 ? 'Bilangan desimal, KPK/FPB, & sudut' :
+                              'Rasio, bangun ruang, & peluang data',
+          cardBg: 'bg-[#F8C8B8]',
+          pillBg: 'bg-white/85 text-[#994830]',
+          icon: SUBJECT_SVGS.matematika
+        },
+        {
+          id: 'ipas',
+          name: 'IPAS (Ilmu Pengetahuan Alam dan Sosial)',
+          desc: grade === 3 ? 'Makhluk hidup, siklus, energi, & denah' :
+                grade === 4 ? 'Tumbuhan, wujud zat, gaya, & kearifan lokal' :
+                grade === 5 ? 'Cahaya, bunyi, ekosistem, & sejarah Nusantara' :
+                              'Sistem gerak, tata surya, & krisis energi',
+          cardBg: 'bg-[#B8E3D1]',
+          pillBg: 'bg-white/85 text-[#23694E]',
+          icon: SUBJECT_SVGS.ipas
+        },
+        {
+          id: 'bindo',
+          name: 'Bahasa Indonesia',
+          desc: 'Ide pokok, kalimat efektif, puisi, & laporan',
+          cardBg: 'bg-[#B6D9F8]',
+          pillBg: 'bg-white/85 text-[#296191]',
+          icon: SUBJECT_SVGS.bindo
+        },
+        {
+          id: 'binggris',
+          name: 'Bahasa Inggris',
+          desc: 'Listen, read, speak, and write daily stories',
+          cardBg: 'bg-[#D5C6F4]',
+          pillBg: 'bg-white/85 text-[#573D8C]',
+          icon: SUBJECT_SVGS.binggris
+        },
+        {
+          id: 'pancasila',
+          name: 'Pendidikan Pancasila',
+          desc: 'Gotong royong, hak & kewajiban, & Bhinneka Tunggal Ika',
+          cardBg: 'bg-[#FAD1DC]',
+          pillBg: 'bg-white/85 text-[#9D3B56]',
+          icon: SUBJECT_SVGS.pancasila
+        },
+        {
+          id: 'seni',
+          name: 'Seni Budaya',
+          desc: 'Karya dekoratif, alat musik ritmis, & tari daerah',
+          cardBg: 'bg-[#F6D7BE]',
+          pillBg: 'bg-white/85 text-[#8C522B]',
+          icon: SUBJECT_SVGS.seni
+        },
+        {
+          id: 'bjawa',
+          name: 'Bahasa Jawa',
+          desc: grade === 3 ? 'Aksara Jawa Nglegena, crita rakyat, & unggah-ungguh' :
+                grade === 4 ? 'Sandhangan Aksara Jawa, geguritan, & dolanan' :
+                grade === 5 ? 'Pasangan Aksara Jawa, tembang macapat, & pidato' :
+                              'Aksara angka, paribasan, & budaya Jawa Timur',
+          cardBg: 'bg-[#FCE3A6]',
+          pillBg: 'bg-white/85 text-[#8A610C]',
+          icon: SUBJECT_SVGS.bjawa
+        }
+      ];
+    }
+
+    // Bank Bab & Kuis Lengkap
+    const CHAPTER_DATABASE = {
+      '1-bindo': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Bunyi Apa? (Mengenal Huruf Vokal & Suku Kata)',
+          summary: 'Belajar membedakan huruf vokal (a, i, u, e, o) dan mengeja kata benda di sekitar.',
+          ringkasanMateri: [
+            'Huruf vokal ada 5, yaitu: <strong>a, i, u, e, o</strong>.',
+            'Contoh kata berawalan suku kata <strong>bo-</strong> adalah <em>bo-la</em> dan <em>bo-ne-ka</em>.'
+          ],
+          questions: [
+            {
+              q: 'Manakah di bawah ini yang termasuk kelompok 5 huruf vokal?',
+              options: ['a, b, c, d, e', 'a, i, u, e, o', 'b, c, d, f, g', 'k, l, m, n, p'],
+              answer: 1,
+              explanation: 'Huruf vokal dalam bahasa Indonesia ada 5, yaitu a, i, u, e, dan o.'
+            },
+            {
+              q: 'Benda bulat yang ditendang saat bermain sepak bola diawali suku kata...',
+              options: ['ba-', 'bi-', 'bo-', 'be-'],
+              answer: 2,
+              explanation: 'Benda tersebut adalah "bo-la", diawali dengan suku kata bo-.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Ayo Bermain! (Tanda Tanya & Tanda Seru)',
+          summary: 'Mengenal kalimat tanya (?) dan kalimat ajakan/larangan (!) di tempat bermain.',
+          ringkasanMateri: [
+            'Kalimat tanya diakhiri tanda tanya (<strong>?</strong>), contoh: <em>Siapa namamu?</em>',
+            'Kalimat ajakan atau larangan diakhiri tanda seru (<strong>!</strong>), contoh: <em>Hati-hati saat berlari!</em>'
+          ],
+          questions: [
+            {
+              q: 'Tanda baca yang tepat untuk kalimat "Di mana rumahmu..." adalah...',
+              options: ['Tanda titik (.)', 'Tanda tanya (?)', 'Tanda koma (,)', 'Tanda hubung (-)'],
+              answer: 1,
+              explanation: 'Karena menanyakan tempat, kalimat tersebut diakhiri tanda tanya (?).'
+            }
+          ]
+        }
+      ],
+      '1-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Ayo Membilang Sampai dengan 10',
+          summary: 'Menghitung banyak benda dan membandingkan jumlah bilangan 1–10.',
+          ringkasanMateri: [
+            'Bilangan 1 sampai 10 urut: <strong>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</strong>.',
+            'Jika apel ada 7 dan jeruk ada 5, maka apel <strong>lebih banyak</strong> daripada jeruk.'
+          ],
+          questions: [
+            {
+              q: 'Bilangan yang tepat setelah angka 6 adalah...',
+              options: ['5', '7', '8', '9'],
+              answer: 1,
+              explanation: 'Urutan hitung maju: 5, 6, 7, 8. Jadi setelah 6 adalah 7.'
+            },
+            {
+              q: 'Rani punya 4 pensil warna, Dito punya 7 pensil warna. Pensil siapa yang lebih sedikit?',
+              options: ['Dito', 'Rani', 'Sama banyak', 'Tidak ada'],
+              answer: 1,
+              explanation: '4 lebih kecil dari 7, sehingga pensil milik Rani lebih sedikit.'
+            }
+          ]
+        }
+      ],
+      '1-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Perangan Awak (Anggota Tubuh dalam Basa Jawa)',
+          summary: 'Mengenal nama anggota tubuh dalam basa Ngoko dan basa Krama.',
+          ringkasanMateri: [
+            '<strong>Mripat</strong> (Ngoko) = <strong>Paningal</strong> (Krama) artinya Mata.',
+            '<strong>Tangan</strong> (Ngoko) = <strong>Asta</strong> (Krama) artinya Tangan.'
+          ],
+          questions: [
+            {
+              q: 'Perangan awak kang gunane kanggo mirsani (melihat) yaiku...',
+              options: ['Kuping', 'Mripat', 'Irung', 'Sikil'],
+              answer: 1,
+              explanation: 'Mripat (mata) gunane kanggo mirsani utawa ndeleng.'
+            },
+            {
+              q: 'Basa kramane "tangan" yaiku...',
+              options: ['Asta', 'Grana', 'Paningal', 'Mustaka'],
+              answer: 0,
+              explanation: 'Tangan basa kramane yaiku "asta".'
+            }
+          ]
+        }
+      ],
+      '3-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Bilangan Cacah Sampai 1.000 & Nilai Tempat',
+          summary: 'Menentukan nilai tempat ratusan, puluhan, satuan, serta membandingkan bilangan.',
+          ringkasanMateri: [
+            'Pada bilangan <strong>475</strong>: 4 adalah ratusan (400), 7 adalah puluhan (70), dan 5 adalah satuan (5).',
+            'Tanda <strong>&gt;</strong> artinya lebih besar dari, tanda <strong>&lt;</strong> artinya lebih kecil dari.'
+          ],
+          questions: [
+            {
+              q: 'Nilai tempat angka 6 pada bilangan 682 adalah...',
+              options: ['Satuan', 'Puluhan', 'Ratusan', 'Ribuan'],
+              answer: 2,
+              explanation: 'Angka 6 berada di posisi paling depan dari tiga digit, sehingga bernilai 600 (Ratusan).'
+            },
+            {
+              q: 'Hasil dari 325 + 148 adalah...',
+              options: ['463', '473', '483', '573'],
+              answer: 1,
+              explanation: '325 + 148 = 473.'
+            }
+          ]
+        }
+      ],
+      '3-ipas': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Mari Kenali Hewan di Sekitar Kita (Vertebrata & Invertebrata)',
+          summary: 'Mengelompokkan hewan bertulang belakang dan tidak bertulang belakang.',
+          ringkasanMateri: [
+            '<strong>Hewan Vertebrata</strong> memiliki tulang belakang, contoh: kucing, ikan, burung, katak.',
+            '<strong>Hewan Invertebrata</strong> tidak memiliki tulang belakang, contoh: kupu-kupu, siput, cacing.'
+          ],
+          questions: [
+            {
+              q: 'Manakah kelompok hewan yang termasuk vertebrata (bertulang belakang)?',
+              options: ['Siput, cacing, kupu-kupu', 'Ikan, burung, kelinci', 'Ubur-ubur, semut, belalang', 'Cumi-cumi, kerang, lebah'],
+              answer: 1,
+              explanation: 'Ikan, burung, dan kelinci memiliki susunan tulang belakang di dalam tubuhnya.'
+            }
+          ]
+        }
+      ],
+      '3-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Sinau Aksara Jawa Nglegena (Ha Na Ca Ra Ka)',
+          summary: 'Mengenal 20 aksara Jawa legena (carakan) beserta urutannya.',
+          ringkasanMateri: [
+            'Aksara Jawa cacahe ana 20: <strong>ha, na, ca, ra, ka | da, ta, sa, wa, la | pa, dha, ja, ya, nya | ma, ga, ba, tha, nga</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Cacahe (jumlah) aksara Jawa nglegena utawa carakan ana pira?',
+              options: ['15 aksara', '20 aksara', '24 aksara', '26 aksara'],
+              answer: 1,
+              explanation: 'Aksara Jawa carakan/nglegena cacahe ana 20 wiwit saka "ha" nganti "nga".'
+            },
+            {
+              q: 'Urutan telung aksara Jawa sawise "ha, na, ca..." yaiku...',
+              options: ['da, ta, sa', 'ra, ka, da', 'pa, dha, ja', 'ma, ga, ba'],
+              answer: 1,
+              explanation: 'Baris kapisan aksara Jawa unine: ha - na - ca - ra - ka.'
+            }
+          ]
+        }
+      ]
+    };
+
+    function getChaptersForSubject(grade, subjectId) {
+      const key = `${grade}-${subjectId}`;
+      if (CHAPTER_DATABASE[key]) return CHAPTER_DATABASE[key];
+
+      const gradeLabel = grade === 'smp' ? 'SMP' : `Kelas ${grade} SD`;
+      const subjectObj = getSubjectsForGrade(grade).find(s => s.id === subjectId);
+      const subjName = subjectObj ? subjectObj.name : 'Mata Pelajaran';
+
+      const templates = {
+        matematika: [
+          {
+            id: 'bab1',
+            number: 'Bab 1',
+            title: `Bilangan & Operasi Hitung — ${gradeLabel}`,
+            summary: `Memahami konsep bilangan, pola hitung, dan penyelesaian soal cerita sesuai Buku SIBI ${gradeLabel}.`,
+            ringkasanMateri: [
+              `Materi ini disusun sesuai capaian pembelajaran <strong>Matematika ${gradeLabel}</strong> Kurikulum Merdeka (SIBI).`,
+              'Kerjakan soal secara bertahap: pahami yang diketahui, tentukan operasi hitung, lalu periksa hasilnya.'
+            ],
+            questions: [
+              {
+                q: 'Bangun datar yang memiliki 4 sisi sama panjang dan 4 sudut siku-siku adalah...',
+                options: ['Segitiga', 'Persegi', 'Lingkaran', 'Trapesium'],
+                answer: 1,
+                explanation: 'Persegi memiliki 4 sisi yang sama panjang dan keempat sudutnya siku-siku (90 derajat).'
+              },
+              {
+                q: 'Panjang pita Rina adalah 2 meter. Jika diubah ke sentimeter (cm), panjangnya menjadi...',
+                options: ['20 cm', '100 cm', '200 cm', '2.000 cm'],
+                answer: 2,
+                explanation: '1 meter = 100 cm, maka 2 meter = 200 cm.'
+              }
+            ]
+          }
+        ],
+        ipas: [
+          {
+            id: 'bab1',
+            number: 'Bab 1',
+            title: `Eksplorasi Alam & Lingkungan — ${gradeLabel}`,
+            summary: `Mengamati fenomena alam, makhluk hidup, serta interaksi sosial masyarakat.`,
+            ringkasanMateri: [
+              'Tumbuhan hijau membuat makanannya sendiri melalui proses <strong>fotosintesis</strong> dengan bantuan cahaya matahari.',
+              'Sumber energi panas dan cahaya terbesar bagi bumi adalah <strong>Matahari</strong>.'
+            ],
+            questions: [
+              {
+                q: 'Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...',
+                options: ['Daun', 'Bunga', 'Akar', 'Buah'],
+                answer: 2,
+                explanation: 'Akar berada di dalam tanah dan bertugas menyerap air serta mineral untuk tumbuhan.'
+              }
+            ]
+          }
+        ],
+        bjawa: [
+          {
+            id: 'bab1',
+            number: 'Bab 1',
+            title: `Kawruh Basa & Budaya Jawa — ${gradeLabel}`,
+            summary: 'Belajar unggah-ungguh basa, aksara Jawa, lan pitutur luhur kabudayan Jawa.',
+            ringkasanMateri: [
+              'Basa Jawa nduweni tataran unggah-ungguh: <strong>Ngoko</strong> (kanggo kanca) lan <strong>Krama</strong> (kanggo wong tuwa/guru).',
+              'Paribasan: <em>Rukun agawe santosa, crah agawe bubrah</em>.'
+            ],
+            questions: [
+              {
+                q: 'Yen ketemu Bapak/Ibu Guru ing wayah esuk, becike ngucapake...',
+                options: ['Sugeng dalu, Pak/Bu', 'Sugeng enjang, Pak/Bu', 'Sugeng sonten, Pak/Bu', 'Mangga rumiyin'],
+                answer: 1,
+                explanation: 'Sugeng enjang tegese selamat pagi dalam basa Krama.'
+              }
+            ]
+          }
+        ]
+      };
+
+      if (templates[subjectId]) return templates[subjectId];
+
+      return [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: `Materi Inti ${subjName} — ${gradeLabel}`,
+          summary: `Pengenalan konsep dasar, literasi, dan penerapan materi ${subjName} sesuai Buku SIBI.`,
+          ringkasanMateri: [
+            `Materi <strong>${subjName} (${gradeLabel})</strong> disusun untuk melatih pemahaman dan sikap positif siswa.`,
+            'Bacalah setiap pertanyaan dengan teliti sebelum memilih jawaban yang paling tepat.'
+          ],
+          questions: [
+            {
+              q: 'Sikap yang baik ketika melihat teman kesulitan membawa buku di kelas adalah...',
+              options: ['Membiarkannya saja', 'Menertawakannya', 'Segera membantu membawakannya', 'Pura-pura tidak melihat'],
+              answer: 2,
+              explanation: 'Tolong-menolong dalam kebaikan adalah sikap terpuji yang mempererat kerukunan.'
+            }
+          ]
+        }
+      ];
+    }
+
+    // Data Pojok Dongeng Nusantara
+    const STORIES_DATA = [
+      {
+        id: 'kancil-buaya',
+        title: 'Si Kancil dan Buaya Sungai Brantas',
+        origin: 'Fabel Nusantara • Pesan Kecerdikan',
+        cardBg: 'bg-[#FCE3A6]',
+        emoji: '🦌',
+        paragraphs: [
+          'Pada suatu pagi yang cerah, Si Kancil berjalan-jalan di tepi Sungai Brantas yang jernih. Di seberang sungai, tampak pohon jambu air yang sedang berbuah lebat dan ranum.',
+          'Karena arus sungai cukup deras, Kancil mencari akal agar bisa menyeberang dengan aman. Ia pun menyapa Pak Buaya dengan sopan dan berkata bahwa Raja Hutan ingin menghitung jumlah buaya untuk dibagikan hadiah istimewa.',
+          'Para buaya pun berbaris rapi dari tepi sungai hingga ke seberang. Kancil melompat di atas punggung mereka sambil berhitung "Satu, dua, tiga..." hingga tiba di seberang dengan selamat, lalu berterima kasih dengan ramah.',
+          'Pesan moral: Kecerdikan dan ketenangan berpikir dapat membantu kita menyelesaikan rintangan yang sulit.'
+        ]
+      },
+      {
+        id: 'timun-mas',
+        title: 'Timun Mas dan Biji Ajaib',
+        origin: 'Cerita Rakyat Jawa Tengah • Pesan Keberanian',
+        cardBg: 'bg-[#B5E2CF]',
+        emoji: '🥒',
+        paragraphs: [
+          'Mbok Sirni merawat Timun Mas dengan penuh kasih sayang hingga tumbuh menjadi gadis yang rajin, cerdas, dan pemberani.',
+          'Ketika raksasa Buto Ijo datang menagih janji, Timun Mas membawa empat bungkusan kecil berisi biji mentimun, jarum, garam, dan terasi sebagai bekal perlindungan diri.',
+          'Dengan keberanian dan doa, satu per satu bungkusan itu dilemparkan hingga menjadi hutan bambu dan lautan lumpur yang menghentikan Buto Ijo. Timun Mas pun kembali ke rumah dengan selamat dan hidup bahagia bersama Mbok Sirni.',
+          'Pesan moral: Keberanian, ikhtiar, dan doa selalu membawa jalan keluar dalam menghadapi kesulitan.'
+        ]
+      },
+      {
+        id: 'keong-mas',
+        title: 'Legenda Keong Mas dari Kerajaan Daha',
+        origin: 'Cerita Rakyat Jawa Timur • Pesan Kesabaran',
+        cardBg: 'bg-[#B4D8F8]',
+        emoji: '🐚',
+        paragraphs: [
+          'Putri Candra Kirana yang baik hati dikutuk menjadi seekor keong emas dan hanyut terbawa aliran sungai hingga tersangkut di jala seorang nenek yang ramah bernama Nenek Dadapan.',
+          'Nenek Dadapan merawat keong emas itu dengan tulus di tempayan air. Setiap kali nenek pergi mencari kayu bakar, rumah kecilnya selalu sudah bersih dan tersaji makanan hangat.',
+          'Berkat ketulusan hati Nenek Dadapan dan kesetiaan Raden Inu Kertapati yang mencarinya, kutukan pun sirna dan Putri Candra Kirana kembali menjadi manusia.',
+          'Pesan moral: Kebaikan hati yang tulus kepada sesama makhluk hidup akan selalu membuahkan kebahagiaan.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. NAVIGASI UTAMA & SUB-NAVIGASI
+    // =========================================================================
+    function switchMainTab(tab) {
+      appState.mainTab = tab;
+      if (tab === 'petualangan') {
+        appState.subView = 'grades';
+        appState.selectedGrade = null;
+        appState.selectedSubjectId = null;
+        appState.selectedChapterId = null;
+      } else if (tab === 'dongeng') {
+        appState.selectedStoryId = null;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectGrade(gradeId) {
+      appState.mainTab = 'petualangan';
+      appState.selectedGrade = gradeId;
+      appState.selectedSubjectId = null;
+      appState.selectedChapterId = null;
+      appState.subView = (gradeId === 'calistung') ? 'calistung' : 'subjects';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectSubject(subjectId) {
+      appState.subView = 'chapters';
+      appState.selectedSubjectId = subjectId;
+      appState.selectedChapterId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChapter(chapterId) {
+      appState.subView = 'lesson';
+      appState.selectedChapterId = chapterId;
+      appState.quizState = {
+        currentQuestionIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        finished: false
+      };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSpecialExam(examType) {
+      appState.subView = 'lesson';
+      appState.selectedSubjectId = 'exam';
+      appState.selectedChapterId = examType;
+      appState.quizState = {
+        currentQuestionIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        finished: false
+      };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getExamModule(grade, examType) {
+      const gradeLabel = grade === 'smp' ? 'SMP' : `Kelas ${grade} SD`;
+      if (examType === 'tka-matematika') {
+        return {
+          id: 'tka-matematika',
+          number: 'Persiapan Ujian',
+          title: 'Latihan TKA Matematika Kelas 6 SD',
+          summary: 'Simulasi Tes Kemampuan Akademik (TKA) Matematika: Bilangan, Rasio, & Geometri.',
+          ringkasanMateri: [
+            'Perhatikan satuan ukuran dan langkah pengerjaan pada soal cerita TKA Matematika.',
+            'Gunakan konsep KPK, perbandingan senilai, dan keliling bangun datar.'
+          ],
+          questions: [
+            {
+              q: 'Lampu A menyala setiap 6 detik, lampu B menyala setiap 8 detik. Keduanya menyala bersamaan lagi setiap...',
+              options: ['14 detik', '24 detik', '36 detik', '48 detik'],
+              answer: 1,
+              explanation: 'KPK dari 6 dan 8 adalah 24 detik.'
+            },
+            {
+              q: 'Perbandingan kelereng Andi dan Budi adalah 3 : 5. Jika jumlah kelereng mereka 40 butir, banyak kelereng Andi adalah...',
+              options: ['15 butir', '20 butir', '24 butir', '25 butir'],
+              answer: 0,
+              explanation: '3 / (3 + 5) × 40 = 3/8 × 40 = 15 butir.'
+            }
+          ]
+        };
+      }
+
+      if (examType === 'tka-bindo') {
+        return {
+          id: 'tka-bindo',
+          number: 'Persiapan Ujian',
+          title: 'Latihan TKA Bahasa Indonesia Kelas 6 SD',
+          summary: 'Simulasi Tes Kemampuan Akademik (TKA) Literasi Membaca, Kata Baku, & Makna Ungkapan.',
+          ringkasanMateri: [
+            'Gunakan kata baku sesuai Kamus Besar Bahasa Indonesia (KBBI).',
+            'Pahami makna ungkapan berdasarkan konteks kalimat.'
+          ],
+          questions: [
+            {
+              q: 'Manakah penulisan kata baku yang tepat di bawah ini?',
+              options: ['Apotik - Praktek', 'Apotek - Praktik', 'Apotik - Praktik', 'Apotek - Praktek'],
+              answer: 1,
+              explanation: 'Penulisan baku menurut KBBI adalah "apotek" dan "praktik".'
+            }
+          ]
+        };
+      }
+
+      const isSAS = examType === 'sas';
+      return {
+        id: examType,
+        number: isSAS ? 'Latihan SAS' : 'Latihan STS',
+        title: isSAS ? `Latihan Sumatif Akhir Semester (SAS) — ${gradeLabel}` : `Latihan Sumatif Tengah Semester (STS) — ${gradeLabel}`,
+        summary: `Latihan soal gabungan Kurikulum Merdeka (SIBI) & Bahasa Jawa untuk ${gradeLabel}.`,
+        ringkasanMateri: [
+          `Paket latihan ini menggabungkan soal Matematika, Bahasa Indonesia, Pendidikan Pancasila, dan Bahasa Jawa.`
+        ],
+        questions: [
+          {
+            q: '[Bahasa Jawa] Yen matur marang Bapak utawa Ibu Guru becike nganggo basa...',
+            options: ['Ngoko lugu', 'Krama alus', 'Basa gaul', 'Basa kasar'],
+            answer: 1,
+            explanation: 'Matur marang wong sing luwih tuwa becike nganggo basa Krama alus.'
+          },
+          {
+            q: '[Pendidikan Pancasila] Semboyan bangsa Indonesia yang tertulis pada pita Garuda Pancasila adalah...',
+            options: ['Tut Wuri Handayani', 'Bhinneka Tunggal Ika', 'Ing Ngarsa Sung Tuladha', 'Rawe-Rawe Rantas'],
+            answer: 1,
+            explanation: 'Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua.'
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 5. RENDERERS
+    // =========================================================================
+    function render() {
+      updateNavbarIndicators();
+      const root = document.getElementById('app-root');
+
+      if (appState.mainTab === 'latihan') {
+        root.innerHTML = renderLatihanTab();
+        return;
+      }
+
+      if (appState.mainTab === 'dongeng') {
+        root.innerHTML = renderDongengTab();
+        return;
+      }
+
+      // Tab 'petualangan'
+      if (appState.subView === 'grades') {
+        root.innerHTML = renderHomeGradesView();
+      } else if (appState.subView === 'calistung') {
+        root.innerHTML = renderCalistungView();
+      } else if (appState.subView === 'subjects') {
+        root.innerHTML = renderSubjectsView();
+      } else if (appState.subView === 'chapters') {
+        root.innerHTML = renderChaptersView();
+      } else if (appState.subView === 'lesson') {
+        root.innerHTML = renderLessonView();
+      }
+    }
+
+    // --- HALAMAN UTAMA: BANNER HERO KIKO & TIGO + GRID KARTU JENJANG KELAS ---
+    function renderHomeGradesView() {
+      const gradeCardsHtml = GRADES_META.map(item => `
+        <button
+          onclick="selectGrade(${typeof item.id === 'string' ? `'${item.id}'` : item.id})"
+          class="grade-card interactive-card relative text-left rounded-[26px] ${item.cardBg} border-2 ${item.borderCol} p-4 sm:p-5 pt-7 shadow-soft-card flex flex-col justify-between min-h-[210px] sm:min-h-[230px] focus:outline-none focus:ring-4 focus:ring-indigo-200"
+        >
+          <!-- Tempelan Washi Tape -->
+          <div class="washi-tape"></div>
+
+          <!-- Ilustrasi SVG -->
+          <div class="my-auto py-1">
+            ${GRADE_SVGS[item.id]}
+          </div>
+
+          <!-- Nama Kelas & Jumlah Bab (Tanpa label Fase) -->
+          <div class="mt-2">
+            <h2 class="font-display font-bold text-lg sm:text-2xl text-slate-800 leading-tight">
+              ${item.title}
+            </h2>
+            <p class="text-xs font-semibold text-slate-700/80 mt-0.5">
+              ${item.subtitle}
+            </p>
+            <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${item.badgeBg}">
+              <span>📚 ${item.countText}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      return `
+        <div class="view-animate">
+          <!-- BANNER HERO UNGU/INDIGO KIKO & TIGO (Identitas Asli We Local Heroes) -->
+          <section class="rounded-[28px] bg-gradient-to-r from-[#5B67EA] via-[#686DE0] to-[#7B68EE] p-5 sm:p-7 mb-6 shadow-soft-card text-white flex items-center justify-between gap-4">
+            <div class="max-w-lg">
+              <span class="inline-block bg-white text-[#4F5BD5] text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm mb-3">
+                Hallo sahabat We Local Heroes!
+              </span>
+              <h1 class="font-display font-bold text-xl sm:text-3xl leading-snug">
+                Ayo ikuti jalur petualangan belajar bersama Kiko &amp; Tigo!
+              </h1>
+              <button
+                onclick="speakText('Hallo sahabat We Local Heroes! Ayo ikuti jalur petualangan belajar bersama Kiko dan Tigo!')"
+                class="mt-4 inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#fde047] active:scale-95 text-slate-900 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md transition"
+              >
+                <span>🔊</span>
+                <span>Dengar Sapaan</span>
+              </button>
+            </div>
+
+            <!-- Kotak Ilustrasi Maskot Kiko & Tigo -->
+            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-[#FDF3E7] border-2 border-white/70 shadow-md p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+              ${KIKO_TIGO_IMG}
+            </div>
+          </section>
+
+          <!-- Judul Bagian Pilih Kelas (Tanpa badge Kurikulum Merdeka & Bahasa Jawa) -->
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800">
+              Pilih Jenjang Kelasmu
+            </h2>
+          </div>
+
+          <!-- GRID 2 KOLOM KARTU JENJANG TERPISAH -->
+          <div class="grid grid-cols-2 gap-4 sm:gap-5 pt-2">
+            ${gradeCardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN CALISTUNG (Ketika Kartu 'Calistung' diklik) ---
+    function renderCalistungView() {
+      const vowels = [
+        { letter: 'a', word: 'apel', bg: 'bg-[#F87171]' },
+        { letter: 'i', word: 'ikan', bg: 'bg-[#34D399]' },
+        { letter: 'u', word: 'udara', bg: 'bg-[#60A5FA]' },
+        { letter: 'e', word: 'elang', bg: 'bg-[#A78BFA]' },
+        { letter: 'o', word: 'objek', bg: 'bg-[#FBBF24]' }
+      ];
+
+      const wordCards = [
+        { pair: 'Bb', word: 'bola', emoji: '⚽', bg: 'bg-[#F87171]' },
+        { pair: 'Dd', word: 'dadu', emoji: '🎲', bg: 'bg-[#34D399]' },
+        { pair: 'Rr', word: 'roket', emoji: '🚀', bg: 'bg-[#60A5FA]' },
+        { pair: 'Tt', word: 'topi', emoji: '👒', bg: 'bg-[#FBBF24]' },
+        { pair: 'Aa', word: 'apel', emoji: '🍎', bg: 'bg-[#A78BFA]' },
+        { pair: 'Kk', word: 'kawan', emoji: '🐻', bg: 'bg-[#FB7185]' }
+      ];
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="switchMainTab('petualangan')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Kembali ke Pilih Kelas</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#FAD1DC] text-[#9D3B56]">
+              Jenjang: Calistung
+            </span>
+          </div>
+
+          <!-- 1. Huruf Vokal (Ketuk Bunyinya!) -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-[#F87171]"></span>
+              <h2 class="font-display font-bold text-lg text-slate-800">
+                1. Huruf Vokal (Ketuk Bunyinya!)
+              </h2>
+            </div>
+            <div class="grid grid-cols-5 gap-2.5 sm:gap-3.5">
+              ${vowels.map(v => `
+                <button
+                  onclick="speakText('${v.letter.toUpperCase()}... ${v.word}')"
+                  class="interactive-card ${v.bg} rounded-2xl p-3 sm:p-4 text-white text-center shadow-soft-card flex flex-col items-center justify-center"
+                >
+                  <span class="font-display font-bold text-2xl sm:text-3xl">${v.letter}</span>
+                  <span class="mt-1.5 bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full">
+                    ${v.word}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 2. Kartu Kata & Ilustrasi -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-[#3B82F6]"></span>
+              <h2 class="font-display font-bold text-lg text-slate-800">
+                2. Kartu Kata &amp; Ilustrasi
+              </h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              ${wordCards.map(c => `
+                <button
+                  onclick="speakText('Huruf ${c.pair[0]}... ${c.word}')"
+                  class="interactive-card ${c.bg} rounded-[22px] p-4 text-white text-left shadow-soft-card flex flex-col justify-between min-h-[120px]"
+                >
+                  <div class="flex items-start justify-between">
+                    <span class="font-display font-bold text-2xl sm:text-3xl">${c.pair}</span>
+                    <span class="w-11 h-11 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-sm">
+                      ${c.emoji}
+                    </span>
+                  </div>
+                  <span class="mt-3 inline-block w-fit bg-white/25 text-white text-xs font-bold px-3 py-1 rounded-full">
+                    ${c.word}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 shadow-sm">
+            <strong>Petunjuk:</strong> Ketuk kartu warna-warni di atas untuk mendengarkan bunyi huruf dan kosakatanya!
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN MATA PELAJARAN PER KELAS (Tanpa label Fase) ---
+    function renderSubjectsView() {
+      const grade = appState.selectedGrade;
+      const gradeMeta = GRADES_META.find(g => g.id === grade);
+      const subjects = getSubjectsForGrade(grade);
+
+      const subjectCardsHtml = subjects.map(subj => {
+        const chapters = getChaptersForSubject(grade, subj.id);
+        return `
+          <button
+            onclick="selectSubject('${subj.id}')"
+            class="interactive-card text-left rounded-[24px] ${subj.cardBg} border border-white/80 p-4 sm:p-5 shadow-soft-card flex flex-col justify-between min-h-[170px] focus:outline-none focus:ring-4 focus:ring-indigo-200"
+          >
+            <div class="flex items-start justify-between gap-2.5">
+              <div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-snug">
+                  ${subj.name}
+                </h3>
+                <p class="text-xs text-slate-700/85 mt-1 leading-relaxed line-clamp-2">
+                  ${subj.desc}
+                </p>
+              </div>
+              <div class="shrink-0 bg-white/65 p-1.5 rounded-2xl">
+                ${subj.icon}
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${subj.pillBg} shadow-sm">
+                ${chapters.length} bab siap
+              </span>
+              <span class="w-7 h-7 rounded-full bg-white/75 flex items-center justify-center text-slate-700 font-bold text-sm">
+                →
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const examSectionHtml = grade === 6 ? `
+        <div class="mt-8">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">
+            PERSIAPAN UJIAN
+          </p>
+          <h2 class="font-display font-bold text-xl text-slate-800 mb-3">
+            Latihan TKA
+          </h2>
+          <div class="space-y-3">
+            <button onclick="startSpecialExam('tka-matematika')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-base px-4 py-4">TKA</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan TKA Matematika</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+            <button onclick="startSpecialExam('tka-bindo')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-base px-4 py-4">TKA</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan TKA Bahasa Indonesia</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+          </div>
+        </div>
+      ` : `
+        <div class="mt-8">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">
+            PERSIAPAN UJIAN
+          </p>
+          <h2 class="font-display font-bold text-xl text-slate-800 mb-3">
+            Latihan Evaluasi ${gradeMeta.title}
+          </h2>
+          <div class="space-y-3">
+            <button onclick="startSpecialExam('sts')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-sm sm:text-base px-4 py-4">STS</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan Sumatif Tengah Semester</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+            <button onclick="startSpecialExam('sas')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-sm sm:text-base px-4 py-4">SAS</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan Sumatif Akhir Semester</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="switchMainTab('petualangan')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Kembali ke Pilih Kelas</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full ${gradeMeta.cardBg} text-slate-800">
+              ${gradeMeta.title}
+            </span>
+          </div>
+
+          <div class="mb-4">
+            <h1 class="font-display font-bold text-2xl text-slate-800">
+              Mata Pelajaran ${gradeMeta.title}
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Pilih mata pelajaran di bawah ini untuk mulai belajar
+            </p>
+          </div>
+
+          <!-- Grid 2 Kolom Kartu Mata Pelajaran -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${subjectCardsHtml}
+          </div>
+
+          <!-- Bagian Persiapan Ujian -->
+          ${examSectionHtml}
+        </div>
+      `;
+    }
+
+    // --- HALAMAN DAFTAR BAB DALAM MATA PELAJARAN ---
+    function renderChaptersView() {
+      const grade = appState.selectedGrade;
+      const gradeMeta = GRADES_META.find(g => g.id === grade);
+      const subjectId = appState.selectedSubjectId;
+      const subject = getSubjectsForGrade(grade).find(s => s.id === subjectId);
+      const chapters = getChaptersForSubject(grade, subjectId);
+
+      const chaptersHtml = chapters.map((chap, idx) => {
+        const compKey = `${grade}-${subjectId}-${chap.id}`;
+        const savedScore = appState.completedChapters[compKey];
+        const isDone = savedScore !== undefined;
+
+        return `
+          <button
+            onclick="selectChapter('${chap.id}')"
+            class="interactive-card w-full text-left bg-white hover:bg-indigo-50/40 border-2 ${isDone ? 'border-emerald-300' : 'border-slate-200/80'} rounded-[22px] p-4 sm:p-5 shadow-soft-card flex items-center justify-between gap-4"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl ${subject.cardBg} flex items-center justify-center font-display font-bold text-slate-800 shrink-0 text-sm">
+                ${idx + 1}
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wide text-indigo-600">${chap.number}</span>
+                  ${isDone ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">✓ Selesai (${savedScore}%)</span>` : ''}
+                </div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 mt-0.5">
+                  ${chap.title}
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                  ${chap.summary}
+                </p>
+              </div>
+            </div>
+            <div class="shrink-0 bg-slate-100 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl">
+              Belajar →
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="selectGrade(${typeof grade === 'string' ? `'${grade}'` : grade})" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Mapel ${gradeMeta.title}</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full ${subject.cardBg} text-slate-800">
+              ${gradeMeta.title}
+            </span>
+          </div>
+
+          <div class="${subject.cardBg} rounded-[26px] p-5 mb-5 flex items-center gap-4 shadow-soft-card">
+            <div class="bg-white/80 p-2.5 rounded-2xl shrink-0">
+              ${subject.icon}
+            </div>
+            <div>
+              <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+                ${subject.name}
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-700/90 mt-0.5">
+                ${subject.desc}
+              </p>
+            </div>
+          </div>
+
+          <h2 class="font-display font-bold text-lg text-slate-800 mb-3">
+            Pilih Bab Materi
+          </h2>
+
+          <div class="space-y-3.5">
+            ${chaptersHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN MATERI & KUIS INTERAKTIF ---
+    function renderLessonView() {
+      const grade = appState.selectedGrade;
+      const gradeMeta = GRADES_META.find(g => g.id === grade);
+      const subjectId = appState.selectedSubjectId;
+      const chapterId = appState.selectedChapterId;
+
+      const isExam = (subjectId === 'exam');
+      const chapter = isExam
+        ? getExamModule(grade, chapterId)
+        : getChaptersForSubject(grade, subjectId).find(c => c.id === chapterId);
+
+      const qState = appState.quizState;
+      const totalQ = chapter.questions.length;
+
+      const backAction = isExam
+        ? `selectGrade(${typeof grade === 'string' ? `'${grade}'` : grade})`
+        : `selectSubject('${subjectId}')`;
+      const backLabel = isExam ? `Mapel ${gradeMeta.title}` : `Daftar Bab`;
+
+      const summaryListHtml = chapter.ringkasanMateri.map(point => `
+        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <span class="text-indigo-500 font-bold mt-0.5">✦</span>
+          <span>${point}</span>
+        </li>
+      `).join('');
+
+      let quizBoxHtml = '';
+
+      if (qState.finished) {
+        const percentage = Math.round((qState.score / totalQ) * 100);
+        const earnedStars = qState.score * 5;
+
+        quizBoxHtml = `
+          <div class="bg-white border-2 border-indigo-200 rounded-[26px] p-6 text-center shadow-soft-card">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-3xl mb-3">
+              🏆
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-800">
+              Hebat, Sahabat We Local Heroes!
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Kamu menjawab benar <strong>${qState.score}</strong> dari <strong>${totalQ}</strong> soal.
+            </p>
+
+            <div class="my-5 inline-flex items-center gap-4 bg-slate-50 border border-slate-200 px-5 py-3 rounded-2xl">
+              <div>
+                <p class="text-[11px] font-bold text-slate-500 uppercase">Nilai Akhir</p>
+                <p class="font-display font-bold text-2xl text-indigo-600">${percentage}</p>
+              </div>
+              <div class="h-8 w-[1px] bg-slate-200"></div>
+              <div>
+                <p class="text-[11px] font-bold text-slate-500 uppercase">Bintang Didapat</p>
+                <p class="font-display font-bold text-2xl text-amber-500">+${earnedStars} ★</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center mt-2">
+              <button onclick="retryQuiz()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 transition">
+                Ulangi Latihan
+              </button>
+              <button onclick="${backAction}" class="px-5 py-3 rounded-2xl bg-[#4F6EF7] hover:bg-indigo-600 font-display font-bold text-sm text-white shadow-sm transition">
+                Lanjut Belajar →
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const currentQ = chapter.questions[qState.currentQuestionIndex];
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        const optionsHtml = currentQ.options.map((opt, idx) => {
+          let btnClass = 'bg-slate-50 hover:bg-indigo-50/70 border-slate-200 text-slate-800';
+          let badgeClass = 'bg-white border-slate-300 text-slate-600';
+
+          if (qState.isAnswered) {
+            if (idx === currentQ.answer) {
+              btnClass = 'bg-emerald-50 border-emerald-400 text-emerald-900 ring-2 ring-emerald-200';
+              badgeClass = 'bg-emerald-500 border-emerald-500 text-white';
+            } else if (idx === qState.selectedOption) {
+              btnClass = 'bg-rose-50 border-rose-400 text-rose-900';
+              badgeClass = 'bg-rose-500 border-rose-500 text-white';
+            } else {
+              btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            }
+          }
+
+          return `
+            <button
+              onclick="answerQuiz(${idx})"
+              ${qState.isAnswered ? 'disabled' : ''}
+              class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 ${btnClass} transition flex items-center gap-3 font-medium text-sm sm:text-base"
+            >
+              <span class="w-8 h-8 rounded-xl border ${badgeClass} flex items-center justify-center font-display font-bold text-sm shrink-0">
+                ${optionLetters[idx]}
+              </span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const explanationHtml = qState.isAnswered ? `
+          <div class="mt-4 p-4 rounded-2xl ${qState.selectedOption === currentQ.answer ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'}">
+            <p class="font-display font-bold text-sm ${qState.selectedOption === currentQ.answer ? 'text-emerald-800' : 'text-amber-900'}">
+              ${qState.selectedOption === currentQ.answer ? '🎉 Benar sekali! (+5 Bintang)' : '💡 Yuk simak pembahasannya:'}
+            </p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              ${currentQ.explanation}
+            </p>
+            <button onclick="nextQuestion()" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-display font-bold text-sm transition">
+              ${qState.currentQuestionIndex + 1 < totalQ ? 'Soal Berikutnya →' : 'Lihat Hasil Akhir 🏆'}
+            </button>
+          </div>
+        ` : '';
+
+        quizBoxHtml = `
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 sm:p-6 shadow-soft-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full">
+                Kuis Interaktif • Soal ${qState.currentQuestionIndex + 1} dari ${totalQ}
+              </span>
+              <span class="text-xs font-bold text-amber-600">
+                Skor: ${qState.score}/${totalQ}
+              </span>
+            </div>
+
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+              <div class="h-full bg-[#4F6EF7] transition-all duration-300" style="width: ${((qState.currentQuestionIndex + (qState.isAnswered ? 1 : 0)) / totalQ) * 100}%"></div>
+            </div>
+
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 leading-snug mb-4">
+              ${currentQ.q}
+            </h3>
+
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explanationHtml}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="${backAction}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>${backLabel}</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-800">
+              ${gradeMeta.title}
+            </span>
+          </div>
+
+          <!-- Ringkasan Materi -->
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 mb-5 shadow-soft-card">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">${chapter.number}</span>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mt-0.5">
+              ${chapter.title}
+            </h1>
+            <div class="mt-3 pt-3 border-t border-slate-100">
+              <p class="text-xs font-bold text-slate-700 mb-2">📖 Ringkasan Materi:</p>
+              <ul class="space-y-1.5">
+                ${summaryListHtml}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kuis Interaktif -->
+          ${quizBoxHtml}
+        </div>
+      `;
+    }
+
+    // --- TAB 2: LATIHAN SOAL CEPAT PER KELAS ---
+    function renderLatihanTab() {
+      const sdGrades = GRADES_META.filter(g => typeof g.id === 'number');
+      return `
+        <div class="view-animate">
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 mb-5 shadow-soft-card">
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Latihan Soal &amp; Evaluasi Semester
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Pilih paket latihan STS, SAS, atau TKA sesuai jenjang kelasmu untuk mengumpulkan bintang!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${sdGrades.map(g => `
+              <div class="${g.cardBg} border border-white/80 rounded-[24px] p-5 shadow-soft-card flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-800">${g.title}</h3>
+                  <p class="text-xs text-slate-700/85 mt-0.5">Paket soal campuran SIBI &amp; Bahasa Jawa</p>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button onclick="appState.selectedGrade=${g.id}; appState.mainTab='petualangan'; startSpecialExam('${g.id === 6 ? 'tka-matematika' : 'sts'}')" class="flex-1 bg-white/90 hover:bg-white text-slate-800 font-display font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">
+                    ${g.id === 6 ? 'TKA Matematika' : 'Latihan STS'}
+                  </button>
+                  <button onclick="appState.selectedGrade=${g.id}; appState.mainTab='petualangan'; startSpecialExam('${g.id === 6 ? 'tka-bindo' : 'sas'}')" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-display font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">
+                    ${g.id === 6 ? 'TKA B. Indonesia' : 'Latihan SAS'}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- TAB 3: POJOK DONGENG ---
+    function renderDongengTab() {
+      if (appState.selectedStoryId) {
+        const story = STORIES_DATA.find(s => s.id === appState.selectedStoryId);
+        return `
+          <div class="view-animate">
+            <button onclick="appState.selectedStoryId=null; render();" class="mb-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Daftar Dongeng</span>
+            </button>
+
+            <article class="bg-white border border-slate-200 rounded-[28px] p-6 sm:p-8 shadow-soft-card">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="text-xs font-bold px-3 py-1 rounded-full ${story.cardBg} text-slate-800">
+                  ${story.origin}
+                </span>
+                <button onclick="speakText('${story.title}. ${story.paragraphs.join(' ')}')" class="inline-flex items-center gap-1.5 bg-[#FACC15] hover:bg-amber-300 text-slate-900 font-display font-bold text-xs px-3.5 py-2 rounded-full shadow-sm">
+                  <span>🔊</span>
+                  <span>Bacakan Cerita</span>
+                </button>
+              </div>
+
+              <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mb-4">
+                ${story.emoji} ${story.title}
+              </h1>
+
+              <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                ${story.paragraphs.map(p => `<p>${p}</p>`).join('')}
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-animate">
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 mb-5 shadow-soft-card">
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Pojok Dongeng Nusantara
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Baca atau dengarkan kisah inspiratif dari berbagai daerah di Indonesia.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${STORIES_DATA.map(s => `
+              <button onclick="appState.selectedStoryId='${s.id}'; render();" class="interactive-card text-left ${s.cardBg} border border-white/80 rounded-[24px] p-5 shadow-soft-card flex flex-col justify-between min-h-[190px]">
+                <div>
+                  <span class="text-4xl block mb-3">${s.emoji}</span>
+                  <h3 class="font-display font-bold text-lg text-slate-800 leading-snug">
+                    ${s.title}
+                  </h3>
+                  <p class="text-xs text-slate-700/80 mt-1">${s.origin}</p>
+                </div>
+                <span class="mt-4 inline-block w-fit bg-white/85 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                  Baca Cerita →
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. LOGIKA KUIS
+    // =========================================================================
+    function answerQuiz(optionIndex) {
+      const qState = appState.quizState;
+      if (qState.isAnswered) return;
+
+      const grade = appState.selectedGrade;
+      const subjectId = appState.selectedSubjectId;
+      const chapterId = appState.selectedChapterId;
+      const chapter = (subjectId === 'exam')
+        ? getExamModule(grade, chapterId)
+        : getChaptersForSubject(grade, subjectId).find(c => c.id === chapterId);
+
+      const currentQ = chapter.questions[qState.currentQuestionIndex];
+      qState.selectedOption = optionIndex;
+      qState.isAnswered = true;
+
+      if (optionIndex === currentQ.answer) {
+        qState.score += 1;
+        appState.stars += 5;
+        saveProgress();
+        triggerConfetti();
+        showToast('Hebat! Jawaban benar +5 Bintang ★');
+      } else {
+        showToast('Belum tepat, yuk baca pembahasannya!');
+      }
+
+      render();
+    }
+
+    function nextQuestion() {
+      const grade = appState.selectedGrade;
+      const subjectId = appState.selectedSubjectId;
+      const chapterId = appState.selectedChapterId;
+      const chapter = (subjectId === 'exam')
+        ? getExamModule(grade, chapterId)
+        : getChaptersForSubject(grade, subjectId).find(c => c.id === chapterId);
+
+      const qState = appState.quizState;
+      if (qState.currentQuestionIndex + 1 < chapter.questions.length) {
+        qState.currentQuestionIndex += 1;
+        qState.selectedOption = null;
+        qState.isAnswered = false;
+      } else {
+        qState.finished = true;
+        const pct = Math.round((qState.score / chapter.questions.length) * 100);
+        const compKey = `${grade}-${subjectId}-${chapterId}`;
+        appState.completedChapters[compKey] = Math.max(appState.completedChapters[compKey] || 0, pct);
+        saveProgress();
+        if (pct >= 70) triggerConfetti();
+      }
+      render();
+    }
+
+    function retryQuiz() {
+      appState.quizState = {
+        currentQuestionIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        finished: false
+      };
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      render();
+    });
+  </script>
+</body>
+</html>
