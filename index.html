@@ -721,843 +721,839 @@
 
     const CURRICULUM_DATA = [
       {
-        id: 'calistung',
-        jenjang: 'PAUD / TK',
-        nama: 'Calistung',
-        sub: 'Baca, Tulis, & Hitung',
-        pastelBg: '#fce7f3',
-        icon: '🔤',
+        id: "calistung",
+        jenjang: "PAUD / TK",
+        nama: "Calistung",
+        sub: "Baca, Tulis, & Hitung",
+        pastelBg: "#fce7f3",
+        icon: "🔤",
         mapel: [
           {
-            id: 'membaca',
-            nama: 'Membaca Permulaan',
-            tag: '26 Huruf & Suku Kata',
-            icon: '📖',
+            id: "membaca",
+            nama: "Membaca Permulaan",
+            tag: "26 Huruf & Suku Kata",
+            icon: "📖",
             bab: [
-              { title: 'Mengenal Huruf Abjad A - Z', desc: 'Kartu kata & ilustrasi huruf vokal dan konsonan', poin: ['Mengenal huruf vokal a, i, u, e, o', 'Mengenal huruf konsonan b - z', 'Menghubungkan huruf awal dengan gambar benda sehari-hari'] },
-              { title: 'Membaca Suku Kata Terbuka', desc: 'Gabungan konsonan dan vokal (ba-bi-bu-be-bo)', poin: ['Membaca pola KV: ba, ca, da, fa, ga', 'Merangkai dua suku kata menjadi kata bermakna (bo-la, bu-ku, ma-ta)'] },
-              { title: 'Kata Berakhiran Konsonan (KVK)', desc: 'Latihan membaca kata sederhana dengan akhiran huruf mati', poin: ['Membaca akhiran -n, -m, -k, -t, -s', 'Contoh: i-kan, a-yam, a-pel, ka-pal'] }
+              { title: "Mengenal Huruf Abjad A - Z", desc: "Kartu kata & ilustrasi huruf vokal dan konsonan", poin: ["Mengenal huruf vokal a, i, u, e, o", "Mengenal huruf konsonan b - z", "Menghubungkan huruf awal dengan gambar benda sehari-hari"] },
+              { title: "Membaca Suku Kata Terbuka", desc: "Gabungan konsonan dan vokal (ba-bi-bu-be-bo)", poin: ["Membaca pola KV: ba, ca, da, fa, ga", "Merangkai dua suku kata menjadi kata bermakna (bo-la, bu-ku, ma-ta)"] },
+              { title: "Kata Berakhiran Konsonan (KVK)", desc: "Latihan membaca kata sederhana dengan akhiran huruf mati", poin: ["Membaca akhiran -n, -m, -k, -t, -s", "Contoh: i-kan, a-yam, a-pel, ka-pal"] }
             ]
           },
           {
-            id: 'menulis',
-            nama: 'Menulis & Motorik',
-            tag: 'Menebalkan & Menyalin',
-            icon: '✏️',
+            id: "menulis",
+            nama: "Menulis & Motorik",
+            tag: "Menebalkan & Menyalin",
+            icon: "✏️",
             bab: [
-              { title: 'Garis Dasar & Bentuk', desc: 'Melatih kelenturan tangan sebelum menulis huruf', poin: ['Garis tegak, datar, miring, dan lengkung', 'Menebalkan pola gambar hewan dan buah'] },
-              { title: 'Menulis Huruf Kecil & Kapital', desc: 'Arah tarikan garis yang benar sesuai kaidah', poin: ['Membedakan huruf kapital di awal nama', 'Menulis nama sendiri dengan rapi'] }
+              { title: "Garis Dasar & Bentuk", desc: "Melatih kelenturan tangan sebelum menulis huruf", poin: ["Garis tegak, datar, miring, dan lengkung", "Menebalkan pola gambar hewan dan buah"] },
+              { title: "Menulis Huruf Kecil & Kapital", desc: "Arah tarikan garis yang benar sesuai kaidah", poin: ["Membedakan huruf kapital di awal nama", "Menulis nama sendiri dengan rapi"] }
             ]
           },
           {
-            id: 'berhitung',
-            nama: 'Berhitung Dasar',
-            tag: 'Angka 1 - 20',
-            icon: '🔢',
+            id: "berhitung",
+            nama: "Berhitung Dasar",
+            tag: "Angka 1 - 20",
+            icon: "🔢",
             bab: [
-              { title: 'Mengenal Lambang Bilangan 1 - 20', desc: 'Membilang banyak benda secara konkret', poin: ['Menghitung jumlah buah dan hewan', 'Mencocokkan angka dengan jumlah gambar'] },
-              { title: 'Penjumlahan & Pengurangan Awal', desc: 'Konsep tambah dan kurang dengan gambar', poin: ['Penjumlahan hasil maksimal 10', 'Pengurangan sederhana dengan cerita bergambar'] }
-            ]
-          }
-        ]
-      },
-      // ==================== FASE A (KELAS 1 & 2 SD) ====================
-      {
-        id: 'sd-1',
-        jenjang: 'SD',
-        nama: 'Kelas 1 SD',
-        sub: 'Fase A • Kurikulum Merdeka',
-        pastelBg: '#fed7aa',
-        icon: '☀️',
-        mapel: [
-          {
-            id: 'bindo-1',
-            nama: 'Bahasa Indonesia',
-            tag: '8 Bab SIBI',
-            icon: '📚',
-            bab: [
-              { title: 'Bab 1: Bunyi Apa?', desc: 'Mengenal bunyi di sekitar dan huruf abjad', poin: ['Membedakan bunyi keras dan pelan', 'Mengenal bentuk dan bunyi huruf A-Z', 'Membaca suku kata ba-bi-bu-be-bo'] },
-              { title: 'Bab 2: Ayo Bermain!', desc: 'Aturan bermain dan kalimat tanya/perintah', poin: ['Mengenal tanda tanya (?) dan tanda seru (!)', 'Membaca suku kata ha-hi-hu-he-ho dan ca-ci-cu-ce-co'] },
-              { title: 'Bab 3: Awas Kuman!', desc: 'Menjaga kebersihan diri dan makanan sehat', poin: ['Mengenal suku kata ka-ki-ku-ke-ko', 'Menceritakan cara mencuci tangan yang benar'] },
-              { title: 'Bab 4: Aku Bisa!', desc: 'Gerak tubuh dan permainan tradisional', poin: ['Mengenal suku kata la-li-lu-le-lo', 'Menulis kata sederhana tentang kegiatan sehari-hari'] }
-            ]
-          },
-          {
-            id: 'mtk-1',
-            nama: 'Matematika',
-            tag: '8 Bab SIBI',
-            icon: '📐',
-            bab: [
-              { title: 'Bab 1: Ayo Membilang sampai dengan 10', desc: 'Menghitung, membaca, dan menulis bilangan 1-10', poin: ['Membilang benda 1 sampai 10', 'Membandingkan lebih banyak dan lebih sedikit', 'Menguraikan dan menyusun bilangan'] },
-              { title: 'Bab 2: Penjumlahan sampai dengan 10', desc: 'Cerita penjumlahan dan simbol (+)', poin: ['Menggabungkan dua kelompok benda', 'Menyelesaikan soal cerita penjumlahan'] },
-              { title: 'Bab 3: Pengurangan sampai dengan 10', desc: 'Konsep mengambil sisa dan simbol (-)', poin: ['Menghitung mundur untuk pengurangan', 'Hubungan penjumlahan dan pengurangan'] },
-              { title: 'Bab 4: Mengenal Bentuk', desc: 'Bentuk bangun datar di sekitar kita', poin: ['Segitiga, segiempat, dan bentuk lengkung (lingkaran)', 'Mengelompokkan benda berdasarkan bentuk'] }
-            ]
-          },
-          {
-            id: 'pancasila-1',
-            nama: 'Pendidikan Pancasila',
-            tag: '4 Bab SIBI',
-            icon: '🦅',
-            bab: [
-              { title: 'Bab 1: Aku Cinta Pancasila', desc: 'Simbol-simbol sila Pancasila pada Garuda Pancasila', poin: ['Mengenal bunyi sila ke-1 sampai ke-5', 'Mencocokkan simbol Bintang, Rantai, Pohon Beringin, Kepala Banteng, Padi & Kapas'] },
-              { title: 'Bab 2: Aku Anak yang Patuh Aturan', desc: 'Aturan di rumah dan di sekolah', poin: ['Contoh aturan saat makan, tidur, dan belajar', 'Manfaat mematuhi aturan bersama'] }
-            ]
-          },
-          {
-            id: 'inggris-1',
-            nama: 'Bahasa Inggris',
-            tag: 'My Next Words',
-            icon: '🔤',
-            bab: [
-              { title: 'Unit 1: How Are You?', desc: 'Sapaan (Greetings) dalam Bahasa Inggris', poin: ['Good morning, good afternoon, good evening', 'Menanyakan kabar: How are you? I am fine'] },
-              { title: 'Unit 2: Hi, I am Kimi', desc: 'Memperkenalkan diri sendiri', poin: ['My name is...', 'Menyebutkan nama teman'] },
-              { title: 'Unit 3: My Name is Joshua', desc: 'Menanyakan nama teman baru', poin: ['What is your name?', 'Berkenalan dengan sopan'] }
-            ]
-          },
-          {
-            id: 'seni-1',
-            nama: 'Seni Budaya',
-            tag: 'Rupa, Musik, Tari',
-            icon: '🎨',
-            bab: [
-              { title: 'Seni Rupa: Garis, Bentuk, dan Warna', desc: 'Mengenal warna primer dan bentuk geometris', poin: ['Warna merah, kuning, biru', 'Menggambar rumah dan alam sekitar'] },
-              { title: 'Seni Musik: Bunyi Alam dan Buatan', desc: 'Irama lagu anak-anak Indonesia', poin: ['Menyanyikan lagu wajib dan lagu anak sesuai tempo'] }
-            ]
-          },
-          {
-            id: 'pjok-1',
-            nama: 'PJOK',
-            tag: 'Gerak Dasar',
-            icon: '⚽',
-            bab: [
-              { title: 'Gerak Dasar Lokomotor', desc: 'Berjalan, berlari, dan melompat', poin: ['Berjalan lurus ke depan dan menyamping', 'Melompat dengan dua kaki secara seimbang'] },
-              { title: 'Gerak Dasar Non-Lokomotor', desc: 'Memutar, mengayun, dan menekuk tubuh', poin: ['Pemanasan sebelum berolahraga', 'Menjaga keseimbangan tubuh'] }
-            ]
-          },
-          {
-            id: 'bjawa-1',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
-            bab: [
-              { title: 'Wulangan 1: Aku lan Kancaku', desc: 'Tepungan nganggo basa Jawa ngoko alus', poin: ['Nyebutake jeneng lan omah', 'Perangan awak (anggota tubuh) ing basa Jawa'] },
-              { title: 'Wulangan 2: Kasenenganku', desc: 'Tembang dolanan anak', poin: ['Nembangake lagu Cublak-Cublak Suweng lan Mentok-Mentok'] }
+              { title: "Mengenal Lambang Bilangan 1 - 20", desc: "Membilang banyak benda secara konkret", poin: ["Menghitung jumlah buah dan hewan", "Mencocokkan angka dengan jumlah gambar"] },
+              { title: "Penjumlahan & Pengurangan Awal", desc: "Konsep tambah dan kurang dengan gambar", poin: ["Penjumlahan hasil maksimal 10", "Pengurangan sederhana dengan cerita bergambar"] }
             ]
           }
         ]
       },
       {
-        id: 'sd-2',
-        jenjang: 'SD',
-        nama: 'Kelas 2 SD',
-        sub: 'Fase A • Kurikulum Merdeka',
-        pastelBg: '#fef08a',
-        icon: '🌻',
+        id: "sd-1",
+        jenjang: "SD",
+        nama: "Kelas 1 SD",
+        sub: "Fase A • Kurikulum Merdeka",
+        pastelBg: "#fed7aa",
+        icon: "☀️",
         mapel: [
           {
-            id: 'bindo-2',
-            nama: 'Bahasa Indonesia',
-            tag: '8 Bab SIBI',
-            icon: '📚',
+            id: "bindo-1",
+            nama: "Bahasa Indonesia",
+            tag: "8 Bab SIBI",
+            icon: "📚",
             bab: [
-              { title: 'Bab 1: Mengenal Perasaan', desc: 'Ekspresi senang, sedih, marah, takut, dan huruf kapital', poin: ['Penggunaan huruf kapital di awal kalimat dan nama orang', 'Penggunaan tanda titik (.) di akhir kalimat'] },
-              { title: 'Bab 2: Menjaga Kesehatan', desc: 'Kesehatan mata dan kalimat berpola S-P-O', poin: ['Memahami struktur Subjek - Predikat - Objek', 'Membaca grafik sederhana'] },
-              { title: 'Bab 3: Berhati-hati di Mana Saja', desc: 'Rambu lalu lintas dan tanda peringatan', poin: ['Penggunaan kata depan "di" yang dipisah sebagai penunjuk tempat', 'Mengenal rambu penyeberangan jalan'] }
+              { title: "Bab 1: Bunyi Apa?", desc: "Mengenal bunyi di sekitar dan huruf abjad", poin: ["Membedakan bunyi keras dan pelan", "Mengenal bentuk dan bunyi huruf A-Z", "Membaca suku kata ba-bi-bu-be-bo"] },
+              { title: "Bab 2: Ayo Bermain!", desc: "Aturan bermain dan kalimat tanya/perintah", poin: ["Mengenal tanda tanya (?) dan tanda seru (!)", "Membaca suku kata ha-hi-hu-he-ho dan ca-ci-cu-ce-co"] },
+              { title: "Bab 3: Awas Kuman!", desc: "Menjaga kebersihan diri dan makanan sehat", poin: ["Mengenal suku kata ka-ki-ku-ke-ko", "Menceritakan cara mencuci tangan yang benar"] },
+              { title: "Bab 4: Aku Bisa!", desc: "Gerak tubuh dan permainan tradisional", poin: ["Mengenal suku kata la-li-lu-le-lo", "Menulis kata sederhana tentang kegiatan sehari-hari"] }
             ]
           },
           {
-            id: 'mtk-2',
-            nama: 'Matematika',
-            tag: '8 Bab SIBI',
-            icon: '📐',
+            id: "mtk-1",
+            nama: "Matematika",
+            tag: "8 Bab SIBI",
+            icon: "📐",
             bab: [
-              { title: 'Bab 1: Ayo Membilang sampai dengan 50', desc: 'Nilai tempat puluhan dan satuan', poin: ['Menentukan puluhan dan satuan pada bilangan dua angka', 'Membandingkan dan mengurutkan bilangan'] },
-              { title: 'Bab 2: Penjumlahan dan Pengurangan', desc: 'Operasi hitung hingga 20 dengan berbagai strategi', poin: ['Penjumlahan bersusun pendek', 'Pengurangan bersusun pendek'] },
-              { title: 'Bab 3: Bentuk di Sekitar Kita', desc: 'Bangun datar dan bangun ruang sederhana', poin: ['Mengenal sisi dan titik sudut bangun datar', 'Mengenal kubus, balok, bola, dan kerucut'] },
-              { title: 'Bab 4: Pengukuran', desc: 'Membandingkan berat dan waktu', poin: ['Membaca jam analog (tepat dan setengah)', 'Membandingkan berat benda dengan timbangan'] }
+              { title: "Bab 1: Ayo Membilang sampai dengan 10", desc: "Menghitung, membaca, dan menulis bilangan 1-10", poin: ["Membilang benda 1 sampai 10", "Membandingkan lebih banyak dan lebih sedikit", "Menguraikan dan menyusun bilangan"] },
+              { title: "Bab 2: Penjumlahan sampai dengan 10", desc: "Cerita penjumlahan dan simbol (+)", poin: ["Menggabungkan dua kelompok benda", "Menyelesaikan soal cerita penjumlahan"] },
+              { title: "Bab 3: Pengurangan sampai dengan 10", desc: "Konsep mengambil sisa dan simbol (-)", poin: ["Menghitung mundur untuk pengurangan", "Hubungan penjumlahan dan pengurangan"] },
+              { title: "Bab 4: Mengenal Bentuk", desc: "Bentuk bangun datar di sekitar kita", poin: ["Segitiga, segiempat, dan bentuk lengkung (lingkaran)", "Mengelompokkan benda berdasarkan bentuk"] }
             ]
           },
           {
-            id: 'pancasila-2',
-            nama: 'Pendidikan Pancasila',
-            tag: '4 Bab SIBI',
-            icon: '🦅',
+            id: "pancasila-1",
+            nama: "Pendidikan Pancasila",
+            tag: "4 Bab SIBI",
+            icon: "🦅",
             bab: [
-              { title: 'Bab 1: Aku Patuh Aturan', desc: 'Aturan di rumah dan akibat jika melanggar', poin: ['Menjaga kebersihan dan ketertiban rumah', 'Sikap santun kepada orang tua dan saudara'] },
-              { title: 'Bab 2: Aku Berperilaku Pancasila', desc: 'Penerapan sila Pancasila dalam hidup rukun', poin: ['Saling menolong teman yang kesulitan', 'Musyawarah dalam memilih ketua kelas'] }
+              { title: "Bab 1: Aku Cinta Pancasila", desc: "Simbol-simbol sila Pancasila pada Garuda Pancasila", poin: ["Mengenal bunyi sila ke-1 sampai ke-5", "Mencocokkan simbol Bintang, Rantai, Pohon Beringin, Kepala Banteng, Padi & Kapas"] },
+              { title: "Bab 2: Aku Anak yang Patuh Aturan", desc: "Aturan di rumah dan di sekolah", poin: ["Contoh aturan saat makan, tidur, dan belajar", "Manfaat mematuhi aturan bersama"] }
             ]
           },
           {
-            id: 'inggris-2',
-            nama: 'Bahasa Inggris',
-            tag: 'My Next Words',
-            icon: '🔤',
+            id: "inggris-1",
+            nama: "Bahasa Inggris",
+            tag: "My Next Words",
+            icon: "🔤",
             bab: [
-              { title: 'Unit 1: Do You Like Apple?', desc: 'Nama-nama buah (Fruits)', poin: ['Apple, banana, orange, mango, watermelon', 'Kalimat tanya: Do you like...? Yes, I do / No, I do not'] },
-              { title: 'Unit 2: My Father Likes Watermelon', desc: 'Kesukaan anggota keluarga', poin: ['Penggunaan like dan likes untuk subjek tunggal'] }
+              { title: "Unit 1: How Are You?", desc: "Sapaan (Greetings) dalam Bahasa Inggris", poin: ["Good morning, good afternoon, good evening", "Menanyakan kabar: How are you? I am fine"] },
+              { title: "Unit 2: Hi, I am Kimi", desc: "Memperkenalkan diri sendiri", poin: ["My name is...", "Menyebutkan nama teman"] },
+              { title: "Unit 3: My Name is Joshua", desc: "Menanyakan nama teman baru", poin: ["What is your name?", "Berkenalan dengan sopan"] }
             ]
           },
           {
-            id: 'seni-2',
-            nama: 'Seni Budaya',
-            tag: 'Rupa, Musik, Tari',
-            icon: '🎨',
+            id: "seni-1",
+            nama: "Seni Budaya",
+            tag: "Rupa, Musik, Tari",
+            icon: "🎨",
             bab: [
-              { title: 'Seni Rupa: Eksplorasi Warna & Bentuk', desc: 'Warna sekunder dan kolase alam', poin: ['Mencampur warna primer menjadi warna sekunder', 'Membuat kolase dari daun kering dan biji-bijian'] }
+              { title: "Seni Rupa: Garis, Bentuk, dan Warna", desc: "Mengenal warna primer dan bentuk geometris", poin: ["Warna merah, kuning, biru", "Menggambar rumah dan alam sekitar"] },
+              { title: "Seni Musik: Bunyi Alam dan Buatan", desc: "Irama lagu anak-anak Indonesia", poin: ["Menyanyikan lagu wajib dan lagu anak sesuai tempo"] }
             ]
           },
           {
-            id: 'pjok-2',
-            nama: 'PJOK',
-            tag: 'Kombinasi Gerak',
-            icon: '⚽',
+            id: "pjok-1",
+            nama: "PJOK",
+            tag: "Gerak Dasar",
+            icon: "⚽",
             bab: [
-              { title: 'Variasi Gerak Lokomotor & Manipulatif', desc: 'Melempar, menangkap, dan menendang bola', poin: ['Teknik melempar bola melambung dan mendatar', 'Menjaga sportivitas saat bermain tim'] }
+              { title: "Gerak Dasar Lokomotor", desc: "Berjalan, berlari, dan melompat", poin: ["Berjalan lurus ke depan dan menyamping", "Melompat dengan dua kaki secara seimbang"] },
+              { title: "Gerak Dasar Non-Lokomotor", desc: "Memutar, mengayun, dan menekuk tubuh", poin: ["Pemanasan sebelum berolahraga", "Menjaga keseimbangan tubuh"] }
             ]
           },
           {
-            id: 'bjawa-2',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
+            id: "bjawa-1",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
             bab: [
-              { title: 'Wulangan 1: Urip Rukun', desc: 'Unggah-ungguh basa marang wong tuwa', poin: ['Tembung krama inggil kanggo padinan (mangan -> dhahar, turu -> sare)'] }
-            ]
-          }
-        ]
-      },
-      // ==================== FASE B (KELAS 3 & 4 SD) ====================
-      {
-        id: 'sd-3',
-        jenjang: 'SD',
-        nama: 'Kelas 3 SD',
-        sub: 'Fase B • Kurikulum Merdeka',
-        pastelBg: '#bbf7d0',
-        icon: '🌱',
-        mapel: [
-          {
-            id: 'bindo-3',
-            nama: 'Bahasa Indonesia',
-            tag: '8 Bab SIBI',
-            icon: '📚',
-            bab: [
-              { title: 'Bab 1: Ayo, Main!', desc: 'Ide pokok, tanda baca, dan huruf tegak bersambung', poin: ['Menemukan ide pokok dalam paragraf pendek', 'Penggunaan tanda koma (,) dan huruf kapital'] },
-              { title: 'Bab 2: Kawan Seiring', desc: 'Kalimat tunggal dan kerja sama', poin: ['Menulis kalimat efektif berpola S-P-O-K', 'Memahami isi cerita fiksi tentang persahabatan'] },
-              { title: 'Bab 3: Pengobar Semangat', desc: 'Majas hiperbola dan ungkapan semangat', poin: ['Mengenal majas perbandingan sederhana', 'Menceritakan pengalaman mengatasi rasa takut'] }
-            ]
-          },
-          {
-            id: 'mtk-3',
-            nama: 'Matematika',
-            tag: '5 Bab SIBI',
-            icon: '📐',
-            bab: [
-              { title: 'Bab 1: Bilangan Cacah sampai 1.000', desc: 'Nilai tempat ribuan, ratusan, puluhan, satuan', poin: ['Membaca dan menulis lambang bilangan 3 angka', 'Penjumlahan dan pengurangan bersusun hingga 1.000'] },
-              { title: 'Bab 2: Kalimat Matematika', desc: 'Mencari nilai yang belum diketahui pada operasi hitung', poin: ['Menentukan angka yang hilang dalam penjumlahan dan pengurangan'] },
-              { title: 'Bab 3: Pengukuran Panjang dan Berat', desc: 'Satuan baku (cm, m, gram, kg)', poin: ['Mengukur panjang benda dengan penggaris dan meteran', 'Konversi sederhana meter ke sentimeter'] }
-            ]
-          },
-          {
-            id: 'ipas-3',
-            nama: 'IPAS',
-            tag: '8 Bab SIBI',
-            icon: '🔬',
-            bab: [
-              { title: 'Bab 1: Mari Kenali Hewan di Sekitar Kita', desc: 'Pengelompokan hewan vertebrata dan invertebrata', poin: ['Perbedaan hewan bertulang belakang dan tidak bertulang belakang', 'Bentuk tubuh hewan sesuai habitatnya'] },
-              { title: 'Bab 2: Ayo, Mengenal Siklus pada Makhluk Hidup', desc: 'Metamorfosis sempurna dan tidak sempurna', poin: ['Siklus hidup kupu-kupu, katak, belalang, dan kecoak', 'Pertumbuhan tumbuhan dari biji'] },
-              { title: 'Bab 3: Hidup Bersama Alam', desc: 'Ekosistem dan hubungan antar makhluk hidup', poin: ['Komponen biotik dan abiotik', 'Simbiosis mutualisme, komensalisme, parasitisme'] }
-            ]
-          },
-          {
-            id: 'pancasila-3',
-            nama: 'Pendidikan Pancasila',
-            tag: '4 Bab SIBI',
-            icon: '🦅',
-            bab: [
-              { title: 'Bab 1: Aku Anak Indonesia', desc: 'Identitas diri, keluarga, dan keberagaman budaya', poin: ['Menghargai perbedaan suku, bahasa daerah, dan agama teman'] },
-              { title: 'Bab 2: Aku Patuh Aturan', desc: 'Hak dan kewajiban anak di rumah dan sekolah', poin: ['Menyeimbangkan pelaksanaan kewajiban sebelum menuntut hak'] }
-            ]
-          },
-          {
-            id: 'inggris-3',
-            nama: 'Bahasa Inggris',
-            tag: 'My Next Words',
-            icon: '🔤',
-            bab: [
-              { title: 'Unit 1: I Like Mi Aceh', desc: 'Makanan dan minuman khas Nusantara', poin: ['Fried rice, noodles, meatballs, iced tea', 'Menanyakan makanan kesukaan orang lain'] },
-              { title: 'Unit 2: I Don't Like Rice', desc: 'Kalimat negatif dengan don't like dan doesn't like', poin: ['Penggunaan subjek I/You/We/They vs He/She'] }
-            ]
-          },
-          {
-            id: 'seni-3',
-            nama: 'Seni Budaya',
-            tag: 'Rupa, Musik, Tari',
-            icon: '🎨',
-            bab: [
-              { title: 'Seni Rupa: Eksplorasi Garis & Tekstur', desc: 'Tekstur nyata dan tekstur semu pada karya', poin: ['Teknik frottage (menggosok permukaan bertekstur)'] }
-            ]
-          },
-          {
-            id: 'pjok-3',
-            nama: 'PJOK',
-            tag: 'Kebugaran & Gerak',
-            icon: '⚽',
-            bab: [
-              { title: 'Kombinasi Gerak Dasar Permainan Bola Kecil', desc: 'Permainan kasti dan rounders', poin: ['Kombinasi melempar, menangkap, dan memukul bola'] }
-            ]
-          },
-          {
-            id: 'bjawa-3',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
-            bab: [
-              { title: 'Wulangan 1: Welas Asih Marang Kewan lan Tetuwuhan', desc: 'Crita rakyat lan basa rinengga', poin: ['Maca crita kewan (fabel) lan njupuk piwulang becik'] }
+              { title: "Wulangan 1: Aku lan Kancaku", desc: "Tepungan nganggo basa Jawa ngoko alus", poin: ["Nyebutake jeneng lan omah", "Perangan awak (anggota tubuh) ing basa Jawa"] },
+              { title: "Wulangan 2: Kasenenganku", desc: "Tembang dolanan anak", poin: ["Nembangake lagu Cublak-Cublak Suweng lan Mentok-Mentok"] }
             ]
           }
         ]
       },
       {
-        id: 'sd-4',
-        jenjang: 'SD',
-        nama: 'Kelas 4 SD',
-        sub: 'Fase B • Kurikulum Merdeka',
-        pastelBg: '#bae6fd',
-        icon: '💧',
+        id: "sd-2",
+        jenjang: "SD",
+        nama: "Kelas 2 SD",
+        sub: "Fase A • Kurikulum Merdeka",
+        pastelBg: "#fef08a",
+        icon: "🌻",
         mapel: [
           {
-            id: 'bindo-4',
-            nama: 'Bahasa Indonesia',
-            tag: '8 Bab SIBI',
-            icon: '📚',
+            id: "bindo-2",
+            nama: "Bahasa Indonesia",
+            tag: "8 Bab SIBI",
+            icon: "📚",
             bab: [
-              { title: 'Bab 1: Sudah Besar', desc: 'Kalimat transitif, intransitif, dan mencari arti kata di KBBI', poin: ['Membedakan kalimat yang butuh objek (transitif) dan tanpa objek (intransitif)', 'Menggunakan kamus untuk mencari makna kosakata baru'] },
-              { title: 'Bab 2: Di Bawah Atap', desc: 'Awalan me- dan homonim', poin: ['Perubahan bentuk awalan me- (men-, mem-, meny-, meng-)', 'Kata yang sama ejaan dan lafalnya tetapi berbeda arti (homonim)'] },
-              { title: 'Bab 3: Lihat Sekitar', desc: 'Paragraf argumentasi dan awalan ber-', poin: ['Menyampaikan pendapat disertai alasan logis', 'Denah dan petunjuk arah perjalanan'] }
+              { title: "Bab 1: Mengenal Perasaan", desc: "Ekspresi senang, sedih, marah, takut, dan huruf kapital", poin: ["Penggunaan huruf kapital di awal kalimat dan nama orang", "Penggunaan tanda titik (.) di akhir kalimat"] },
+              { title: "Bab 2: Menjaga Kesehatan", desc: "Kesehatan mata dan kalimat berpola S-P-O", poin: ["Memahami struktur Subjek - Predikat - Objek", "Membaca grafik sederhana"] },
+              { title: "Bab 3: Berhati-hati di Mana Saja", desc: "Rambu lalu lintas dan tanda peringatan", poin: ["Penggunaan kata depan di yang dipisah sebagai penunjuk tempat", "Mengenal rambu penyeberangan jalan"] }
             ]
           },
           {
-            id: 'mtk-4',
-            nama: 'Matematika',
-            tag: '6 Bab SIBI',
-            icon: '📐',
+            id: "mtk-2",
+            nama: "Matematika",
+            tag: "8 Bab SIBI",
+            icon: "📐",
             bab: [
-              { title: 'Bab 1: Bilangan Cacah sampai 10.000', desc: 'Operasi hitung perkalian dan pembagian porogapit', poin: ['Membaca dan menulis bilangan hingga 10.000', 'Pembagian bersusun (porogapit) dengan sisa dan tanpa sisa', 'Faktor dan kelipatan bilangan'] },
-              { title: 'Bab 2: Pecahan', desc: 'Pecahan senilai, desimal persepuluhan, dan persen', poin: ['Membandingkan dan mengurutkan pecahan berpenyebut sama', 'Mengubah pecahan ke bentuk desimal dan persen'] },
-              { title: 'Bab 3: Pola Gambar dan Pola Bilangan', desc: 'Pola membesar dan pola mengecil', poin: ['Menentukan suku berikutnya dari barisan bilangan'] },
-              { title: 'Bab 4: Pengukuran Luas dan Volume', desc: 'Satuan tidak baku dan satuan baku (cm², m², liter)', poin: ['Menghitung luas persegi dan persegi panjang'] }
+              { title: "Bab 1: Ayo Membilang sampai dengan 50", desc: "Nilai tempat puluhan dan satuan", poin: ["Menentukan puluhan dan satuan pada bilangan dua angka", "Membandingkan dan mengurutkan bilangan"] },
+              { title: "Bab 2: Penjumlahan dan Pengurangan", desc: "Operasi hitung hingga 20 dengan berbagai strategi", poin: ["Penjumlahan bersusun pendek", "Pengurangan bersusun pendek"] },
+              { title: "Bab 3: Bentuk di Sekitar Kita", desc: "Bangun datar dan bangun ruang sederhana", poin: ["Mengenal sisi dan titik sudut bangun datar", "Mengenal kubus, balok, bola, dan kerucut"] },
+              { title: "Bab 4: Pengukuran", desc: "Membandingkan berat dan waktu", poin: ["Membaca jam analog (tepat dan setengah)", "Membandingkan berat benda dengan timbangan"] }
             ]
           },
           {
-            id: 'ipas-4',
-            nama: 'IPAS',
-            tag: '8 Bab SIBI',
-            icon: '🔬',
+            id: "pancasila-2",
+            nama: "Pendidikan Pancasila",
+            tag: "4 Bab SIBI",
+            icon: "🦅",
             bab: [
-              { title: 'Bab 1: Mengubah Bentuk Energi', desc: 'Fotosintesis dan transformasi energi di sekitar', poin: ['Proses fotosintesis pada tumbuhan hijau', 'Perubahan energi listrik menjadi panas, gerak, dan bunyi'] },
-              { title: 'Bab 2: Gaya di Sekitar Kita', desc: 'Gaya otot, gesek, magnet, dan gravitasi', poin: ['Pengaruh gaya terhadap arah, gerak, dan bentuk benda', 'Sifat-sifat kutub magnet'] },
-              { title: 'Bab 3: Di Sini Tempat Tinggalku!', desc: 'Membaca peta dan kenampakan alam', poin: ['Simbol peta, skala sederhana, dan bentang alam dataran tinggi/rendah'] }
+              { title: "Bab 1: Aku Patuh Aturan", desc: "Aturan di rumah dan akibat jika melanggar", poin: ["Menjaga kebersihan dan ketertiban rumah", "Sikap santun kepada orang tua dan saudara"] },
+              { title: "Bab 2: Aku Berperilaku Pancasila", desc: "Penerapan sila Pancasila dalam hidup rukun", poin: ["Saling menolong teman yang kesulitan", "Musyawarah dalam memilih ketua kelas"] }
             ]
           },
           {
-            id: 'pancasila-4',
-            nama: 'Pendidikan Pancasila',
-            tag: '4 Bab SIBI',
-            icon: '🦅',
+            id: "inggris-2",
+            nama: "Bahasa Inggris",
+            tag: "My Next Words",
+            icon: "🔤",
             bab: [
-              { title: 'Bab 1: Pancasila sebagai Nilai Kehidupan', desc: 'Sejarah perumusan Pancasila dan nilai luhur', poin: ['Tokoh perumus Pancasila dalam sidang BPUPKI', 'Meneladani sikap rela berkorban para pahlawan'] }
+              { title: "Unit 1: Do You Like Apple?", desc: "Nama-nama buah (Fruits)", poin: ["Apple, banana, orange, mango, watermelon", "Kalimat tanya: Do you like...? Yes, I do / No, I do not"] },
+              { title: "Unit 2: My Father Likes Watermelon", desc: "Kesukaan anggota keluarga", poin: ["Penggunaan like dan likes untuk subjek tunggal"] }
             ]
           },
           {
-            id: 'inggris-4',
-            nama: 'Bahasa Inggris',
-            tag: 'My Next Words',
-            icon: '🔤',
+            id: "seni-2",
+            nama: "Seni Budaya",
+            tag: "Rupa, Musik, Tari",
+            icon: "🎨",
             bab: [
-              { title: 'Unit 1: What Are You Doing?', desc: 'Present Continuous Tense (aktivitas yang sedang berlangsung)', poin: ['Pola Subject + to be (is/am/are) + Verb-ing', 'Contoh: She is reading a book'] },
-              { title: 'Unit 2: There Are 67 English Books', desc: 'Angka 50 sampai 100 dalam Bahasa Inggris', poin: ['Menghitung jumlah benda di dalam kelas'] }
+              { title: "Seni Rupa: Eksplorasi Warna & Bentuk", desc: "Warna sekunder dan kolase alam", poin: ["Mencampur warna primer menjadi warna sekunder", "Membuat kolase dari daun kering dan biji-bijian"] }
             ]
           },
           {
-            id: 'seni-4',
-            nama: 'Seni Budaya',
-            tag: 'Rupa, Musik, Tari',
-            icon: '🎨',
+            id: "pjok-2",
+            nama: "PJOK",
+            tag: "Kombinasi Gerak",
+            icon: "⚽",
             bab: [
-              { title: 'Seni Rupa: Menggambar Perspektif & Rumah Tetangga', desc: 'Prinsip sketsa dan komposisi ruang', poin: ['Menggambar pemandangan lingkungan sekitar dengan proporsi'] }
+              { title: "Variasi Gerak Lokomotor & Manipulatif", desc: "Melempar, menangkap, dan menendang bola", poin: ["Teknik melempar bola melambung dan mendatar", "Menjaga sportivitas saat bermain tim"] }
             ]
           },
           {
-            id: 'pjok-4',
-            nama: 'PJOK',
-            tag: 'Atletik & Senam',
-            icon: '⚽',
+            id: "bjawa-2",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
             bab: [
-              { title: 'Variasi Gerak Dasar Atletik', desc: 'Jalan cepat, lari jarak pendek, dan lompat jauh', poin: ['Teknik start jongkok pada lari sprint'] }
-            ]
-          },
-          {
-            id: 'bjawa-4',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
-            bab: [
-              { title: 'Wulangan 1: Guyub Rukun & Aksara Jawa', desc: 'Pengenalan Aksara Jawa Nglegena (Hanacaraka)', poin: ['Maca lan nulis aksara legena (ha na ca ra ka - ma ga ba tha nga)'] }
-            ]
-          }
-        ]
-      },
-      // ==================== FASE C (KELAS 5 & 6 SD) ====================
-      {
-        id: 'sd-5',
-        jenjang: 'SD',
-        nama: 'Kelas 5 SD',
-        sub: 'Fase C • Kurikulum Merdeka',
-        pastelBg: '#ddd6fe',
-        icon: '🚀',
-        mapel: [
-          {
-            id: 'bindo-5',
-            nama: 'Bahasa Indonesia',
-            tag: '8 Bab SIBI',
-            icon: '📚',
-            bab: [
-              { title: 'Bab 1: Aku yang Unik', desc: 'Kata sifat, sinonim, antonim, dan kalimat majemuk setara', poin: ['Mengenal kata sifat untuk mendeskripsikan watak', 'Penggunaan kata hubung dan, tetapi, melainkan, sedangkan'] },
-              { title: 'Bab 2: Buku Jendela Dunia', desc: 'Unsur intrinsik cerita, majas, dan teks fiksi vs nonfiksi', poin: ['Majas metafora, personifikasi, dan hiperbola', 'Membedakan kalimat langsung dan tidak langsung'] },
-              { title: 'Bab 3: Ekspresi Diri Melalui Hobi', desc: 'Teks prosedur dan imbuhan me-kan serta -lah', poin: ['Menulis langkah-langkah membuat kerajinan secara runtut'] }
-            ]
-          },
-          {
-            id: 'mtk-5',
-            nama: 'Matematika',
-            tag: '9 Bab SIBI',
-            icon: '📐',
-            bab: [
-              { title: 'Bab 1: Bilangan Cacah sampai 100.000', desc: 'Nilai tempat hingga ratus ribuan dan uang', poin: ['Komposisi dan dekomposisi bilangan 6 digit', 'Menyelesaikan masalah berkaitan dengan transaksi uang'] },
-              { title: 'Bab 2: KPK dan FPB', desc: 'Bilangan prima, faktorisasi prima, KPK, dan FPB', poin: ['Menentukan KPK dan FPB menggunakan pohon faktor dan sengkedan', 'Soal cerita jadwal bersamaan (KPK) dan pembagian sama rata (FPB)'] },
-              { title: 'Bab 3: Bilangan Pecahan', desc: 'Penjumlahan dan pengurangan pecahan berbeda penyebut', poin: ['Menyamakan penyebut dengan KPK', 'Operasi pecahan campuran'] },
-              { title: 'Bab 4: Keliling dan Luas Bangun Datar', desc: 'Segitiga, jajargenjang, trapesium, belah ketupat, layang-layang', poin: ['Rumus luas gabungan bangun datar'] }
-            ]
-          },
-          {
-            id: 'ipas-5',
-            nama: 'IPAS',
-            tag: '8 Bab SIBI',
-            icon: '🔬',
-            bab: [
-              { title: 'Bab 1: Melihat karena Cahaya, Mendengar karena Bunyi', desc: 'Sifat cahaya, indra penglihatan, sifat bunyi, dan telinga', poin: ['Cahaya merambat lurus, menembus benda bening, dipantulkan, dibiaskan', 'Bagian-bagian mata dan telinga beserta fungsinya'] },
-              { title: 'Bab 2: Harmoni dalam Ekosistem', desc: 'Rantai makanan, jaring-jaring makanan, dan piramida makanan', poin: ['Peran produsen, konsumen tingkat I-III, dan dekomposer'] },
-              { title: 'Bab 3: Magnet, Listrik, dan Teknologi', desc: 'Rangkaian listrik sederhana dan pembangkit listrik', poin: ['Sumber energi listrik dan cara menghemat energi'] }
-            ]
-          },
-          {
-            id: 'pancasila-5',
-            nama: 'Pendidikan Pancasila',
-            tag: '4 Bab SIBI',
-            icon: '🦅',
-            bab: [
-              { title: 'Bab 1: Pancasila dalam Kehidupanku', desc: 'Keterkaitan antar sila Pancasila dan gotong royong', poin: ['Praktik musyawarah mufakat dan voting di lingkungan sekolah'] },
-              { title: 'Bab 2: Norma dalam Kehidupanku', desc: 'Norma agama, kesusilaan, kesopanan, dan hukum', poin: ['Sanksi dari setiap pelanggaran norma di masyarakat'] }
-            ]
-          },
-          {
-            id: 'inggris-5',
-            nama: 'Bahasa Inggris',
-            tag: 'My Next Words',
-            icon: '🔤',
-            bab: [
-              { title: 'Unit 1: What Delicious Bakso!', desc: 'Kata sifat rasa makanan (Taste)', poin: ['Sweet, sour, salty, bitter, spicy'] },
-              { title: 'Unit 2: I Want an Ice Cream Cone', desc: 'Satuan hitung makanan dan minuman (Quantifiers)', poin: ['A bowl of bakso, a glass of orange juice, a slice of pizza'] }
-            ]
-          },
-          {
-            id: 'seni-5',
-            nama: 'Seni Budaya',
-            tag: 'Rupa, Musik, Tari',
-            icon: '🎨',
-            bab: [
-              { title: 'Seni Rupa: Prinsip Ritme dan Pola Ragam Hias', desc: 'Menggambar ragam hias Nusantara', poin: ['Motif flora, fauna, dan geometris pada batik Nusantara'] }
-            ]
-          },
-          {
-            id: 'pjok-5',
-            nama: 'PJOK',
-            tag: 'Permainan & Kebugaran',
-            icon: '⚽',
-            bab: [
-              { title: 'Kombinasi Pola Gerak Permainan Bola Besar', desc: 'Sepak bola, bola voli, dan bola basket', poin: ['Teknik passing bawah voli dan dribbling basket'] }
-            ]
-          },
-          {
-            id: 'bjawa-5',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
-            bab: [
-              { title: 'Wulangan 1: Tembang Macapat & Sandhangan Aksara Jawa', desc: 'Sandhangan swara (wulu, suku, taling, pepet, taling tarung)', poin: ['Maca lan nulis ukara prasaja nganggo sandhangan swara'] }
+              { title: "Wulangan 1: Urip Rukun", desc: "Unggah-ungguh basa marang wong tuwa", poin: ["Tembung krama inggil kanggo padinan (mangan -> dhahar, turu -> sare)"] }
             ]
           }
         ]
       },
       {
-        id: 'sd-6',
-        jenjang: 'SD',
-        nama: 'Kelas 6 SD',
-        sub: 'Fase C • Kurikulum Merdeka',
-        pastelBg: '#fbcfe8',
-        icon: '🎓',
+        id: "sd-3",
+        jenjang: "SD",
+        nama: "Kelas 3 SD",
+        sub: "Fase B • Kurikulum Merdeka",
+        pastelBg: "#bbf7d0",
+        icon: "🌱",
         mapel: [
           {
-            id: 'bindo-6',
-            nama: 'Bahasa Indonesia',
-            tag: '8 Bab SIBI',
-            icon: '📚',
+            id: "bindo-3",
+            nama: "Bahasa Indonesia",
+            tag: "8 Bab SIBI",
+            icon: "📚",
             bab: [
-              { title: 'Bab 1: Bangga Menjadi Anak Indonesia', desc: 'Teks informasi sejarah, surat resmi, dan formulir', poin: ['Unsur surat resmi vs surat pribadi', 'Cara mengisi formulir pendaftaran dengan tepat'] },
-              { title: 'Bab 2: Musisi Indonesia di Pentas Dunia', desc: 'Artikel, wawancara, dan peta pikiran', poin: ['Menyusun daftar pertanyaan wawancara (5W+1H)'] },
-              { title: 'Bab 3: Taman Nasional dan Situs Warisan Dunia', desc: 'Teks eksplanasi, opini vs fakta, dan laporan hasil pengamatan', poin: ['Membedakan kalimat fakta dan kalimat opini dalam berita'] }
+              { title: "Bab 1: Ayo, Main!", desc: "Ide pokok, tanda baca, dan huruf tegak bersambung", poin: ["Menemukan ide pokok dalam paragraf pendek", "Penggunaan tanda koma (,) dan huruf kapital"] },
+              { title: "Bab 2: Kawan Seiring", desc: "Kalimat tunggal dan kerja sama", poin: ["Menulis kalimat efektif berpola S-P-O-K", "Memahami isi cerita fiksi tentang persahabatan"] },
+              { title: "Bab 3: Pengobar Semangat", desc: "Majas hiperbola dan ungkapan semangat", poin: ["Mengenal majas perbandingan sederhana", "Menceritakan pengalaman mengatasi rasa takut"] }
             ]
           },
           {
-            id: 'mtk-6',
-            nama: 'Matematika',
-            tag: '4 Bab SIBI',
-            icon: '📐',
+            id: "mtk-3",
+            nama: "Matematika",
+            tag: "5 Bab SIBI",
+            icon: "📐",
             bab: [
-              { title: 'Bab 1: Pecahan dan Desimal', desc: 'Perkalian dan pembagian pecahan serta bilangan desimal', poin: ['Mengalikan dan membagi bilangan asli dengan pecahan', 'Mengubah pecahan menjadi desimal dan membandingkannya'] },
-              { title: 'Bab 2: Rasio', desc: 'Konsep rasio, kesamaan rasio, dan rasio satuan', poin: ['Menyederhanakan perbandingan dua besaran', 'Rasio bagian terhadap bagian dan bagian terhadap keseluruhan'] },
-              { title: 'Bab 3: Kubus dan Balok', desc: 'Mengonstruksi dan mengurai bangun ruang gabungan', poin: ['Visualisasi spasial susunan kubus dari tampak depan, atas, dan samping'] },
-              { title: 'Bab 4: Peluang', desc: 'Skala peluang (pasti, mungkin, tidak mungkin)', poin: ['Membandingkan peluang kejadian dalam permainan dadu dan koin'] }
+              { title: "Bab 1: Bilangan Cacah sampai 1.000", desc: "Nilai tempat ribuan, ratusan, puluhan, satuan", poin: ["Membaca dan menulis lambang bilangan 3 angka", "Penjumlahan dan pengurangan bersusun hingga 1.000"] },
+              { title: "Bab 2: Kalimat Matematika", desc: "Mencari nilai yang belum diketahui pada operasi hitung", poin: ["Menentukan angka yang hilang dalam penjumlahan dan pengurangan"] },
+              { title: "Bab 3: Pengukuran Panjang dan Berat", desc: "Satuan baku (cm, m, gram, kg)", poin: ["Mengukur panjang benda dengan penggaris dan meteran", "Konversi sederhana meter ke sentimeter"] }
             ]
           },
           {
-            id: 'ipas-6',
-            nama: 'IPAS',
-            tag: '8 Bab SIBI',
-            icon: '🔬',
+            id: "ipas-3",
+            nama: "IPAS",
+            tag: "8 Bab SIBI",
+            icon: "🔬",
             bab: [
-              { title: 'Bab 1: Bagaimana Tubuh Kita Bergerak?', desc: 'Rangka, sendi, otot, dan sistem saraf manusia', poin: ['Jenis sendi (engsel, peluru, pelana, putar, geser)', 'Cara menjaga kesehatan tulang dan otot'] },
-              { title: 'Bab 2: Cerita tentang Indonesia Kita', desc: 'Kedatangan bangsa asing, pergerakan nasional, dan proklamasi', poin: ['Perjuangan pahlawan daerah dan peristiwa Rengasdengklok'] },
-              { title: 'Bab 3: Pelesir Keliling Dunia', desc: 'Enam benua dan kondisi geografis negara-negara di dunia', poin: ['Karakteristik Benua Asia, Eropa, Afrika, Amerika, Australia, Antarktika'] },
-              { title: 'Bab 4: Menjelajahi Bumi dan Antariksa', desc: 'Rotasi, revolusi Bumi, Bulan, dan sistem Tata Surya', poin: ['Penyebab siang-malam, pergantian musim, dan gerhana'] }
+              { title: "Bab 1: Mari Kenali Hewan di Sekitar Kita", desc: "Pengelompokan hewan vertebrata dan invertebrata", poin: ["Perbedaan hewan bertulang belakang dan tidak bertulang belakang", "Bentuk tubuh hewan sesuai habitatnya"] },
+              { title: "Bab 2: Ayo, Mengenal Siklus pada Makhluk Hidup", desc: "Metamorfosis sempurna dan tidak sempurna", poin: ["Siklus hidup kupu-kupu, katak, belalang, dan kecoak", "Pertumbuhan tumbuhan dari biji"] },
+              { title: "Bab 3: Hidup Bersama Alam", desc: "Ekosistem dan hubungan antar makhluk hidup", poin: ["Komponen biotik dan abiotik", "Simbiosis mutualisme, komensalisme, parasitisme"] }
             ]
           },
           {
-            id: 'pancasila-6',
-            nama: 'Pendidikan Pancasila',
-            tag: '4 Bab SIBI',
-            icon: '🦅',
+            id: "pancasila-3",
+            nama: "Pendidikan Pancasila",
+            tag: "4 Bab SIBI",
+            icon: "🦅",
             bab: [
-              { title: 'Bab 1: Belajar Pancasila dengan Menyenangkan', desc: 'Pancasila sebagai satu kesatuan nilai yang utuh', poin: ['Hubungan antar sila Pancasila dalam kehidupan berbangsa'] },
-              { title: 'Bab 2: Mengamalkan Pancasila untuk Kebahagiaan Bersama', desc: 'Pancasila sebagai dasar negara, pandangan hidup, dan ideologi', poin: ['Implementasi nilai keadilan sosial di masyarakat'] }
+              { title: "Bab 1: Aku Anak Indonesia", desc: "Identitas diri, keluarga, dan keberagaman budaya", poin: ["Menghargai perbedaan suku, bahasa daerah, dan agama teman"] },
+              { title: "Bab 2: Aku Patuh Aturan", desc: "Hak dan kewajiban anak di rumah dan sekolah", poin: ["Menyeimbangkan pelaksanaan kewajiban sebelum menuntut hak"] }
             ]
           },
           {
-            id: 'inggris-6',
-            nama: 'Bahasa Inggris',
-            tag: 'My Next Words',
-            icon: '🔤',
+            id: "inggris-3",
+            nama: "Bahasa Inggris",
+            tag: "My Next Words",
+            icon: "🔤",
             bab: [
-              { title: 'Unit 1: I Studied Last Night, but My Sister Didn't', desc: 'Simple Past Tense (kata kerja beraturan/regular verbs)', poin: ['Perubahan Verb 1 ke Verb 2 (+ed): studied, played, watched, cooked'] },
-              { title: 'Unit 2: We Went to a Museum Last Week', desc: 'Irregular Verbs (kata kerja tidak beraturan)', poin: ['Go -> went, eat -> ate, drink -> drank, buy -> bought'] }
+              { title: "Unit 1: I Like Mi Aceh", desc: "Makanan dan minuman khas Nusantara", poin: ["Fried rice, noodles, meatballs, iced tea", "Menanyakan makanan kesukaan orang lain"] },
+              { title: "Unit 2: I Don't Like Rice", desc: "Kalimat negatif dengan don't like dan doesn't like", poin: ["Penggunaan subjek I/You/We/They vs He/She"] }
             ]
           },
           {
-            id: 'seni-6',
-            nama: 'Seni Budaya',
-            tag: 'Rupa, Musik, Tari',
-            icon: '🎨',
+            id: "seni-3",
+            nama: "Seni Budaya",
+            tag: "Rupa, Musik, Tari",
+            icon: "🎨",
             bab: [
-              { title: 'Seni Rupa: Unsur & Prinsip Keseimbangan', desc: 'Menggambar ritme dan ikatan simpul makrame', poin: ['Membuat karya kerajinan simpul dasar'] }
+              { title: "Seni Rupa: Eksplorasi Garis & Tekstur", desc: "Tekstur nyata dan tekstur semu pada karya", poin: ["Teknik frottage (menggosok permukaan bertekstur)"] }
             ]
           },
           {
-            id: 'pjok-6',
-            nama: 'PJOK',
-            tag: 'Permainan & Bela Diri',
-            icon: '⚽',
+            id: "pjok-3",
+            nama: "PJOK",
+            tag: "Kebugaran & Gerak",
+            icon: "⚽",
             bab: [
-              { title: 'Variasi & Kombinasi Gerak Pencak Silat', desc: 'Kuda-kuda, pukulan, tangkisan, dan elakan', poin: ['Nilai sportivitas dan pengendalian diri dalam bela diri'] }
+              { title: "Kombinasi Gerak Dasar Permainan Bola Kecil", desc: "Permainan kasti dan rounders", poin: ["Kombinasi melempar, menangkap, dan memukul bola"] }
             ]
           },
           {
-            id: 'bjawa-6',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
+            id: "bjawa-3",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
             bab: [
-              { title: 'Wulangan 1: Teks Informasi & Pasangan Aksara Jawa', desc: 'Panganggone pasangan aksara Jawa kanggo mateni wanda', poin: ['Nulis tembung kang ngemu sigeg (huruf mati ing tengah ukara)'] }
-            ]
-          }
-        ]
-      },
-      // ==================== FASE D (KELAS 7, 8, 9 SMP) ====================
-      {
-        id: 'smp-7',
-        jenjang: 'SMP',
-        nama: 'Kelas 7 SMP',
-        sub: 'Fase D • Kurikulum Merdeka',
-        pastelBg: '#c7d2fe',
-        icon: '🧭',
-        mapel: [
-          {
-            id: 'bindo-7',
-            nama: 'Bahasa Indonesia',
-            tag: '6 Bab SIBI',
-            icon: '📚',
-            bab: [
-              { title: 'Bab 1: Jelajah Nusantara (Teks Deskripsi)', desc: 'Struktur, majas personifikasi, dan kata konkret', poin: ['Ciri objek, tujuan, dan isi teks deskripsi', 'Penggunaan huruf kapital dan tanda baca'] },
-              { title: 'Bab 2: Berkelana di Dunia Imajinasi', desc: 'Puisi rakyat (pantun, syair, gurindam) dan cerita fantasi', poin: ['Struktur orientasi, komplikasi, dan resolusi pada cerita fantasi'] },
-              { title: 'Bab 3: Hal yang Baik bagi Tubuh (Teks Prosedur)', desc: 'Kalimat ajakan, larangan, dan pelesapan', poin: ['Struktur tujuan, alat/bahan, langkah-langkah, dan penutup'] }
-            ]
-          },
-          {
-            id: 'mtk-7',
-            nama: 'Matematika',
-            tag: '7 Bab SIBI',
-            icon: '📐',
-            bab: [
-              { title: 'Bab 1: Bilangan Bulat', desc: 'Operasi hitung bilangan positif dan negatif', poin: ['Membandingkan bilangan bulat pada garis bilangan', 'Perkalian, pembagian, dan operasi campuran bilangan bulat'] },
-              { title: 'Bab 2: Bilangan Rasional', desc: 'Pecahan dan desimal positif maupun negatif', poin: ['Operasi hitung pecahan dan konversi bentuk rasional'] },
-              { title: 'Bab 3: Rasio', desc: 'Skala, laju perubahan satuan, dan perbandingan senilai/berbalik nilai', poin: ['Menghitung jarak sebenarnya menggunakan skala peta'] },
-              { title: 'Bab 4: Bentuk Aljabar', desc: 'Unsur aljabar (variabel, koefisien, konstanta, suku) dan sifat operasi', poin: ['Menyederhanakan bentuk aljabar dengan sifat distributif'] }
-            ]
-          },
-          {
-            id: 'ipa-7',
-            nama: 'IPA',
-            tag: '7 Bab SIBI',
-            icon: '🧪',
-            bab: [
-              { title: 'Bab 1: Hakikat Ilmu Sains dan Metode Ilmiah', desc: 'Alat laboratorium, besaran, satuan, dan pengukuran', poin: ['Besaran pokok dan besaran turunan dalam SI', 'Membaca jangka sorong dan mikrometer sekrup'] },
-              { title: 'Bab 2: Zat dan Perubahannya', desc: 'Wujud zat, perubahan fisika vs kimia, dan massa jenis', poin: ['Menghitung massa jenis benda ($\rho = m/V$)'] },
-              { title: 'Bab 3: Suhu, Kalor, dan Pemuaian', desc: 'Konversi skala termometer dan perpindahan kalor', poin: ['Konversi Celcius, Reamur, Fahrenheit, Kelvin', 'Konduksi, konveksi, dan radiasi'] }
-            ]
-          },
-          {
-            id: 'ips-7',
-            nama: 'IPS',
-            tag: '4 Tema SIBI',
-            icon: '🌍',
-            bab: [
-              { title: 'Tema 1: Keluarga Awal Kehidupan', desc: 'Lokasi geografis Indonesia, sosialisasi, dan aktivitas ekonomi', poin: ['Letak astronomis dan geografis Indonesia', 'Kebutuhan manusia dan kelangkaan sumber daya'] },
-              { title: 'Tema 2: Keberagaman Lingkungan Sekitar', desc: 'Interaksi sosial, pencemaran lingkungan, dan zaman praaksara', poin: ['Bentuk interaksi asosiatif dan disosiatif'] }
-            ]
-          },
-          {
-            id: 'pancasila-7',
-            nama: 'Pendidikan Pancasila',
-            tag: '6 Bab SIBI',
-            icon: '🦅',
-            bab: [
-              { title: 'Bab 1: Sejarah Kelahiran Pancasila', desc: 'Latar sejarah, sidang BPUPKI, Panitia Sembilan, dan PPKI', poin: ['Perubahan rumusan sila pertama dalam Piagam Jakarta'] }
-            ]
-          },
-          {
-            id: 'inggris-7',
-            nama: 'Bahasa Inggris',
-            tag: 'English for Nusantara',
-            icon: '🔤',
-            bab: [
-              { title: 'Chapter 1: About Me', desc: 'Introducing oneself, hobbies, and describing people', poin: ['Pronouns (I, you, we, they, he, she, it) and To Be'] },
-              { title: 'Chapter 2: Culinary and Me', desc: 'Describing favorite food, taste, and texture', poin: ['Simple Present Tense untuk kebiasaan dan kesukaan'] }
-            ]
-          },
-          {
-            id: 'informatika-7',
-            nama: 'Informatika',
-            tag: '9 Bab SIBI',
-            icon: '💻',
-            bab: [
-              { title: 'Bab 1: Informatika dan Keterampilan Generik', desc: 'Profil Pelajar Pancasila dalam era digital', poin: ['Kolaborasi dan komunikasi hasil kerja digital'] },
-              { title: 'Bab 2: Berpikir Komputasional', desc: 'Algoritma, optimasi penjadwalan, dan struktur data', poin: ['Dekomposisi, pengenalan pola, abstraksi, dan algoritma'] }
-            ]
-          },
-          {
-            id: 'bjawa-7',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
-            bab: [
-              { title: 'Wulangan 1: Teks Tanggapan Dheskriptif & Unggah-Ungguh', desc: 'Mbedakake basa ngoko lugu, ngoko alus, krama lugu, lan krama alus', poin: ['Ngetrapake unggah-ungguh basa ing pacelathon padinan'] }
+              { title: "Wulangan 1: Welas Asih Marang Kewan lan Tetuwuhan", desc: "Crita rakyat lan basa rinengga", poin: ["Maca crita kewan (fabel) lan njupuk piwulang becik"] }
             ]
           }
         ]
       },
       {
-        id: 'smp-8',
-        jenjang: 'SMP',
-        nama: 'Kelas 8 SMP',
-        sub: 'Fase D • Kurikulum Merdeka',
-        pastelBg: '#a5f3fc',
-        icon: '🔭',
+        id: "sd-4",
+        jenjang: "SD",
+        nama: "Kelas 4 SD",
+        sub: "Fase B • Kurikulum Merdeka",
+        pastelBg: "#bae6fd",
+        icon: "💧",
         mapel: [
           {
-            id: 'bindo-8',
-            nama: 'Bahasa Indonesia',
-            tag: '6 Bab SIBI',
-            icon: '📚',
+            id: "bindo-4",
+            nama: "Bahasa Indonesia",
+            tag: "8 Bab SIBI",
+            icon: "📚",
             bab: [
-              { title: 'Bab 1: Menulis Teks Laporan Hasil Observasi', desc: 'Data objektif, kalimat definisi, dan paragraf deskripsi', poin: ['Struktur definisi umum, deskripsi bagian, dan simpulan'] },
-              { title: 'Bab 2: Membuat Iklan, Slogan, dan Poster', desc: 'Kalimat persuasif dan imperatif dalam media promosi', poin: ['Membedakan ciri iklan komersial dan nonkomersial'] }
+              { title: "Bab 1: Sudah Besar", desc: "Kalimat transitif, intransitif, dan mencari arti kata di KBBI", poin: ["Membedakan kalimat yang butuh objek (transitif) dan tanpa objek (intransitif)", "Menggunakan kamus untuk mencari makna kosakata baru"] },
+              { title: "Bab 2: Di Bawah Atap", desc: "Awalan me- dan homonim", poin: ["Perubahan bentuk awalan me- (men-, mem-, meny-, meng-)", "Kata yang sama ejaan dan lafalnya tetapi berbeda arti (homonim)"] },
+              { title: "Bab 3: Lihat Sekitar", desc: "Paragraf argumentasi dan awalan ber-", poin: ["Menyampaikan pendapat disertai alasan logis", "Denah dan petunjuk arah perjalanan"] }
             ]
           },
           {
-            id: 'mtk-8',
-            nama: 'Matematika',
-            tag: '6 Bab SIBI',
-            icon: '📐',
+            id: "mtk-4",
+            nama: "Matematika",
+            tag: "6 Bab SIBI",
+            icon: "📐",
             bab: [
-              { title: 'Bab 1: Bilangan Berpangkat', desc: 'Sifat eksponen, bentuk akar, dan notasi ilmiah', poin: ['Sifat perkalian dan pembagian bilangan berpangkat bulat positif'] },
-              { title: 'Bab 2: Teorema Pythagoras', desc: 'Menentukan panjang sisi segitiga siku-siku dan tripel Pythagoras', poin: ['Rumus $c^2 = a^2 + b^2$ dan penerapannya'] },
-              { title: 'Bab 3: Persamaan dan Pertidaksamaan Linier Satu Variabel', desc: 'Menyelesaikan PLSV dan PtLSV dalam soal cerita', poin: ['Menentukan himpunan penyelesaian pertidaksamaan linier'] }
+              { title: "Bab 1: Bilangan Cacah sampai 10.000", desc: "Operasi hitung perkalian dan pembagian porogapit", poin: ["Membaca dan menulis bilangan hingga 10.000", "Pembagian bersusun (porogapit) dengan sisa dan tanpa sisa", "Faktor dan kelipatan bilangan"] },
+              { title: "Bab 2: Pecahan", desc: "Pecahan senilai, desimal persepuluhan, dan persen", poin: ["Membandingkan dan mengurutkan pecahan berpenyebut sama", "Mengubah pecahan ke bentuk desimal dan persen"] },
+              { title: "Bab 3: Pola Gambar dan Pola Bilangan", desc: "Pola membesar dan pola mengecil", poin: ["Menentukan suku berikutnya dari barisan bilangan"] },
+              { title: "Bab 4: Pengukuran Luas dan Volume", desc: "Satuan tidak baku dan satuan baku (cm², m², liter)", poin: ["Menghitung luas persegi dan persegi panjang"] }
             ]
           },
           {
-            id: 'ipa-8',
-            nama: 'IPA',
-            tag: '6 Bab SIBI',
-            icon: '🧪',
+            id: "ipas-4",
+            nama: "IPAS",
+            tag: "8 Bab SIBI",
+            icon: "🔬",
             bab: [
-              { title: 'Bab 1: Pengenalan Sel', desc: 'Mikroskop, sel hewan vs sel tumbuhan, dan spesialisasi sel', poin: ['Fungsi organel sel: inti sel, mitokondria, dinding sel, kloroplas'] },
-              { title: 'Bab 2: Struktur dan Fungsi Tubuh Makhluk Hidup', desc: 'Sistem pencernaan, peredaran darah, pernapasan, dan ekskresi', poin: ['Enzim pencernaan dan kandungan nutrisi makanan'] },
-              { title: 'Bab 3: Usaha, Energi, dan Pesawat Sederhana', desc: 'Tuas/pengungkit, katrol, bidang miring, dan roda berporos', poin: ['Menghitung keuntungan mekanis pesawat sederhana'] }
+              { title: "Bab 1: Mengubah Bentuk Energi", desc: "Fotosintesis dan transformasi energi di sekitar", poin: ["Proses fotosintesis pada tumbuhan hijau", "Perubahan energi listrik menjadi panas, gerak, dan bunyi"] },
+              { title: "Bab 2: Gaya di Sekitar Kita", desc: "Gaya otot, gesek, magnet, dan gravitasi", poin: ["Pengaruh gaya terhadap arah, gerak, dan bentuk benda", "Sifat-sifat kutub magnet"] },
+              { title: "Bab 3: Di Sini Tempat Tinggalku!", desc: "Membaca peta dan kenampakan alam", poin: ["Simbol peta, skala sederhana, dan bentang alam dataran tinggi/rendah"] }
             ]
           },
           {
-            id: 'ips-8',
-            nama: 'IPS',
-            tag: '4 Tema SIBI',
-            icon: '🌍',
+            id: "pancasila-4",
+            nama: "Pendidikan Pancasila",
+            tag: "4 Bab SIBI",
+            icon: "🦅",
             bab: [
-              { title: 'Tema 1: Kondisi Geografis dan Pelestarian Sumber Daya Alam', desc: 'Keragaman alam Indonesia dan pemanfaatan SDA', poin: ['Sumber daya alam terbarukan dan tidak terbarukan serta kualitas SDM'] }
+              { title: "Bab 1: Pancasila sebagai Nilai Kehidupan", desc: "Sejarah perumusan Pancasila dan nilai luhur", poin: ["Tokoh perumus Pancasila dalam sidang BPUPKI", "Meneladani sikap rela berkorban para pahlawan"] }
             ]
           },
           {
-            id: 'pancasila-8',
-            nama: 'Pendidikan Pancasila',
-            tag: '6 Bab SIBI',
-            icon: '🦅',
+            id: "inggris-4",
+            nama: "Bahasa Inggris",
+            tag: "My Next Words",
+            icon: "🔤",
             bab: [
-              { title: 'Bab 1: Kedudukan dan Fungsi Pancasila', desc: 'Pancasila sebagai dasar negara, pandangan hidup, dan ideologi', poin: ['Perwujudan nilai Pancasila di bidang politik, ekonomi, sosial budaya'] }
+              { title: "Unit 1: What Are You Doing?", desc: "Present Continuous Tense (aktivitas yang sedang berlangsung)", poin: ["Pola Subject + to be (is/am/are) + Verb-ing", "Contoh: She is reading a book"] },
+              { title: "Unit 2: There Are 67 English Books", desc: "Angka 50 sampai 100 dalam Bahasa Inggris", poin: ["Menghitung jumlah benda di dalam kelas"] }
             ]
           },
           {
-            id: 'inggris-8',
-            nama: 'Bahasa Inggris',
-            tag: 'English for Nusantara',
-            icon: '🔤',
+            id: "seni-4",
+            nama: "Seni Budaya",
+            tag: "Rupa, Musik, Tari",
+            icon: "🎨",
             bab: [
-              { title: 'Chapter 1: Celebrating Independence Day', desc: 'Recount Text (menceritakan pengalaman masa lampau)', poin: ['Time connectives (first, then, after that, finally) dan Past Tense'] }
+              { title: "Seni Rupa: Menggambar Perspektif & Rumah Tetangga", desc: "Prinsip sketsa dan komposisi ruang", poin: ["Menggambar pemandangan lingkungan sekitar dengan proporsi"] }
             ]
           },
           {
-            id: 'informatika-8',
-            nama: 'Informatika',
-            tag: '9 Bab SIBI',
-            icon: '💻',
+            id: "pjok-4",
+            nama: "PJOK",
+            tag: "Atletik & Senam",
+            icon: "⚽",
             bab: [
-              { title: 'Bab 2: Berpikir Komputasional', desc: 'Fungsi, himpunan, sistem bilangan biner/oktal, dan algoritma', poin: ['Konversi bilangan desimal ke biner'] }
+              { title: "Variasi Gerak Dasar Atletik", desc: "Jalan cepat, lari jarak pendek, dan lompat jauh", poin: ["Teknik start jongkok pada lari sprint"] }
             ]
           },
           {
-            id: 'bjawa-8',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
+            id: "bjawa-4",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
             bab: [
-              { title: 'Wulangan 1: Crita Cekak (Cerkak) & Aksara Murda', desc: 'Unsur intrinsik cerkak lan panganggone aksara murda', poin: ['Nulis jeneng wong, gelar, lan jeneng panggonan nganggo aksara murda'] }
+              { title: "Wulangan 1: Guyub Rukun & Aksara Jawa", desc: "Pengenalan Aksara Jawa Nglegena (Hanacaraka)", poin: ["Maca lan nulis aksara legena (ha na ca ra ka - ma ga ba tha nga)"] }
             ]
           }
         ]
       },
       {
-        id: 'smp-9',
-        jenjang: 'SMP',
-        nama: 'Kelas 9 SMP',
-        sub: 'Fase D • Kurikulum Merdeka',
-        pastelBg: '#fde68a',
-        icon: '🏆',
+        id: "sd-5",
+        jenjang: "SD",
+        nama: "Kelas 5 SD",
+        sub: "Fase C • Kurikulum Merdeka",
+        pastelBg: "#ddd6fe",
+        icon: "🚀",
         mapel: [
           {
-            id: 'bindo-9',
-            nama: 'Bahasa Indonesia',
-            tag: '6 Bab SIBI',
-            icon: '📚',
+            id: "bindo-5",
+            nama: "Bahasa Indonesia",
+            tag: "8 Bab SIBI",
+            icon: "📚",
             bab: [
-              { title: 'Bab 1: Demi Keluarga (Teks Deskripsi)', desc: 'Konjungsi, kohesi-koherensi paragraf, dan infografik', poin: ['Menulis teks deskripsi bertema hubungan keluarga'] },
-              { title: 'Bab 2: Buku-Buku Berbicara (Teks Prosedur)', desc: 'Mengubah petikan cerpen menjadi teks prosedur', poin: ['Menelaah poster dan prosedur kegiatan literasi'] }
+              { title: "Bab 1: Aku yang Unik", desc: "Kata sifat, sinonim, antonim, dan kalimat majemuk setara", poin: ["Mengenal kata sifat untuk mendeskripsikan watak", "Penggunaan kata hubung dan, tetapi, melainkan, sedangkan"] },
+              { title: "Bab 2: Buku Jendela Dunia", desc: "Unsur intrinsik cerita, majas, dan teks fiksi vs nonfiksi", poin: ["Majas metafora, personifikasi, dan hiperbola", "Membedakan kalimat langsung dan tidak langsung"] },
+              { title: "Bab 3: Ekspresi Diri Melalui Hobi", desc: "Teks prosedur dan imbuhan me-kan serta -lah", poin: ["Menulis langkah-langkah membuat kerajinan secara runtut"] }
             ]
           },
           {
-            id: 'mtk-9',
-            nama: 'Matematika',
-            tag: '4 Bab SIBI',
-            icon: '📐',
+            id: "mtk-5",
+            nama: "Matematika",
+            tag: "9 Bab SIBI",
+            icon: "📐",
             bab: [
-              { title: 'Bab 1: Sistem Persamaan Linear Dua Variabel (SPLDV)', desc: 'Metode grafik, substitusi, eliminasi, dan campuran', poin: ['Menyelesaikan soal cerita harga barang menggunakan SPLDV'] },
-              { title: 'Bab 2: Bangun Ruang', desc: 'Luas permukaan dan volume prisma, tabung, limas, kerucut, bola', poin: ['Jaring-jaring dan perbandingan volume bangun ruang sisi lengkung'] },
-              { title: 'Bab 3: Transformasi Geometri', desc: 'Translasi, refleksi, rotasi, dilatasi, dan kekongruenan', poin: ['Menentukan koordinat bayangan titik pada bidang Kartesius'] },
-              { title: 'Bab 4: Peluang dan Pemilihan Sampel', desc: 'Ruang sampel, titik sampel, dan frekuensi harapan', poin: ['Menghitung peluang empirik dan teoretik'] }
+              { title: "Bab 1: Bilangan Cacah sampai 100.000", desc: "Nilai tempat hingga ratus ribuan dan uang", poin: ["Komposisi dan dekomposisi bilangan 6 digit", "Menyelesaikan masalah berkaitan dengan transaksi uang"] },
+              { title: "Bab 2: KPK dan FPB", desc: "Bilangan prima, faktorisasi prima, KPK, dan FPB", poin: ["Menentukan KPK dan FPB menggunakan pohon faktor dan sengkedan", "Soal cerita jadwal bersamaan (KPK) dan pembagian sama rata (FPB)"] },
+              { title: "Bab 3: Bilangan Pecahan", desc: "Penjumlahan dan pengurangan pecahan berbeda penyebut", poin: ["Menyamakan penyebut dengan KPK", "Operasi pecahan campuran"] },
+              { title: "Bab 4: Keliling dan Luas Bangun Datar", desc: "Segitiga, jajargenjang, trapesium, belah ketupat, layang-layang", poin: ["Rumus luas gabungan bangun datar"] }
             ]
           },
           {
-            id: 'ipa-9',
-            nama: 'IPA',
-            tag: '7 Bab SIBI',
-            icon: '🧪',
+            id: "ipas-5",
+            nama: "IPAS",
+            tag: "8 Bab SIBI",
+            icon: "🔬",
             bab: [
-              { title: 'Bab 1: Pertumbuhan dan Perkembangan', desc: 'Pertumbuhan manusia, hewan, dan tumbuhan (primer & sekunder)', poin: ['Faktor internal (hormon) dan eksternal pertumbuhan tumbuhan'] },
-              { title: 'Bab 2: Sistem Koordinasi, Reproduksi, dan Homeostasis', desc: 'Sistem saraf, alat indra, hormon, dan reproduksi manusia', poin: ['Fungsi neuron dan menjaga kesehatan sistem reproduksi'] },
-              { title: 'Bab 3: Tekanan', desc: 'Tekanan zat padat, tekanan hidrostatis, Hukum Pascal & Archimedes', poin: ['Penerapan Hukum Archimedes pada kapal selam dan hidrometer'] },
-              { title: 'Bab 4: Listrik, Magnet, dan Sumber Energi Alternatif', desc: 'Listrik statis, listrik dinamis (Hukum Ohm), dan kemagnetan', poin: ['Menghitung hambatan pengganti seri dan paralel'] }
+              { title: "Bab 1: Melihat karena Cahaya, Mendengar karena Bunyi", desc: "Sifat cahaya, indra penglihatan, sifat bunyi, dan telinga", poin: ["Cahaya merambat lurus, menembus benda bening, dipantulkan, dibiaskan", "Bagian-bagian mata dan telinga beserta fungsinya"] },
+              { title: "Bab 2: Harmoni dalam Ekosistem", desc: "Rantai makanan, jaring-jaring makanan, dan piramida makanan", poin: ["Peran produsen, konsumen tingkat I-III, dan dekomposer"] },
+              { title: "Bab 3: Magnet, Listrik, dan Teknologi", desc: "Rangkaian listrik sederhana dan pembangkit listrik", poin: ["Sumber energi listrik dan cara menghemat energi"] }
             ]
           },
           {
-            id: 'ips-9',
-            nama: 'IPS',
-            tag: '4 Tema SIBI',
-            icon: '🌍',
+            id: "pancasila-5",
+            nama: "Pendidikan Pancasila",
+            tag: "4 Bab SIBI",
+            icon: "🦅",
             bab: [
-              { title: 'Tema 1: Manusia dan Perubahan', desc: 'Perubahan sosial budaya, modernisasi, dan globalisasi', poin: ['Dampak positif dan negatif globalisasi serta kearifan lokal'] },
-              { title: 'Tema 2: Perkembangan Ekonomi Digital', desc: 'Uang, lembaga keuangan, dan literasi finansial digital', poin: ['Peran bank, fintech, dan transaksi non-tunai'] }
+              { title: "Bab 1: Pancasila dalam Kehidupanku", desc: "Keterkaitan antar sila Pancasila dan gotong royong", poin: ["Praktik musyawarah mufakat dan voting di lingkungan sekolah"] },
+              { title: "Bab 2: Norma dalam Kehidupanku", desc: "Norma agama, kesusilaan, kesopanan, dan hukum", poin: ["Sanksi dari setiap pelanggaran norma di masyarakat"] }
             ]
           },
           {
-            id: 'pancasila-9',
-            nama: 'Pendidikan Pancasila',
-            tag: '5 Bab SIBI',
-            icon: '🦅',
+            id: "inggris-5",
+            nama: "Bahasa Inggris",
+            tag: "My Next Words",
+            icon: "🔤",
             bab: [
-              { title: 'Bab 1: Hubungan Pancasila dengan UUD NRI Tahun 1945', desc: 'Keterkaitan Pancasila, UUD 1945, Bhinneka Tunggal Ika, dan NKRI', poin: ['Kedudukan Pembukaan UUD 1945 sebagai pokok kaidah negara fundamental'] }
+              { title: "Unit 1: What Delicious Bakso!", desc: "Kata sifat rasa makanan (Taste)", poin: ["Sweet, sour, salty, bitter, spicy"] },
+              { title: "Unit 2: I Want an Ice Cream Cone", desc: "Satuan hitung makanan dan minuman (Quantifiers)", poin: ["A bowl of bakso, a glass of orange juice, a slice of pizza"] }
             ]
           },
           {
-            id: 'inggris-9',
-            nama: 'Bahasa Inggris',
-            tag: 'English for Nusantara',
-            icon: '🔤',
+            id: "seni-5",
+            nama: "Seni Budaya",
+            tag: "Rupa, Musik, Tari",
+            icon: "🎨",
             bab: [
-              { title: 'Chapter 1: Exploring Fauna of Indonesia', desc: 'Report Text (mendeskripsikan satwa khas Indonesia secara ilmiah)', poin: ['Passive Voice sederhana dan noun groups (bekantan, orangutan, komodo)'] }
+              { title: "Seni Rupa: Prinsip Ritme dan Pola Ragam Hias", desc: "Menggambar ragam hias Nusantara", poin: ["Motif flora, fauna, dan geometris pada batik Nusantara"] }
             ]
           },
           {
-            id: 'informatika-9',
-            nama: 'Informatika',
-            tag: '9 Bab SIBI',
-            icon: '💻',
+            id: "pjok-5",
+            nama: "PJOK",
+            tag: "Permainan & Kebugaran",
+            icon: "⚽",
             bab: [
-              { title: 'Bab 2: Berpikir Komputasional', desc: 'Struktur data graf, pohon (tree), ekspresi logika, dan algoritma', poin: ['Menyelesaikan lintasan terpendek pada graf sederhana'] }
+              { title: "Kombinasi Pola Gerak Permainan Bola Besar", desc: "Sepak bola, bola voli, dan bola basket", poin: ["Teknik passing bawah voli dan dribbling basket"] }
             ]
           },
           {
-            id: 'bjawa-9',
-            nama: 'Bahasa Jawa',
-            tag: 'Muatan Lokal',
-            icon: '🎭',
+            id: "bjawa-5",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
             bab: [
-              { title: 'Wulangan 1: Teks Laporan Asil Observasi & Aksara Swara/Rekan', desc: 'Panganggone aksara swara lan aksara rekan ing tembung manca', poin: ['Nulis tembung serapan kaya zakat, fitrah, Oktober, Agustus nganggo aksara Jawa'] }
+              { title: "Wulangan 1: Tembang Macapat & Sandhangan Aksara Jawa", desc: "Sandhangan swara (wulu, suku, taling, pepet, taling tarung)", poin: ["Maca lan nulis ukara prasaja nganggo sandhangan swara"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sd-6",
+        jenjang: "SD",
+        nama: "Kelas 6 SD",
+        sub: "Fase C • Kurikulum Merdeka",
+        pastelBg: "#fbcfe8",
+        icon: "🎓",
+        mapel: [
+          {
+            id: "bindo-6",
+            nama: "Bahasa Indonesia",
+            tag: "8 Bab SIBI",
+            icon: "📚",
+            bab: [
+              { title: "Bab 1: Bangga Menjadi Anak Indonesia", desc: "Teks informasi sejarah, surat resmi, dan formulir", poin: ["Unsur surat resmi vs surat pribadi", "Cara mengisi formulir pendaftaran dengan tepat"] },
+              { title: "Bab 2: Musisi Indonesia di Pentas Dunia", desc: "Artikel, wawancara, dan peta pikiran", poin: ["Menyusun daftar pertanyaan wawancara (5W+1H)"] },
+              { title: "Bab 3: Taman Nasional dan Situs Warisan Dunia", desc: "Teks eksplanasi, opini vs fakta, dan laporan hasil pengamatan", poin: ["Membedakan kalimat fakta dan kalimat opini dalam berita"] }
+            ]
+          },
+          {
+            id: "mtk-6",
+            nama: "Matematika",
+            tag: "4 Bab SIBI",
+            icon: "📐",
+            bab: [
+              { title: "Bab 1: Pecahan dan Desimal", desc: "Perkalian dan pembagian pecahan serta bilangan desimal", poin: ["Mengalikan dan membagi bilangan asli dengan pecahan", "Mengubah pecahan menjadi desimal dan membandingkannya"] },
+              { title: "Bab 2: Rasio", desc: "Konsep rasio, kesamaan rasio, dan rasio satuan", poin: ["Menyederhanakan perbandingan dua besaran", "Rasio bagian terhadap bagian dan bagian terhadap keseluruhan"] },
+              { title: "Bab 3: Kubus dan Balok", desc: "Mengonstruksi dan mengurai bangun ruang gabungan", poin: ["Visualisasi spasial susunan kubus dari tampak depan, atas, dan samping"] },
+              { title: "Bab 4: Peluang", desc: "Skala peluang (pasti, mungkin, tidak mungkin)", poin: ["Membandingkan peluang kejadian dalam permainan dadu dan koin"] }
+            ]
+          },
+          {
+            id: "ipas-6",
+            nama: "IPAS",
+            tag: "8 Bab SIBI",
+            icon: "🔬",
+            bab: [
+              { title: "Bab 1: Bagaimana Tubuh Kita Bergerak?", desc: "Rangka, sendi, otot, dan sistem saraf manusia", poin: ["Jenis sendi (engsel, peluru, pelana, putar, geser)", "Cara menjaga kesehatan tulang dan otot"] },
+              { title: "Bab 2: Cerita tentang Indonesia Kita", desc: "Kedatangan bangsa asing, pergerakan nasional, dan proklamasi", poin: ["Perjuangan pahlawan daerah dan peristiwa Rengasdengklok"] },
+              { title: "Bab 3: Pelesir Keliling Dunia", desc: "Enam benua dan kondisi geografis negara-negara di dunia", poin: ["Karakteristik Benua Asia, Eropa, Afrika, Amerika, Australia, Antarktika"] },
+              { title: "Bab 4: Menjelajahi Bumi dan Antariksa", desc: "Rotasi, revolusi Bumi, Bulan, dan sistem Tata Surya", poin: ["Penyebab siang-malam, pergantian musim, dan gerhana"] }
+            ]
+          },
+          {
+            id: "pancasila-6",
+            nama: "Pendidikan Pancasila",
+            tag: "4 Bab SIBI",
+            icon: "🦅",
+            bab: [
+              { title: "Bab 1: Belajar Pancasila dengan Menyenangkan", desc: "Pancasila sebagai satu kesatuan nilai yang utuh", poin: ["Hubungan antar sila Pancasila dalam kehidupan berbangsa"] },
+              { title: "Bab 2: Mengamalkan Pancasila untuk Kebahagiaan Bersama", desc: "Pancasila sebagai dasar negara, pandangan hidup, dan ideologi", poin: ["Implementasi nilai keadilan sosial di masyarakat"] }
+            ]
+          },
+          {
+            id: "inggris-6",
+            nama: "Bahasa Inggris",
+            tag: "My Next Words",
+            icon: "🔤",
+            bab: [
+              { title: "Unit 1: I Studied Last Night, but My Sister Didn't", desc: "Simple Past Tense (kata kerja beraturan/regular verbs)", poin: ["Perubahan Verb 1 ke Verb 2 (+ed): studied, played, watched, cooked"] },
+              { title: "Unit 2: We Went to a Museum Last Week", desc: "Irregular Verbs (kata kerja tidak beraturan)", poin: ["Go -> went, eat -> ate, drink -> drank, buy -> bought"] }
+            ]
+          },
+          {
+            id: "seni-6",
+            nama: "Seni Budaya",
+            tag: "Rupa, Musik, Tari",
+            icon: "🎨",
+            bab: [
+              { title: "Seni Rupa: Unsur & Prinsip Keseimbangan", desc: "Menggambar ritme dan ikatan simpul makrame", poin: ["Membuat karya kerajinan simpul dasar"] }
+            ]
+          },
+          {
+            id: "pjok-6",
+            nama: "PJOK",
+            tag: "Permainan & Bela Diri",
+            icon: "⚽",
+            bab: [
+              { title: "Variasi & Kombinasi Gerak Pencak Silat", desc: "Kuda-kuda, pukulan, tangkisan, dan elakan", poin: ["Nilai sportivitas dan pengendalian diri dalam bela diri"] }
+            ]
+          },
+          {
+            id: "bjawa-6",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
+            bab: [
+              { title: "Wulangan 1: Teks Informasi & Pasangan Aksara Jawa", desc: "Panganggone pasangan aksara Jawa kanggo mateni wanda", poin: ["Nulis tembung kang ngemu sigeg (huruf mati ing tengah ukara)"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "smp-7",
+        jenjang: "SMP",
+        nama: "Kelas 7 SMP",
+        sub: "Fase D • Kurikulum Merdeka",
+        pastelBg: "#c7d2fe",
+        icon: "🧭",
+        mapel: [
+          {
+            id: "bindo-7",
+            nama: "Bahasa Indonesia",
+            tag: "6 Bab SIBI",
+            icon: "📚",
+            bab: [
+              { title: "Bab 1: Jelajah Nusantara (Teks Deskripsi)", desc: "Struktur, majas personifikasi, dan kata konkret", poin: ["Ciri objek, tujuan, dan isi teks deskripsi", "Penggunaan huruf kapital dan tanda baca"] },
+              { title: "Bab 2: Berkelana di Dunia Imajinasi", desc: "Puisi rakyat (pantun, syair, gurindam) dan cerita fantasi", poin: ["Struktur orientasi, komplikasi, dan resolusi pada cerita fantasi"] },
+              { title: "Bab 3: Hal yang Baik bagi Tubuh (Teks Prosedur)", desc: "Kalimat ajakan, larangan, dan pelesapan", poin: ["Struktur tujuan, alat/bahan, langkah-langkah, dan penutup"] }
+            ]
+          },
+          {
+            id: "mtk-7",
+            nama: "Matematika",
+            tag: "7 Bab SIBI",
+            icon: "📐",
+            bab: [
+              { title: "Bab 1: Bilangan Bulat", desc: "Operasi hitung bilangan positif dan negatif", poin: ["Membandingkan bilangan bulat pada garis bilangan", "Perkalian, pembagian, dan operasi campuran bilangan bulat"] },
+              { title: "Bab 2: Bilangan Rasional", desc: "Pecahan dan desimal positif maupun negatif", poin: ["Operasi hitung pecahan dan konversi bentuk rasional"] },
+              { title: "Bab 3: Rasio", desc: "Skala, laju perubahan satuan, dan perbandingan senilai/berbalik nilai", poin: ["Menghitung jarak sebenarnya menggunakan skala peta"] },
+              { title: "Bab 4: Bentuk Aljabar", desc: "Unsur aljabar (variabel, koefisien, konstanta, suku) dan sifat operasi", poin: ["Menyederhanakan bentuk aljabar dengan sifat distributif"] }
+            ]
+          },
+          {
+            id: "ipa-7",
+            nama: "IPA",
+            tag: "7 Bab SIBI",
+            icon: "🧪",
+            bab: [
+              { title: "Bab 1: Hakikat Ilmu Sains dan Metode Ilmiah", desc: "Alat laboratorium, besaran, satuan, dan pengukuran", poin: ["Besaran pokok dan besaran turunan dalam SI", "Membaca jangka sorong dan mikrometer sekrup"] },
+              { title: "Bab 2: Zat dan Perubahannya", desc: "Wujud zat, perubahan fisika vs kimia, dan massa jenis", poin: ["Menghitung massa jenis benda (massa dibagi volume)"] },
+              { title: "Bab 3: Suhu, Kalor, dan Pemuaian", desc: "Konversi skala termometer dan perpindahan kalor", poin: ["Konversi Celcius, Reamur, Fahrenheit, Kelvin", "Konduksi, konveksi, dan radiasi"] }
+            ]
+          },
+          {
+            id: "ips-7",
+            nama: "IPS",
+            tag: "4 Tema SIBI",
+            icon: "🌍",
+            bab: [
+              { title: "Tema 1: Keluarga Awal Kehidupan", desc: "Lokasi geografis Indonesia, sosialisasi, dan aktivitas ekonomi", poin: ["Letak astronomis dan geografis Indonesia", "Kebutuhan manusia dan kelangkaan sumber daya"] },
+              { title: "Tema 2: Keberagaman Lingkungan Sekitar", desc: "Interaksi sosial, pencemaran lingkungan, dan zaman praaksara", poin: ["Bentuk interaksi asosiatif dan disosiatif"] }
+            ]
+          },
+          {
+            id: "pancasila-7",
+            nama: "Pendidikan Pancasila",
+            tag: "6 Bab SIBI",
+            icon: "🦅",
+            bab: [
+              { title: "Bab 1: Sejarah Kelahiran Pancasila", desc: "Latar sejarah, sidang BPUPKI, Panitia Sembilan, dan PPKI", poin: ["Perubahan rumusan sila pertama dalam Piagam Jakarta"] }
+            ]
+          },
+          {
+            id: "inggris-7",
+            nama: "Bahasa Inggris",
+            tag: "English for Nusantara",
+            icon: "🔤",
+            bab: [
+              { title: "Chapter 1: About Me", desc: "Introducing oneself, hobbies, and describing people", poin: ["Pronouns (I, you, we, they, he, she, it) and To Be"] },
+              { title: "Chapter 2: Culinary and Me", desc: "Describing favorite food, taste, and texture", poin: ["Simple Present Tense untuk kebiasaan dan kesukaan"] }
+            ]
+          },
+          {
+            id: "informatika-7",
+            nama: "Informatika",
+            tag: "9 Bab SIBI",
+            icon: "💻",
+            bab: [
+              { title: "Bab 1: Informatika dan Keterampilan Generik", desc: "Profil Pelajar Pancasila dalam era digital", poin: ["Kolaborasi dan komunikasi hasil kerja digital"] },
+              { title: "Bab 2: Berpikir Komputasional", desc: "Algoritma, optimasi penjadwalan, dan struktur data", poin: ["Dekomposisi, pengenalan pola, abstraksi, dan algoritma"] }
+            ]
+          },
+          {
+            id: "bjawa-7",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
+            bab: [
+              { title: "Wulangan 1: Teks Tanggapan Dheskriptif & Unggah-Ungguh", desc: "Mbedakake basa ngoko lugu, ngoko alus, krama lugu, lan krama alus", poin: ["Ngetrapake unggah-ungguh basa ing pacelathon padinan"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "smp-8",
+        jenjang: "SMP",
+        nama: "Kelas 8 SMP",
+        sub: "Fase D • Kurikulum Merdeka",
+        pastelBg: "#a5f3fc",
+        icon: "🔭",
+        mapel: [
+          {
+            id: "bindo-8",
+            nama: "Bahasa Indonesia",
+            tag: "6 Bab SIBI",
+            icon: "📚",
+            bab: [
+              { title: "Bab 1: Menulis Teks Laporan Hasil Observasi", desc: "Data objektif, kalimat definisi, dan paragraf deskripsi", poin: ["Struktur definisi umum, deskripsi bagian, dan simpulan"] },
+              { title: "Bab 2: Membuat Iklan, Slogan, dan Poster", desc: "Kalimat persuasif dan imperatif dalam media promosi", poin: ["Membedakan ciri iklan komersial dan nonkomersial"] }
+            ]
+          },
+          {
+            id: "mtk-8",
+            nama: "Matematika",
+            tag: "6 Bab SIBI",
+            icon: "📐",
+            bab: [
+              { title: "Bab 1: Bilangan Berpangkat", desc: "Sifat eksponen, bentuk akar, dan notasi ilmiah", poin: ["Sifat perkalian dan pembagian bilangan berpangkat bulat positif"] },
+              { title: "Bab 2: Teorema Pythagoras", desc: "Menentukan panjang sisi segitiga siku-siku dan tripel Pythagoras", poin: ["Rumus c² = a² + b² dan penerapannya"] },
+              { title: "Bab 3: Persamaan dan Pertidaksamaan Linier Satu Variabel", desc: "Menyelesaikan PLSV dan PtLSV dalam soal cerita", poin: ["Menentukan himpunan penyelesaian pertidaksamaan linier"] }
+            ]
+          },
+          {
+            id: "ipa-8",
+            nama: "IPA",
+            tag: "6 Bab SIBI",
+            icon: "🧪",
+            bab: [
+              { title: "Bab 1: Pengenalan Sel", desc: "Mikroskop, sel hewan vs sel tumbuhan, dan spesialisasi sel", poin: ["Fungsi organel sel: inti sel, mitokondria, dinding sel, kloroplas"] },
+              { title: "Bab 2: Struktur dan Fungsi Tubuh Makhluk Hidup", desc: "Sistem pencernaan, peredaran darah, pernapasan, dan ekskresi", poin: ["Enzim pencernaan dan kandungan nutrisi makanan"] },
+              { title: "Bab 3: Usaha, Energi, dan Pesawat Sederhana", desc: "Tuas/pengungkit, katrol, bidang miring, dan roda berporos", poin: ["Menghitung keuntungan mekanis pesawat sederhana"] }
+            ]
+          },
+          {
+            id: "ips-8",
+            nama: "IPS",
+            tag: "4 Tema SIBI",
+            icon: "🌍",
+            bab: [
+              { title: "Tema 1: Kondisi Geografis dan Pelestarian Sumber Daya Alam", desc: "Keragaman alam Indonesia dan pemanfaatan SDA", poin: ["Sumber daya alam terbarukan dan tidak terbarukan serta kualitas SDM"] }
+            ]
+          },
+          {
+            id: "pancasila-8",
+            nama: "Pendidikan Pancasila",
+            tag: "6 Bab SIBI",
+            icon: "🦅",
+            bab: [
+              { title: "Bab 1: Kedudukan dan Fungsi Pancasila", desc: "Pancasila sebagai dasar negara, pandangan hidup, dan ideologi", poin: ["Perwujudan nilai Pancasila di bidang politik, ekonomi, sosial budaya"] }
+            ]
+          },
+          {
+            id: "inggris-8",
+            nama: "Bahasa Inggris",
+            tag: "English for Nusantara",
+            icon: "🔤",
+            bab: [
+              { title: "Chapter 1: Celebrating Independence Day", desc: "Recount Text (menceritakan pengalaman masa lampau)", poin: ["Time connectives (first, then, after that, finally) dan Past Tense"] }
+            ]
+          },
+          {
+            id: "informatika-8",
+            nama: "Informatika",
+            tag: "9 Bab SIBI",
+            icon: "💻",
+            bab: [
+              { title: "Bab 2: Berpikir Komputasional", desc: "Fungsi, himpunan, sistem bilangan biner/oktal, dan algoritma", poin: ["Konversi bilangan desimal ke biner"] }
+            ]
+          },
+          {
+            id: "bjawa-8",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
+            bab: [
+              { title: "Wulangan 1: Crita Cekak (Cerkak) & Aksara Murda", desc: "Unsur intrinsik cerkak lan panganggone aksara murda", poin: ["Nulis jeneng wong, gelar, lan jeneng panggonan nganggo aksara murda"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "smp-9",
+        jenjang: "SMP",
+        nama: "Kelas 9 SMP",
+        sub: "Fase D • Kurikulum Merdeka",
+        pastelBg: "#fde68a",
+        icon: "🏆",
+        mapel: [
+          {
+            id: "bindo-9",
+            nama: "Bahasa Indonesia",
+            tag: "6 Bab SIBI",
+            icon: "📚",
+            bab: [
+              { title: "Bab 1: Demi Keluarga (Teks Deskripsi)", desc: "Konjungsi, kohesi-koherensi paragraf, dan infografik", poin: ["Menulis teks deskripsi bertema hubungan keluarga"] },
+              { title: "Bab 2: Buku-Buku Berbicara (Teks Prosedur)", desc: "Mengubah petikan cerpen menjadi teks prosedur", poin: ["Menelaah poster dan prosedur kegiatan literasi"] }
+            ]
+          },
+          {
+            id: "mtk-9",
+            nama: "Matematika",
+            tag: "4 Bab SIBI",
+            icon: "📐",
+            bab: [
+              { title: "Bab 1: Sistem Persamaan Linear Dua Variabel (SPLDV)", desc: "Metode grafik, substitusi, eliminasi, dan campuran", poin: ["Menyelesaikan soal cerita harga barang menggunakan SPLDV"] },
+              { title: "Bab 2: Bangun Ruang", desc: "Luas permukaan dan volume prisma, tabung, limas, kerucut, bola", poin: ["Jaring-jaring dan perbandingan volume bangun ruang sisi lengkung"] },
+              { title: "Bab 3: Transformasi Geometri", desc: "Translasi, refleksi, rotasi, dilatasi, dan kekongruenan", poin: ["Menentukan koordinat bayangan titik pada bidang Kartesius"] },
+              { title: "Bab 4: Peluang dan Pemilihan Sampel", desc: "Ruang sampel, titik sampel, dan frekuensi harapan", poin: ["Menghitung peluang empirik dan teoretik"] }
+            ]
+          },
+          {
+            id: "ipa-9",
+            nama: "IPA",
+            tag: "7 Bab SIBI",
+            icon: "🧪",
+            bab: [
+              { title: "Bab 1: Pertumbuhan dan Perkembangan", desc: "Pertumbuhan manusia, hewan, dan tumbuhan (primer & sekunder)", poin: ["Faktor internal (hormon) dan eksternal pertumbuhan tumbuhan"] },
+              { title: "Bab 2: Sistem Koordinasi, Reproduksi, dan Homeostasis", desc: "Sistem saraf, alat indra, hormon, dan reproduksi manusia", poin: ["Fungsi neuron dan menjaga kesehatan sistem reproduksi"] },
+              { title: "Bab 3: Tekanan", desc: "Tekanan zat padat, tekanan hidrostatis, Hukum Pascal & Archimedes", poin: ["Penerapan Hukum Archimedes pada kapal selam dan hidrometer"] },
+              { title: "Bab 4: Listrik, Magnet, dan Sumber Energi Alternatif", desc: "Listrik statis, listrik dinamis (Hukum Ohm), dan kemagnetan", poin: ["Menghitung hambatan pengganti seri dan paralel"] }
+            ]
+          },
+          {
+            id: "ips-9",
+            nama: "IPS",
+            tag: "4 Tema SIBI",
+            icon: "🌍",
+            bab: [
+              { title: "Tema 1: Manusia dan Perubahan", desc: "Perubahan sosial budaya, modernisasi, dan globalisasi", poin: ["Dampak positif dan negatif globalisasi serta kearifan lokal"] },
+              { title: "Tema 2: Perkembangan Ekonomi Digital", desc: "Uang, lembaga keuangan, dan literasi finansial digital", poin: ["Peran bank, fintech, dan transaksi non-tunai"] }
+            ]
+          },
+          {
+            id: "pancasila-9",
+            nama: "Pendidikan Pancasila",
+            tag: "5 Bab SIBI",
+            icon: "🦅",
+            bab: [
+              { title: "Bab 1: Hubungan Pancasila dengan UUD NRI Tahun 1945", desc: "Keterkaitan Pancasila, UUD 1945, Bhinneka Tunggal Ika, dan NKRI", poin: ["Kedudukan Pembukaan UUD 1945 sebagai pokok kaidah negara fundamental"] }
+            ]
+          },
+          {
+            id: "inggris-9",
+            nama: "Bahasa Inggris",
+            tag: "English for Nusantara",
+            icon: "🔤",
+            bab: [
+              { title: "Chapter 1: Exploring Fauna of Indonesia", desc: "Report Text (mendeskripsikan satwa khas Indonesia secara ilmiah)", poin: ["Passive Voice sederhana dan noun groups (bekantan, orangutan, komodo)"] }
+            ]
+          },
+          {
+            id: "informatika-9",
+            nama: "Informatika",
+            tag: "9 Bab SIBI",
+            icon: "💻",
+            bab: [
+              { title: "Bab 2: Berpikir Komputasional", desc: "Struktur data graf, pohon (tree), ekspresi logika, dan algoritma", poin: ["Menyelesaikan lintasan terpendek pada graf sederhana"] }
+            ]
+          },
+          {
+            id: "bjawa-9",
+            nama: "Bahasa Jawa",
+            tag: "Muatan Lokal",
+            icon: "🎭",
+            bab: [
+              { title: "Wulangan 1: Teks Laporan Asil Observasi & Aksara Swara/Rekan", desc: "Panganggone aksara swara lan aksara rekan ing tembung manca", poin: ["Nulis tembung serapan kaya zakat, fitrah, Oktober, Agustus nganggo aksara Jawa"] }
             ]
           }
         ]
@@ -1800,7 +1796,7 @@
         return;
       }
 
-      // VIEW 2: DAFTAR MATA PELAJARAN PER KELAS (STYLE KARTU WARNA-WARNI SEPERTI SCREENSHOT 1)
+      // VIEW 2: DAFTAR MATA PELAJARAN PER KELAS
       if (state.selectedKelasId) {
         const kelas = CURRICULUM_DATA.find(k => k.id === state.selectedKelasId);
 
@@ -1835,7 +1831,7 @@
         return;
       }
 
-      // VIEW 1: BERANDA PILIH JENJANG KELAS (STYLE HERO + KARTU PASTEL TAPE SEPERTI SCREENSHOT 2)
+      // VIEW 1: BERANDA PILIH JENJANG KELAS
       const filteredKelas = state.jenjangFilter === 'SEMUA'
         ? CURRICULUM_DATA
         : CURRICULUM_DATA.filter(k => k.jenjang === state.jenjangFilter);
