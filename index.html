@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We Local Heroes</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#5E64E8',
+              indigoDark: '#484EC7',
+              yellow: '#FACC15',
+              orange: '#F97316',
+              bg: '#F8FAFC'
+            }
+          },
+          boxShadow: {
+            'soft-card': '0 8px 20px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            'pill': '0 2px 8px rgba(15, 23, 42, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Efek Washi Tape di bagian atas kartu kelas */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 66px;
+      height: 19px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(3px);
+      border-left: 2px dashed rgba(148, 163, 184, 0.45);
+      border-right: 2px dashed rgba(148, 163, 184, 0.45);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      border-radius: 3px;
+      z-index: 10;
+    }
+
+    .grade-card:nth-child(even) .washi-tape {
+      transform: translateX(-50%) rotate(2deg);
+    }
+
+    /* Animasi interaktif kartu */
+    .interactive-card {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-4px);
+    }
+    .interactive-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Transisi halaman */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-animate {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall 1.3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.5); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- NAVBAR ATAS PUTIH BERSIH (Sesuai Identitas Asli We Local Heroes) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Logo Ikon Bintang Oranye + Teks 'We Local Heroes' (Tanpa Tagline) -->
+      <button onclick="switchMainTab('petualangan')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white fill-white" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-800">
+          We Local Heroes
+        </span>
+      </button>
+
+      <!-- Tab Navigasi Utama di Tengah -->
+      <nav class="order-3 sm:order-2 w-full sm:w-auto flex items-center justify-center gap-1.5 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <button id="tab-petualangan" onclick="switchMainTab('petualangan')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
+          Petualangan
+        </button>
+        <button id="tab-latihan" onclick="switchMainTab('latihan')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
+          Latihan Soal
+        </button>
+        <button id="tab-dongeng" onclick="switchMainTab('dongeng')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition">
+          Pojok Dongeng
+        </button>
+      </nav>
+
+      <!-- Indikator Kanan Navbar: Badge Bintang & Progres -->
+      <div class="order-2 sm:order-3 flex items-center gap-2">
+        <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full shadow-pill" title="Total Bintang">
+          <span class="text-amber-500 text-xs sm:text-sm">★</span>
+          <span id="nav-stars" class="font-display font-bold text-xs sm:text-sm text-slate-700">0</span>
+        </div>
+        <div class="flex items-center bg-slate-50 border border-slate-200 px-3 py-1 rounded-full shadow-pill" title="Bab Selesai">
+          <span id="nav-progress" class="font-display font-bold text-xs sm:text-sm text-slate-700">0/72</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="app-root" class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-12">
+    <!-- Konten dirender dinamis -->
+  </main>
+
+  <!-- FOOTER RINGKAS -->
+  <footer class="border-t border-slate-200/80 bg-white/80 py-4 px-4 text-center">
+    <p class="font-display font-semibold text-sm text-slate-700">We Local Heroes</p>
+    <p class="text-xs text-slate-500 mt-0.5">Belajar Interaktif &amp; Petualangan Seru Bersama Kiko &amp; Tigo</p>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+    <div class="bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
+      <span>✨</span>
+      <span id="toast-text">Pesan</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE APLIKASI & PENYIMPANAN PROGRES
+    // =========================================================================
+    const TOTAL_AVAILABLE_CHAPTERS = 72;
+
+    const appState = {
+      mainTab: 'petualangan', // 'petualangan' | 'latihan' | 'dongeng'
+      subView: 'grades',      // 'grades' | 'calistung' | 'subjects' | 'chapters' | 'lesson'
+      selectedGrade: null,    // 'calistung' | 1 | 2 | 3 | 4 | 5 | 6
+      selectedSubjectId: null,
+      selectedChapterId: null,
+      selectedStoryId: null,
+      stars: 0,
+      completedChapters: {},
+      quizState: {
+        currentQuestionIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        finished: false
+      }
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem('we_local_heroes_progress_v2');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState.stars = parsed.stars || 0;
+          appState.completedChapters = parsed.completedChapters || {};
+        }
+      } catch (e) {
+        console.warn('Gagal memuat progres lokal:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('we_local_heroes_progress_v2', JSON.stringify({
+          stars: appState.stars,
+          completedChapters: appState.completedChapters
+        }));
+      } catch (e) {
+        console.warn('Gagal menyimpan progres lokal:', e);
+      }
+      updateNavbarIndicators();
+    }
+
+    function updateNavbarIndicators() {
+      const starEl = document.getElementById('nav-stars');
+      const progEl = document.getElementById('nav-progress');
+      if (starEl) starEl.textContent = appState.stars;
+      if (progEl) {
+        const doneCount = Object.keys(appState.completedChapters).length;
+        progEl.textContent = `${doneCount}/${TOTAL_AVAILABLE_CHAPTERS}`;
+      }
+
+      const tabs = ['petualangan', 'latihan', 'dongeng'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (!btn) return;
+        if (appState.mainTab === t) {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-[#4F6EF7] text-white shadow-sm';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition bg-white border border-slate-200 text-slate-600 hover:bg-slate-50';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 2. AUDIO SPEECH API & EFEK VISUAL
+    // =========================================================================
+    function speakText(text) {
+      showToast(`🔊 "${text}"`);
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'id-ID';
+          utterance.rate = 0.92;
+          utterance.pitch = 1.08;
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          console.warn('Speech synthesis error:', err);
+        }
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    function triggerConfetti() {
+      const colors = ['#F87171', '#34D399', '#60A5FA', '#FBBF24', '#A78BFA', '#F472B6'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.left = `${45 + (Math.random() * 10)}%`;
+        piece.style.top = '35%';
+        piece.style.setProperty('--tx', `${(Math.random() - 0.5) * 320}px`);
+        piece.style.setProperty('--ty', `${(Math.random() - 0.2) * 340}px`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1350);
+      }
+    }
+
+    // =========================================================================
+    // 3. ASET ILUSTRASI (MASCOT KIKO & TIGO, JENJANG KELAS, & MAPEL)
+    // =========================================================================
+    const KIKO_TIGO_IMG = `
+      <img
+        src="GEM_PHOTO_31721F34-BB07-4E9C-86BE-27CBB82DA8D9_L0_001_2B223785-8266-48CA-8382-D6320CC348E6_IMG_1127.jpeg"
+        alt="Maskot Kiko dan Tigo"
+        onerror="this.onerror=null; this.src='https://placehold.co/240x240/FDF3E7/475569?text=Kiko+%26+Tigo';"
+        class="w-full h-full object-contain rounded-[22px]"
+      />
+    `;
+
+    const GRADE_SVGS = {
+      calistung: `<!-- Balok Huruf & Angka (Calistung) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <rect x="16" y="46" width="30" height="30" rx="8" fill="#FCA5A5" stroke="#DC2626" stroke-width="3"/>
+          <text x="24" y="67" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">A</text>
+          <rect x="52" y="46" width="30" height="30" rx="8" fill="#6EE7B7" stroke="#059669" stroke-width="3"/>
+          <text x="61" y="67" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">B</text>
+          <rect x="34" y="16" width="30" height="30" rx="8" fill="#FDE047" stroke="#D97706" stroke-width="3"/>
+          <text x="41" y="37" fill="#92400E" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">123</text>
+        </svg>`,
+      1: `<!-- Matahari Tersenyum (Kelas 1 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <g stroke="#F59E0B" stroke-width="5" stroke-linecap="round">
+            <line x1="50" y1="10" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="90"/>
+            <line x1="10" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="90" y2="50"/>
+            <line x1="22" y1="22" x2="29" y2="29"/><line x1="71" y1="71" x2="78" y2="78"/>
+            <line x1="78" y1="22" x2="71" y2="29"/><line x1="29" y1="71" x2="22" y2="78"/>
+          </g>
+          <circle cx="50" cy="50" r="24" fill="#FDE047" stroke="#F59E0B" stroke-width="3.5"/>
+          <circle cx="42" cy="46" r="2.8" fill="#78350F"/>
+          <circle cx="58" cy="46" r="2.8" fill="#78350F"/>
+          <path d="M43 55C45 59 55 59 57 55" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      2: `<!-- Bintang Ceria (Kelas 2 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <path d="M50 14L60.5 36.5L85 39.8L67 57L71.5 81.5L50 69.8L28.5 81.5L33 57L15 39.8L39.5 36.5L50 14Z" fill="#FDE68A" stroke="#D97706" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="44" cy="48" r="2.5" fill="#78350F"/>
+          <circle cx="56" cy="48" r="2.5" fill="#78350F"/>
+          <path d="M46 54C48 57 52 57 54 54" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 20L24 25L29 27L24 29L22 34L20 29L15 27L20 25L22 20Z" fill="#FFFFFF"/>
+        </svg>`,
+      3: `<!-- Roket Petualang (Kelas 3 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <path d="M35 62L22 72L28 52L35 62Z" fill="#F87171"/>
+          <path d="M62 35L72 22L52 28L62 35Z" fill="#F87171"/>
+          <path d="M28 72C24 78 22 84 22 84C22 84 28 82 34 78L28 72Z" fill="#FBBF24"/>
+          <path d="M32 68C44 68 68 48 76 24C52 32 32 56 32 68Z" fill="#FFFBEB" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M62 28C67 26 72 25 76 24C75 28 74 33 72 38L62 28Z" fill="#FB7185"/>
+          <circle cx="53" cy="47" r="7" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+        </svg>`,
+      4: `<!-- Astronot Cilik (Kelas 4 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <rect x="26" y="56" width="48" height="26" rx="12" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+          <circle cx="50" cy="42" r="22" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+          <rect x="35" y="31" width="30" height="20" rx="10" fill="#1E293B"/>
+          <path d="M40 36C42 34 46 34 49 35" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="42" y="64" width="16" height="10" rx="3" fill="#FEF08A" stroke="#D97706" stroke-width="2"/>
+        </svg>`,
+      5: `<!-- Planet Bercincin (Kelas 5 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="21" fill="#FCD34D" stroke="#D97706" stroke-width="3"/>
+          <ellipse cx="50" cy="50" rx="38" ry="11" transform="rotate(-22 50 50)" stroke="#FFFBEB" stroke-width="5"/>
+          <ellipse cx="50" cy="50" rx="38" ry="11" transform="rotate(-22 50 50)" stroke="#64748B" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="22" cy="63" r="5" fill="#6EE7B7" stroke="#059669" stroke-width="2"/>
+        </svg>`,
+      6: `<!-- Pesawat Kertas (Kelas 6 SD) -->
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+          <path d="M16 48L84 22L64 78L46 60L16 48Z" fill="#FFFBEB" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M84 22L46 60L48 75L57 66" fill="#FDE68A" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="24" cy="70" r="3" fill="#6EE7B7"/>
+          <circle cx="33" cy="74" r="2.5" fill="#6EE7B7"/>
+        </svg>`
+    };
+
+    const SUBJECT_SVGS = {
+      matematika: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <rect x="10" y="10" width="44" height="44" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+        <path d="M22 24H30M26 20V28" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 24H44" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 38L28 44M28 38L22 44" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 41H44" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="40" cy="36.5" r="1.8" fill="#7C3AED"/><circle cx="40" cy="45.5" r="1.8" fill="#7C3AED"/>
+      </svg>`,
+      ipas: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="20" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+        <path d="M22 24C26 21 31 23 32 27C33 31 27 33 26 38C25 42 29 45 33 46" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+        <path d="M41 20C44 23 46 28 43 32C40 36 37 34 38 29C39 24 38 22 41 20Z" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+        <circle cx="48" cy="16" r="4" fill="#FDE047"/>
+      </svg>`,
+      bindo: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <path d="M14 18C14 15.8 15.8 14 18 14H30C31.1 14 32 14.9 32 16V48C32 46.9 31.1 46 30 46H18C15.8 46 14 44.2 14 42V18Z" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/>
+        <path d="M50 18C50 15.8 48.2 14 46 14H34C32.9 14 32 14.9 32 16V48C32 46.9 32.9 46 34 46H46C48.2 46 50 44.2 50 42V18Z" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
+        <line x1="19" y1="23" x2="27" y2="23" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="19" y1="30" x2="27" y2="30" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="37" y1="23" x2="45" y2="23" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="37" y1="30" x2="45" y2="30" stroke="#FB7185" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      binggris: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <rect x="12" y="14" width="32" height="24" rx="8" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2.5"/>
+        <path d="M20 38L16 45L26 38" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="20" y="30" fill="#6D28D9" font-family="Fredoka, sans-serif" font-weight="700" font-size="12">Hi!</text>
+        <rect x="28" y="30" width="24" height="18" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+        <text x="33" y="42" fill="#B45309" font-family="Fredoka, sans-serif" font-weight="700" font-size="10">ABC</text>
+      </svg>`,
+      pancasila: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <path d="M32 12L48 18V32C48 42.5 41 49.5 32 53C23 49.5 16 42.5 16 32V18L32 12Z" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+        <path d="M32 21L34.8 26.8L41 27.6L36.5 32L37.6 38.2L32 35.2L26.4 38.2L27.5 32L23 27.6L29.2 26.8L32 21Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.8"/>
+      </svg>`,
+      bjawa: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <rect x="12" y="12" width="40" height="40" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+        <path d="M32 18C25 25 21 33 21 44H43C43 33 39 25 32 18Z" fill="#FDE68A" stroke="#92400E" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="32" y1="22" x2="32" y2="44" stroke="#92400E" stroke-width="2"/>
+        <circle cx="32" cy="33" r="3" fill="#D97706"/>
+      </svg>`,
+      seni: `<svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        <path d="M32 14C20.9 14 12 22.1 12 32C12 41.9 20.9 50 32 50C34.8 50 37 47.8 37 45C37 43.7 36.5 42.5 35.7 41.6C35 40.8 34.6 39.8 34.6 38.7C34.6 36.2 36.6 34.2 39.1 34.2H43C48 34.2 52 30.2 52 25.2C52 18.8 43 14 32 14Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.5"/>
+        <circle cx="23" cy="28" r="3" fill="#F59E0B"/>
+        <circle cx="31" cy="22" r="3" fill="#3B82F6"/>
+        <circle cx="41" cy="24" r="3" fill="#10B981"/>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 4. DATA CALISTUNG LENGKAP (VOKAL, SEMUA 26 ABJAD A-Z, & BERHITUNG DASAR)
+    // =========================================================================
+    const ALPHABET_CARDS_AZ = [
+      { pair: 'Aa', word: 'apel', emoji: '🍎', bg: 'bg-[#F87171]' },
+      { pair: 'Bb', word: 'bola', emoji: '⚽', bg: 'bg-[#34D399]' },
+      { pair: 'Cc', word: 'cicak', emoji: '🦎', bg: 'bg-[#60A5FA]' },
+      { pair: 'Dd', word: 'dadu', emoji: '🎲', bg: 'bg-[#FBBF24]' },
+      { pair: 'Ee', word: 'elang', emoji: '🦅', bg: 'bg-[#A78BFA]' },
+      { pair: 'Ff', word: 'foto', emoji: '📷', bg: 'bg-[#FB7185]' },
+      { pair: 'Gg', word: 'gajah', emoji: '🐘', bg: 'bg-[#38BDF8]' },
+      { pair: 'Hh', word: 'harimau', emoji: '🐯', bg: 'bg-[#FB923C]' },
+      { pair: 'Ii', word: 'ikan', emoji: '🐟', bg: 'bg-[#2DD4BF]' },
+      { pair: 'Jj', word: 'jeruk', emoji: '🍊', bg: 'bg-[#F59E0B]' },
+      { pair: 'Kk', word: 'kawan', emoji: '🐻', bg: 'bg-[#F87171]' },
+      { pair: 'Ll', word: 'lampu', emoji: '💡', bg: 'bg-[#A78BFA]' },
+      { pair: 'Mm', word: 'matahari', emoji: '☀️', bg: 'bg-[#FBBF24]' },
+      { pair: 'Nn', word: 'nanas', emoji: '🍍', bg: 'bg-[#34D399]' },
+      { pair: 'Oo', word: 'objek', emoji: '🎯', bg: 'bg-[#60A5FA]' },
+      { pair: 'Pp', word: 'pesawat', emoji: '✈️', bg: 'bg-[#38BDF8]' },
+      { pair: 'Qq', word: 'quokka', emoji: '🐹', bg: 'bg-[#FB7185]' },
+      { pair: 'Rr', word: 'roket', emoji: '🚀', bg: 'bg-[#F87171]' },
+      { pair: 'Ss', word: 'sepeda', emoji: '🚲', bg: 'bg-[#2DD4BF]' },
+      { pair: 'Tt', word: 'topi', emoji: '👒', bg: 'bg-[#F59E0B]' },
+      { pair: 'Uu', word: 'udara', emoji: '☁️', bg: 'bg-[#60A5FA]' },
+      { pair: 'Vv', word: 'vas', emoji: '🏺', bg: 'bg-[#A78BFA]' },
+      { pair: 'Ww', word: 'wortel', emoji: '🥕', bg: 'bg-[#FB923C]' },
+      { pair: 'Xx', word: 'xilofon', emoji: '🎶', bg: 'bg-[#FB7185]' },
+      { pair: 'Yy', word: 'yoyo', emoji: '🪀', bg: 'bg-[#34D399]' },
+      { pair: 'Zz', word: 'zebra', emoji: '🦓', bg: 'bg-[#38BDF8]' }
+    ];
+
+    const SYLLABLE_COUNT_CARDS = [
+      { label: 'ba - bi - bu - be - bo', speak: 'ba, bi, bu, be, bo. Bola baru Budi', sub: 'Suku Kata B', emoji: '⚽', bg: 'bg-[#F87171]' },
+      { label: 'ca - ci - cu - ce - co', speak: 'ca, ci, cu, ce, co. Cicak di dinding', sub: 'Suku Kata C', emoji: '🦎', bg: 'bg-[#34D399]' },
+      { label: 'ma - mi - mu - me - mo', speak: 'ma, mi, mu, me, mo. Matahari pagi', sub: 'Suku Kata M', emoji: '☀️', bg: 'bg-[#FBBF24]' },
+      { label: '1 + 2 = 3', speak: 'Satu ditambah dua sama dengan tiga apel', sub: 'Penjumlahan Dasar', emoji: '🍎', bg: 'bg-[#60A5FA]' },
+      { label: '5 - 2 = 3', speak: 'Lima dikurangi dua sama dengan tiga bintang', sub: 'Pengurangan Dasar', emoji: '⭐', bg: 'bg-[#A78BFA]' },
+      { label: '1, 2, 3, 4, 5', speak: 'Satu, dua, tiga, empat, lima jari tangan', sub: 'Berhitung 1 - 5', emoji: '🖐️', bg: 'bg-[#FB7185]' }
+    ];
+
+    // =========================================================================
+    // 5. DATA JENJANG KELAS 1 - 6 SD, MATA PELAJARAN, & BANK BAB LENGKAP
+    // =========================================================================
+    const GRADES_META = [
+      {
+        id: 'calistung',
+        title: 'Calistung',
+        subtitle: 'Baca, Tulis, & Hitung',
+        cardBg: 'bg-[#FAD1DC]',
+        borderCol: 'border-[#E8A5B8]',
+        badgeBg: 'bg-white/80 text-[#9D3B56]',
+        countText: '26 abjad & berhitung'
+      },
+      {
+        id: 1,
+        title: 'Kelas 1 SD',
+        subtitle: '6 Mata Pelajaran',
+        cardBg: 'bg-[#F8C4B4]',
+        borderCol: 'border-[#E6A38E]',
+        badgeBg: 'bg-white/80 text-[#9C4A33]',
+        countText: '12 bab materi siap'
+      },
+      {
+        id: 2,
+        title: 'Kelas 2 SD',
+        subtitle: '6 Mata Pelajaran',
+        cardBg: 'bg-[#B4D8F8]',
+        borderCol: 'border-[#8CBDE8]',
+        badgeBg: 'bg-white/80 text-[#2B6294]',
+        countText: '12 bab materi siap'
+      },
+      {
+        id: 3,
+        title: 'Kelas 3 SD',
+        subtitle: '6 Mata Pelajaran',
+        cardBg: 'bg-[#B5E2CF]',
+        borderCol: 'border-[#89C9AE]',
+        badgeBg: 'bg-white/80 text-[#256950]',
+        countText: '12 bab materi siap'
+      },
+      {
+        id: 4,
+        title: 'Kelas 4 SD',
+        subtitle: '6 Mata Pelajaran',
+        cardBg: 'bg-[#D2C2F2]',
+        borderCol: 'border-[#B39DE0]',
+        badgeBg: 'bg-white/80 text-[#543B8A]',
+        countText: '12 bab materi siap'
+      },
+      {
+        id: 5,
+        title: 'Kelas 5 SD',
+        subtitle: '6 Mata Pelajaran',
+        cardBg: 'bg-[#FCE3A6]',
+        borderCol: 'border-[#E8C674]',
+        badgeBg: 'bg-white/80 text-[#8A620D]',
+        countText: '12 bab materi siap'
+      },
+      {
+        id: 6,
+        title: 'Kelas 6 SD',
+        subtitle: '6 Mata Pelajaran',
+        cardBg: 'bg-[#F6C1D2]',
+        borderCol: 'border-[#E099B0]',
+        badgeBg: 'bg-white/80 text-[#8F3553]',
+        countText: '12 bab materi siap'
+      }
+    ];
+
+    function getSubjectsForGrade(grade) {
+      if (grade === 1 || grade === 2) {
+        return [
+          {
+            id: 'matematika',
+            name: 'Matematika',
+            desc: grade === 1 ? 'Bilangan 1–20, penjumlahan, & pengurangan' : 'Bilangan s.d. 100, waktu, berat, & panjang',
+            cardBg: 'bg-[#FCE4A6]',
+            pillBg: 'bg-white/85 text-[#8F640C]',
+            icon: SUBJECT_SVGS.matematika
+          },
+          {
+            id: 'bindo',
+            name: 'Bahasa Indonesia',
+            desc: grade === 1 ? 'Bunyi huruf, suku kata, membaca, & cerita' : 'Membaca lancar, tanda baca, & menulis kalimat',
+            cardBg: 'bg-[#FAD1DC]',
+            pillBg: 'bg-white/85 text-[#9D3B56]',
+            icon: SUBJECT_SVGS.bindo
+          },
+          {
+            id: 'pancasila',
+            name: 'Pendidikan Pancasila',
+            desc: 'Simbol Garuda Pancasila, aturan di rumah & sekolah',
+            cardBg: 'bg-[#F8C8B8]',
+            pillBg: 'bg-white/85 text-[#994830]',
+            icon: SUBJECT_SVGS.pancasila
+          },
+          {
+            id: 'binggris',
+            name: 'Bahasa Inggris',
+            desc: 'Greetings, numbers, colors, & family',
+            cardBg: 'bg-[#D6C7F5]',
+            pillBg: 'bg-white/85 text-[#573D8C]',
+            icon: SUBJECT_SVGS.binggris
+          },
+          {
+            id: 'seni',
+            name: 'Seni Budaya',
+            desc: 'Menggambar bentuk, warna primer, & irama lagu',
+            cardBg: 'bg-[#B9DCF9]',
+            pillBg: 'bg-white/85 text-[#2A608F]',
+            icon: SUBJECT_SVGS.seni
+          },
+          {
+            id: 'bjawa',
+            name: 'Bahasa Jawa',
+            desc: 'Perangan awak, tembang dolanan, & basa krama',
+            cardBg: 'bg-[#BEE3D3]',
+            pillBg: 'bg-white/85 text-[#26694F]',
+            icon: SUBJECT_SVGS.bjawa
+          }
+        ];
+      }
+
+      // Kelas 3, 4, 5, 6 SD
+      return [
+        {
+          id: 'matematika',
+          name: 'Matematika',
+          desc: grade === 3 ? 'Bilangan 1.000, perkalian, porogapit, & ukur' :
+                grade === 4 ? 'Pecahan, luas bangun datar, & piktogram' :
+                grade === 5 ? 'Bilangan desimal, KPK/FPB, & sudut' :
+                              'Pecahan & desimal, rasio, serta bangun ruang',
+          cardBg: 'bg-[#F8C8B8]',
+          pillBg: 'bg-white/85 text-[#994830]',
+          icon: SUBJECT_SVGS.matematika
+        },
+        {
+          id: 'ipas',
+          name: 'IPAS',
+          desc: grade === 3 ? 'Siklus hidup makhluk hidup, energi, & denah' :
+                grade === 4 ? 'Tumbuhan, wujud zat, gaya, & kearifan lokal' :
+                grade === 5 ? 'Cahaya, bunyi, ekosistem, & sejarah Nusantara' :
+                              'Sistem gerak, tata surya, & energi terbarukan',
+          cardBg: 'bg-[#B8E3D1]',
+          pillBg: 'bg-white/85 text-[#23694E]',
+          icon: SUBJECT_SVGS.ipas
+        },
+        {
+          id: 'bindo',
+          name: 'Bahasa Indonesia',
+          desc: 'Ide pokok, kalimat efektif, puisi, & laporan',
+          cardBg: 'bg-[#B6D9F8]',
+          pillBg: 'bg-white/85 text-[#296191]',
+          icon: SUBJECT_SVGS.bindo
+        },
+        {
+          id: 'binggris',
+          name: 'Bahasa Inggris',
+          desc: 'Listen, read, speak, and write daily stories',
+          cardBg: 'bg-[#D5C6F4]',
+          pillBg: 'bg-white/85 text-[#573D8C]',
+          icon: SUBJECT_SVGS.binggris
+        },
+        {
+          id: 'pancasila',
+          name: 'Pendidikan Pancasila',
+          desc: 'Gotong royong, hak & kewajiban, & Bhinneka Tunggal Ika',
+          cardBg: 'bg-[#FAD1DC]',
+          pillBg: 'bg-white/85 text-[#9D3B56]',
+          icon: SUBJECT_SVGS.pancasila
+        },
+        {
+          id: 'bjawa',
+          name: 'Bahasa Jawa',
+          desc: grade === 3 ? 'Aksara Jawa Hanacaraka, crita rakyat, & unggah-ungguh' :
+                grade === 4 ? 'Sandhangan Aksara Jawa, geguritan, & dolanan' :
+                grade === 5 ? 'Pasangan Aksara Jawa, tembang macapat, & pidato' :
+                              'Aksara angka, tembang macapat, & paribasan',
+          cardBg: 'bg-[#FCE3A6]',
+          pillBg: 'bg-white/85 text-[#8A610C]',
+          icon: SUBJECT_SVGS.bjawa
+        }
+      ];
+    }
+
+    // Bank Bab Materi Lengkap per Kelas & Mata Pelajaran (2 Bab Kaya Konten per Mapel)
+    const CHAPTER_DATABASE = {
+      // ================= KELAS 1 SD =================
+      '1-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Bilangan 1 sampai 20',
+          summary: 'Membilang benda, membaca lambang bilangan 1–20, dan membandingkan jumlah benda.',
+          ringkasanMateri: [
+            'Urutan bilangan 1 sampai 10: <strong>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</strong>.',
+            'Urutan bilangan 11 sampai 20: <strong>11 (sebelas), 12 (dua belas), 13, 14, 15, 16, 17, 18, 19, 20 (dua puluh)</strong>.',
+            'Contoh perbandingan: <strong>14 jeruk lebih banyak</strong> daripada <strong>9 jeruk</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Bilangan yang tepat setelah angka 14 adalah...',
+              options: ['13', '15', '16', '12'],
+              answer: 1,
+              explanation: 'Urutan membilang maju setelah 14 adalah 15 (lima belas).'
+            },
+            {
+              q: 'Lambang bilangan dari "tujuh belas" adalah...',
+              options: ['7', '71', '17', '70'],
+              answer: 2,
+              explanation: 'Tujuh belas ditulis dengan angka 1 di depan dan 7 di belakang, yaitu 17.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Penjumlahan & Pengurangan Sampai 20',
+          summary: 'Menghitung gabung (penjumlahan +) dan sisa benda (pengurangan -) dengan mudah.',
+          ringkasanMateri: [
+            '<strong>Penjumlahan (+)</strong> artinya digabung sehingga jumlahnya bertambah. Contoh: <strong>6 + 5 = 11</strong>.',
+            '<strong>Pengurangan (-)</strong> artinya diambil atau berkurang. Contoh: <strong>12 - 4 = 8</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Kiko memiliki 8 kelereng, lalu Tigo memberinya 6 kelereng lagi. Jumlah kelereng Kiko sekarang adalah...',
+              options: ['12 kelereng', '13 kelereng', '14 kelereng', '15 kelereng'],
+              answer: 2,
+              explanation: '8 + 6 = 14 kelereng.'
+            },
+            {
+              q: 'Di keranjang ada 15 apel. Sebanyak 5 apel dimakan bersama. Sisa apel di keranjang adalah...',
+              options: ['9 apel', '10 apel', '11 apel', '20 apel'],
+              answer: 1,
+              explanation: '15 - 5 = 10 apel.'
+            }
+          ]
+        }
+      ],
+      '1-bindo': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Bunyi Huruf & Suku Kata',
+          summary: 'Mengenal 5 huruf vokal (a, i, u, e, o) dan merangkai suku kata menjadi kata bermakna.',
+          ringkasanMateri: [
+            'Huruf vokal berjumlah 5, yaitu: <strong>a, i, u, e, o</strong>.',
+            'Suku kata adalah penggalan bunyi kata, misalnya: <strong>bo-la</strong> (2 suku kata) dan <strong>se-pe-da</strong> (3 suku kata).'
+          ],
+          questions: [
+            {
+              q: 'Manakah yang merupakan kelompok 5 huruf vokal?',
+              options: ['a, b, c, d, e', 'a, i, u, e, o', 'm, n, o, p, q', 'b, c, d, f, g'],
+              answer: 1,
+              explanation: 'Huruf vokal terdiri dari a, i, u, e, dan o.'
+            },
+            {
+              q: 'Kata "ma-ta-ha-ri" terdiri dari berapa suku kata?',
+              options: ['2 suku kata', '3 suku kata', '4 suku kata', '5 suku kata'],
+              answer: 2,
+              explanation: 'Ma - ta - ha - ri terdiri dari 4 penggalan suku kata.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Tanda Tanya (?) & Tanda Seru (!)',
+          summary: 'Membedakan kalimat bertanya dan kalimat ajakan atau larangan.',
+          ringkasanMateri: [
+            'Kalimat tanya memakai tanda tanya (<strong>?</strong>). Contoh: <em>Siapa nama teman barumu?</em>',
+            'Kalimat ajakan atau peringatan memakai tanda seru (<strong>!</strong>). Contoh: <em>Ayo kita cuci tangan!</em>'
+          ],
+          questions: [
+            {
+              q: 'Tanda baca yang tepat untuk akhir kalimat "Berapa umurmu..." adalah...',
+              options: ['Tanda titik (.)', 'Tanda tanya (?)', 'Tanda koma (,)', 'Tanda seru (!)'],
+              answer: 1,
+              explanation: 'Kalimat yang menanyakan sesuatu diakhiri dengan tanda tanya (?).'
+            }
+          ]
+        }
+      ],
+      '1-pancasila': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Simbol-Simbol Garuda Pancasila',
+          summary: 'Mengenal 5 lambang sila Pancasila pada perisai burung Garuda.',
+          ringkasanMateri: [
+            'Sila 1: <strong>Bintang</strong> (Ketuhanan Yang Maha Esa).',
+            'Sila 2: <strong>Rantai Emas</strong> (Kemanusiaan yang Adil dan Beradab).',
+            'Sila 3: <strong>Pohon Beringin</strong> (Persatuan Indonesia).',
+            'Sila 4: <strong>Kepala Banteng</strong> & Sila 5: <strong>Padi dan Kapas</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Lambang sila ketiga Pancasila yang berbunyi "Persatuan Indonesia" adalah...',
+              options: ['Bintang', 'Rantai Emas', 'Pohon Beringin', 'Padi dan Kapas'],
+              answer: 2,
+              explanation: 'Pohon Beringin adalah lambang sila ketiga Pancasila.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Aturan di Rumah dan di Sekolah',
+          summary: 'Membiasakan sikap tertib, merapikan mainan, dan pamit kepada orang tua.',
+          ringkasanMateri: [
+            'Aturan dibuat agar hidup menjadi <strong>tertib, aman, dan nyaman</strong>.',
+            'Contoh aturan di rumah: merapikan tempat tidur dan berpamitan sebelum berangkat sekolah.'
+          ],
+          questions: [
+            {
+              q: 'Sebelum berangkat ke sekolah, sikap yang baik kepada ayah dan ibu adalah...',
+              options: ['Langsung pergi tanpa bicara', 'Berpamitan dan mencium tangan', 'Marah-marah', 'Tidur lagi'],
+              answer: 1,
+              explanation: 'Berpamitan kepada orang tua adalah contoh mematuhi aturan dan sopan santun di rumah.'
+            }
+          ]
+        }
+      ],
+      '1-binggris': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Greetings & Numbers (1 - 10)',
+          summary: 'Menyapa teman dalam bahasa Inggris dan berhitung angka 1 sampai 10.',
+          ringkasanMateri: [
+            '<strong>Good morning</strong> = Selamat pagi | <strong>Hello, how are you?</strong> = Halo, apa kabarmu?',
+            'Angka: <strong>One (1), Two (2), Three (3), Four (4), Five (5), Six (6), Seven (7), Eight (8), Nine (9), Ten (10)</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Arti dari sapaan "Good morning" adalah...',
+              options: ['Selamat malam', 'Selamat pagi', 'Selamat tidur', 'Sampai jumpa'],
+              answer: 1,
+              explanation: 'Good morning digunakan untuk menyapa pada waktu pagi hari.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Colors Around Us (Warna di Sekitar Kita)',
+          summary: 'Mengenal nama-nama warna dasar dalam bahasa Inggris.',
+          ringkasanMateri: [
+            '<strong>Red</strong> = Merah | <strong>Blue</strong> = Biru | <strong>Yellow</strong> = Kuning | <strong>Green</strong> = Hijau.'
+          ],
+          questions: [
+            {
+              q: 'Warna langit cerah dan laut dalam bahasa Inggris adalah...',
+              options: ['Red', 'Yellow', 'Blue', 'Green'],
+              answer: 2,
+              explanation: 'Blue artinya biru.'
+            }
+          ]
+        }
+      ],
+      '1-seni': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Garis, Bentuk, dan Warna Primer',
+          summary: 'Mengenal macam-macam garis serta 3 warna dasar (merah, kuning, biru).',
+          ringkasanMateri: [
+            'Ada garis <strong>lurus, lengkung, zig-zag, dan gelombang</strong>.',
+            'Tiga warna dasar (primer) adalah <strong>Merah, Kuning, dan Biru</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Manakah yang termasuk tiga warna dasar (primer)?',
+              options: ['Merah, Kuning, Biru', 'Hitam, Putih, Abu-abu', 'Ungu, Cokelat, Merah muda', 'Hijau, Oranye, Hitam'],
+              answer: 0,
+              explanation: 'Merah, kuning, dan biru adalah warna primer yang dapat dicampur menjadi warna lain.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Mengenal Bunyi Alam & Bunyi Buatan',
+          summary: 'Membedakan bunyi dari alam sekitar dan bunyi dari alat buatan manusia.',
+          ringkasanMateri: [
+            '<strong>Bunyi alam</strong>: suara hujan, angin bertiup, ombak laut, dan kicau burung.',
+            '<strong>Bunyi buatan</strong>: tepuk tangan, peluit ditiup, dan petikan gitar.'
+          ],
+          questions: [
+            {
+              q: 'Suara rintik hujan dan kicauan burung termasuk contoh...',
+              options: ['Bunyi mesin', 'Bunyi alam', 'Bunyi buatan', 'Bunyi kendaraan'],
+              answer: 1,
+              explanation: 'Suara hujan dan burung berasal langsung dari alam.'
+            }
+          ]
+        }
+      ],
+      '1-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Perangan Awak (Anggota Tubuh)',
+          summary: 'Mengenal nama bagian tubuh dalam basa Ngoko dan basa Krama.',
+          ringkasanMateri: [
+            '<strong>Mripat</strong> (Ngoko) = <strong>Paningal</strong> (Krama) artinya Mata.',
+            '<strong>Tangan</strong> (Ngoko) = <strong>Asta</strong> (Krama) artinya Tangan.',
+            '<strong>Sirah</strong> (Ngoko) = <strong>Mustaka</strong> (Krama) artinya Kepala.'
+          ],
+          questions: [
+            {
+              q: 'Perangan awak kang gunane kanggo mirsani (melihat) yaiku...',
+              options: ['Kuping', 'Mripat', 'Irung', 'Sikil'],
+              answer: 1,
+              explanation: 'Mripat (mata) gunane kanggo mirsani.'
+            },
+            {
+              q: 'Basa kramane "tangan" yaiku...',
+              options: ['Asta', 'Grana', 'Paningal', 'Mustaka'],
+              answer: 0,
+              explanation: 'Basa krama saka tembung tangan yaiku asta.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Tembang Dolanan (Gundhul-Gundhul Pacul)',
+          summary: 'Mengenal tembang dolanan anak-anak Jawa dan pesan kebersamaannya.',
+          ringkasanMateri: [
+            'Tembang dolanan ditembangake bocah-bocah nalika dolanan kanthi ati seneng.',
+            'Tuladha tembang dolanan: <strong>Gundhul-Gundhul Pacul, Cublak-Cublak Suweng, lan Menthog-Menthog</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Ing ngisor iki kang kalebu tembang dolanan yaiku...',
+              options: ['Indonesia Raya', 'Cublak-Cublak Suweng', 'Balonku Ada Lima', 'Garuda Pancasila'],
+              answer: 1,
+              explanation: 'Cublak-Cublak Suweng iku salah sijine tembang dolanan tradisional Jawa.'
+            }
+          ]
+        }
+      ],
+
+      // ================= KELAS 2 SD =================
+      '2-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Bilangan Cacah Sampai 100 & Nilai Tempat',
+          summary: 'Menentukan nilai tempat puluhan dan satuan pada bilangan dua angka.',
+          ringkasanMateri: [
+            'Pada bilangan <strong>47</strong>: angka <strong>4</strong> menempati <strong>puluhan (40)</strong> dan angka <strong>7</strong> menempati <strong>satuan (7)</strong>.',
+            'Urutan dari terkecil: <strong>28, 35, 47, 62</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Pada bilangan 83, angka 8 menempati nilai tempat...',
+              options: ['Satuan', 'Puluhan', 'Ratusan', 'Ribuan'],
+              answer: 1,
+              explanation: 'Angka 8 di depan bernilai 80, yaitu puluhan.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Pengukuran Panjang, Berat, & Waktu',
+          summary: 'Mengenal satuan sentimeter (cm), meter (m), gram, kilogram, serta membaca jam.',
+          ringkasanMateri: [
+            '<strong>1 meter (m) = 100 sentimeter (cm)</strong>.',
+            'Jarum pendek pada jam menunjuk <strong>jam</strong>, jarum panjang menunjuk <strong>menit</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Panjang meja belajar adalah 1 meter. Jika ditulis dalam satuan sentimeter (cm) menjadi...',
+              options: ['10 cm', '50 cm', '100 cm', '1.000 cm'],
+              answer: 2,
+              explanation: '1 meter sama dengan 100 sentimeter.'
+            }
+          ]
+        }
+      ],
+      '2-bindo': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Mengenal Perasaan & Huruf Kapital',
+          summary: 'Menggunakan huruf kapital di awal kalimat dan nama orang.',
+          ringkasanMateri: [
+            'Huruf kapital (huruf besar) dipakai pada <strong>awal kalimat</strong> dan <strong>huruf pertama nama orang</strong>.',
+            'Contoh benar: <strong>K</strong>iko dan <strong>T</strong>igo bermain di taman.'
+          ],
+          questions: [
+            {
+              q: 'Penulisan huruf kapital yang tepat di bawah ini adalah...',
+              options: ['hari ini rani pergi ke pasar.', 'Hari ini Rani pergi ke pasar.', 'hari Ini rani Pergi ke pasar.', 'Hari ini rani pergi Ke Pasar.'],
+              answer: 1,
+              explanation: 'Awal kalimat (Hari) dan nama orang (Rani) diawali huruf kapital.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Kalimat Aktif & Kata Hubung (dan, tetapi)',
+          summary: 'Menyusun kalimat sederhana dengan struktur Subjek - Predikat - Objek (SPO).',
+          ringkasanMateri: [
+            'Contoh kalimat SPO: <strong>Ibu (S) memasak (P) sayur (O)</strong>.',
+            'Kata hubung <strong>dan</strong> untuk menggabungkan, <strong>tetapi</strong> untuk pertentangan.'
+          ],
+          questions: [
+            {
+              q: 'Pada kalimat "Adik membaca buku", kata "buku" berkedudukan sebagai...',
+              options: ['Subjek', 'Predikat', 'Objek', 'Keterangan'],
+              answer: 2,
+              explanation: 'Adik (Subjek), membaca (Predikat), buku (Objek).'
+            }
+          ]
+        }
+      ],
+      '2-pancasila': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Penerapan Sila Pancasila di Rumah',
+          summary: 'Contoh perilaku sesuai sila ke-1 hingga ke-5 dalam kehidupan sehari-hari.',
+          ringkasanMateri: [
+            'Berdoa sebelum makan adalah pengamalan <strong>Sila ke-1</strong>.',
+            'Bermusyawarah membagi tugas membersihkan rumah adalah pengamalan <strong>Sila ke-4</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Berdiskusi bersama keluarga untuk menentukan tujuan wisata adalah pengamalan sila ke...',
+              options: ['Sila ke-1', 'Sila ke-2', 'Sila ke-4', 'Sila ke-5'],
+              answer: 2,
+              explanation: 'Musyawarah merupakan wujud pengamalan sila keempat Pancasila.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Menjaga Kebersihan & Kerukunan',
+          summary: 'Hidup rukun bersama teman tanpa membeda-bedakan suku atau kegemaran.',
+          ringkasanMateri: [
+            'Hidup rukun membuat pertemanan menjadi erat dan suasana belajar menyenangkan.'
+          ],
+          questions: [
+            {
+              q: 'Jika ada teman yang berbeda kegemaran olahraga dengan kita, sikap kita sebaiknya...',
+              options: ['Mengejeknya', 'Tetap menghargai dan berteman baik', 'Memusuhinya', 'Memaksanya ikut kita'],
+              answer: 1,
+              explanation: 'Menghargai perbedaan menciptakan kerukunan.'
+            }
+          ]
+        }
+      ],
+      '2-binggris': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'My Family & Fruits',
+          summary: 'Mengenal kosakata anggota keluarga dan nama buah-buahan.',
+          ringkasanMateri: [
+            '<strong>Father</strong> = Ayah | <strong>Mother</strong> = Ibu | <strong>Brother</strong> = Saudara laki-laki | <strong>Sister</strong> = Saudara perempuan.',
+            '<strong>Banana</strong> = Pisang | <strong>Watermelon</strong> = Semangka | <strong>Mango</strong> = Mangga.'
+          ],
+          questions: [
+            {
+              q: 'Bahasa Inggris dari "Ibu" adalah...',
+              options: ['Father', 'Mother', 'Sister', 'Grandfather'],
+              answer: 1,
+              explanation: 'Mother berarti Ibu.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Things in the Classroom',
+          summary: 'Benda-benda di dalam ruang kelas dalam bahasa Inggris.',
+          ringkasanMateri: [
+            '<strong>Book</strong> = Buku | <strong>Pencil</strong> = Pensil | <strong>Bag</strong> = Tas | <strong>Eraser</strong> = Penghapus.'
+          ],
+          questions: [
+            {
+              q: 'Alat yang digunakan untuk menghapus tulisan pensil adalah...',
+              options: ['Book', 'Ruler', 'Eraser', 'Chair'],
+              answer: 2,
+              explanation: 'Eraser artinya penghapus.'
+            }
+          ]
+        }
+      ],
+      '2-seni': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Warna Sekunder & Kolase',
+          summary: 'Mencampur dua warna primer menjadi warna baru dan membuat karya tempel.',
+          ringkasanMateri: [
+            'Merah + Kuning = <strong>Oranye</strong> | Kuning + Biru = <strong>Hijau</strong> | Merah + Biru = <strong>Ungu</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Jika cat warna kuning dicampur dengan warna biru, akan menghasilkan warna...',
+              options: ['Ungu', 'Hijau', 'Cokelat', 'Hitam'],
+              answer: 1,
+              explanation: 'Campuran kuning dan biru menghasilkan warna hijau.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Pola Irama Sederhana',
+          summary: 'Mengenal ketukan kuat dan lemah pada lagu anak.',
+          ringkasanMateri: [
+            'Irama adalah bunyi yang teratur dan berulang dalam sebuah lagu.'
+          ],
+          questions: [
+            {
+              q: 'Bunyi yang teratur dan berulang dalam musik disebut...',
+              options: ['Irama', 'Warna', 'Gambar', 'Garis'],
+              answer: 0,
+              explanation: 'Irama merupakan rangkaian ketukan bunyi yang teratur.'
+            }
+          ]
+        }
+      ],
+      '2-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Kewan lan Anak Kewan (Nama Hewan)',
+          summary: 'Mengenal nama hewan dan sebutan anaknya dalam bahasa Jawa.',
+          ringkasanMateri: [
+            'Anak pitik (ayam) jenenge <strong>kuthuk</strong>.',
+            'Anak wedhus (kambing) jenenge <strong>cempe</strong>.',
+            'Anak bebek jenenge <strong>meri</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Anak pitik ing basa Jawa diarani...',
+              options: ['Cempe', 'Kuthuk', 'Meri', 'Gudel'],
+              answer: 1,
+              explanation: 'Anak pitik diarani kuthuk.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Unggah-Ungguh Nyuwun Pangapura',
+          summary: 'Membiasakan mengucap "nyuwun pangapunten" lan "matur nuwun" dengan sopan.',
+          ringkasanMateri: [
+            'Yen nindakake kaluputan ngucap: <strong>Nyuwun pangapunten</strong>.',
+            'Yen diparingi pitulungan ngucap: <strong>Matur nuwun</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Yen diparingi hadiah utawa pitulungan dening kanca, becike ngucap...',
+              options: ['Nyuwun sewu', 'Matur nuwun', 'Sugeng tindak', 'Mangga'],
+              answer: 1,
+              explanation: 'Matur nuwun tegese terima kasih.'
+            }
+          ]
+        }
+      ],
+
+      // ================= KELAS 3 SD =================
+      '3-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Bilangan Cacah Sampai 1.000 & Nilai Tempat',
+          summary: 'Menentukan nilai tempat ratusan, puluhan, satuan, serta operasi hitung.',
+          ringkasanMateri: [
+            'Pada bilangan <strong>682</strong>: 6 adalah ratusan (600), 8 adalah puluhan (80), dan 2 adalah satuan (2).',
+            'Penjumlahan bersusun: <strong>325 + 148 = 473</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Nilai tempat angka 6 pada bilangan 682 adalah...',
+              options: ['Satuan', 'Puluhan', 'Ratusan', 'Ribuan'],
+              answer: 2,
+              explanation: 'Angka 6 berada di posisi ratusan sehingga bernilai 600.'
+            },
+            {
+              q: 'Hasil dari 325 + 148 adalah...',
+              options: ['463', '473', '483', '573'],
+              answer: 1,
+              explanation: '325 + 148 = 473.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Perkalian & Pembagian Dasar',
+          summary: 'Memahami perkalian sebagai penjumlahan berulang dan pembagian sebagai pengurangan berulang.',
+          ringkasanMateri: [
+            '<strong>4 × 6</strong> artinya 6 + 6 + 6 + 6 = <strong>24</strong>.',
+            '<strong>36 ÷ 4 = 9</strong> karena 9 × 4 = 36.'
+          ],
+          questions: [
+            {
+              q: 'Ada 5 kotak pensil. Setiap kotak berisi 7 pensil. Jumlah seluruh pensil adalah...',
+              options: ['12 pensil', '30 pensil', '35 pensil', '40 pensil'],
+              answer: 2,
+              explanation: '5 × 7 = 35 pensil.'
+            }
+          ]
+        }
+      ],
+      '3-ipas': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Siklus Hidup Makhluk Hidup',
+          summary: 'Mengamati metamorfosis sempurna dan tidak sempurna pada hewan di sekitar.',
+          ringkasanMateri: [
+            '<strong>Metamorfosis sempurna</strong> (4 tahap): Telur → Larva (Ulat) → Pupa (Kepompong) → Dewasa (Kupu-kupu).',
+            '<strong>Metamorfosis tidak sempurna</strong> (3 tahap): Telur → Nimfa → Dewasa (Belalang, Kecoak).'
+          ],
+          questions: [
+            {
+              q: 'Urutan siklus hidup kupu-kupu yang benar adalah...',
+              options: ['Telur - Kepompong - Ulat - Kupu-kupu', 'Telur - Ulat - Kepompong - Kupu-kupu', 'Ulat - Telur - Kepompong - Kupu-kupu', 'Kepompong - Telur - Ulat - Kupu-kupu'],
+              answer: 1,
+              explanation: 'Kupu-kupu mengalami metamorfosis sempurna: telur → ulat (larva) → kepompong (pupa) → kupu-kupu.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Sumber Energi & Perubahannya',
+          summary: 'Mengenal energi matahari, listrik, gerak, panas, dan cara menghemat energi.',
+          ringkasanMateri: [
+            '<strong>Matahari</strong> adalah sumber energi panas dan cahaya terbesar di Bumi.',
+            'Setrika mengubah energi <strong>listrik menjadi energi panas</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Perubahan energi yang terjadi pada kipas angin saat dinyalakan adalah...',
+              options: ['Energi listrik menjadi energi gerak', 'Energi gerak menjadi energi panas', 'Energi listrik menjadi energi cahaya', 'Energi panas menjadi energi bunyi'],
+              answer: 0,
+              explanation: 'Kipas angin menggunakan listrik untuk menggerakkan baling-baling (energi gerak).'
+            }
+          ]
+        }
+      ],
+      '3-bindo': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Ide Pokok Paragraf & Denah',
+          summary: 'Menemukan gagasan utama dalam paragraf dan membaca arah mata angin pada denah.',
+          ringkasanMateri: [
+            '<strong>Ide pokok</strong> adalah inti permasalahan yang dibahas dalam sebuah paragraf.',
+            'Empat arah mata angin utama: <strong>Utara, Timur, Selatan, Barat</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Matahari terbit di sebelah timur dan terbenam di sebelah...',
+              options: ['Utara', 'Selatan', 'Barat', 'Tenggara'],
+              answer: 2,
+              explanation: 'Matahari terbit di timur dan terbenam di barat.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Kalimat Tunggal & Fakta vs Fiksi',
+          summary: 'Membedakan cerita nyata (fakta) dan cerita khayalan/dongeng (fiksi).',
+          ringkasanMateri: [
+            '<strong>Fakta</strong> adalah hal yang benar-benar terjadi. <strong>Fiksi</strong> adalah cerita rekaan seperti dongeng hewan berbicara.'
+          ],
+          questions: [
+            {
+              q: 'Cerita tentang kelinci dan kura-kura yang berlomba lari sambil berbicara termasuk jenis cerita...',
+              options: ['Berita fakta', 'Fiksi (fabel)', 'Laporan pengamatan', 'Pengumuman'],
+              answer: 1,
+              explanation: 'Fabel merupakan cerita fiksi yang tokohnya berupa hewan yang berperilaku seperti manusia.'
+            }
+          ]
+        }
+      ],
+      '3-binggris': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Food and Drinks (I Like...)',
+          summary: 'Menyebutkan makanan dan minuman kesukaan dalam bahasa Inggris.',
+          ringkasanMateri: [
+            '<strong>Fried rice</strong> = Nasi goreng | <strong>Noodles</strong> = Mi | <strong>Milk</strong> = Susu | <strong>Water</strong> = Air putih.',
+            'Contoh: <em>I like fried rice and milk.</em>'
+          ],
+          questions: [
+            {
+              q: '"Saya suka minum susu" dalam bahasa Inggris adalah...',
+              options: ['I like eating rice', 'I like drinking milk', 'I like drinking tea', 'I like eating bread'],
+              answer: 1,
+              explanation: 'Drinking milk artinya minum susu.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Days of the Week (Nama-Nama Hari)',
+          summary: 'Mengenal 7 hari dalam seminggu mulai dari Sunday hingga Saturday.',
+          ringkasanMateri: [
+            '<strong>Monday</strong> (Senin), <strong>Tuesday</strong> (Selasa), <strong>Wednesday</strong> (Rabu), <strong>Thursday</strong> (Kamis), <strong>Friday</strong> (Jumat), <strong>Saturday</strong> (Sabtu), <strong>Sunday</strong> (Minggu).'
+          ],
+          questions: [
+            {
+              q: 'Hari setelah "Monday" adalah...',
+              options: ['Sunday', 'Tuesday', 'Friday', 'Wednesday'],
+              answer: 1,
+              explanation: 'Setelah Monday (Senin) adalah Tuesday (Selasa).'
+            }
+          ]
+        }
+      ],
+      '3-pancasila': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Aku Anak Indonesia (Identitas & Keberagaman)',
+          summary: 'Menghargai keberagaman suku, bahasa daerah, dan budaya di Indonesia.',
+          ringkasanMateri: [
+            'Semboyan negara kita adalah <strong>Bhinneka Tunggal Ika</strong> yang artinya berbeda-beda tetapi tetap satu jua.'
+          ],
+          questions: [
+            {
+              q: 'Arti dari semboyan "Bhinneka Tunggal Ika" adalah...',
+              options: ['Bersatu kita teguh', 'Berbeda-beda tetapi tetap satu jua', 'Maju terus pantang mundur', 'Rajin pangkal pandai'],
+              answer: 1,
+              explanation: 'Bhinneka Tunggal Ika bermakna meskipun berbeda suku dan budaya, bangsa Indonesia tetap satu.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Hak dan Kewajiban di Sekolah',
+          summary: 'Menyeimbangkan hak mendapat ilmu dan kewajiban menaati tata tertib sekolah.',
+          ringkasanMateri: [
+            '<strong>Kewajiban</strong>: datang tepat waktu, mendengarkan guru, menjaga kebersihan kelas.',
+            '<strong>Hak</strong>: mendapat pelajaran, bertanya kepada guru, dan menggunakan perpustakaan.'
+          ],
+          questions: [
+            {
+              q: 'Mendapatkan pelajaran dan bimbingan dari guru di kelas merupakan contoh...',
+              options: ['Kewajiban siswa', 'Hak siswa', 'Hukuman siswa', 'Pelanggaran'],
+              answer: 1,
+              explanation: 'Memperoleh ilmu dari guru adalah hak setiap siswa.'
+            }
+          ]
+        }
+      ],
+      '3-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Aksara Jawa Hanacaraka (Nglegena)',
+          summary: 'Mengenal 20 aksara Jawa carakan/nglegena dan cara membacanya.',
+          ringkasanMateri: [
+            'Urutan 20 Aksara Jawa Nglegena:<br><strong>ha - na - ca - ra - ka</strong><br><strong>da - ta - sa - wa - la</strong><br><strong>pa - dha - ja - ya - nya</strong><br><strong>ma - ga - ba - tha - nga</strong>'
+          ],
+          questions: [
+            {
+              q: 'Cacahe aksara Jawa nglegena utawa carakan ana pira?',
+              options: ['15 aksara', '20 aksara', '24 aksara', '26 aksara'],
+              answer: 1,
+              explanation: 'Aksara Jawa nglegena cacahe ana 20.'
+            },
+            {
+              q: 'Baris kapindho (kedua) saka urutan aksara Jawa yaiku...',
+              options: ['ha na ca ra ka', 'da ta sa wa la', 'pa dha ja ya nya', 'ma ga ba tha nga'],
+              answer: 1,
+              explanation: 'Baris kapindho aksara Jawa yaiku da - ta - sa - wa - la.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Crita Rakyat & Pitutur Luhur',
+          summary: 'Memahami isi dongeng rakyat Jawa dan nilai moral di dalamnya.',
+          ringkasanMateri: [
+            'Crita rakyat ngemot <strong>pitutur luhur</strong> (pesan moral) supaya kita tansah tumindak becik, andhap asor, lan seneng tetulung.'
+          ],
+          questions: [
+            {
+              q: 'Pesan becik kang ana ing sajerone crita rakyat diarani...',
+              options: ['Paraga', 'Latar', 'Pitutur luhur (amanat)', 'Irah-irahan'],
+              answer: 2,
+              explanation: 'Pitutur luhur yaiku pesan moral utawa amanat saka crita.'
+            }
+          ]
+        }
+      ],
+
+      // ================= KELAS 4 SD =================
+      '4-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Pecahan Senilai & Membandingkan Pecahan',
+          summary: 'Mengenal pembilang, penyebut, serta menentukan pecahan yang senilai.',
+          ringkasanMateri: [
+            'Pada pecahan <strong>3/4</strong>: angka <strong>3</strong> disebut <strong>pembilang</strong> dan angka <strong>4</strong> disebut <strong>penyebut</strong>.',
+            'Pecahan senilai diperoleh dengan mengalikan pembilang dan penyebut dengan bilangan yang sama: <strong>1/2 = 2/4 = 3/6</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Pecahan yang senilai dengan 1/3 adalah...',
+              options: ['2/5', '2/6', '3/6', '1/6'],
+              answer: 1,
+              explanation: 'Pembilang dan penyebut dikali 2: (1×2)/(3×2) = 2/6.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Luas & Keliling Bangun Datar',
+          summary: 'Menghitung keliling dan luas persegi serta persegi panjang.',
+          ringkasanMateri: [
+            '<strong>Persegi</strong>: Keliling = <strong>4 × sisi</strong> | Luas = <strong>sisi × sisi</strong>.',
+            '<strong>Persegi Panjang</strong>: Keliling = <strong>2 × (p + l)</strong> | Luas = <strong>p × l</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Sebuah persegi memiliki panjang sisi 8 cm. Luas persegi tersebut adalah...',
+              options: ['16 cm²', '32 cm²', '64 cm²', '48 cm²'],
+              answer: 2,
+              explanation: 'Luas persegi = sisi × sisi = 8 × 8 = 64 cm².'
+            }
+          ]
+        }
+      ],
+      '4-ipas': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Tumbuhan Sumber Kehidupan & Fotosintesis',
+          summary: 'Mengenal bagian tumbuhan serta proses fotosintesis pada daun hijau.',
+          ringkasanMateri: [
+            '<strong>Akar</strong> menyerap air & mineral; <strong>Batang</strong> menghantarkan air; <strong>Daun</strong> tempat fotosintesis.',
+            '<strong>Fotosintesis</strong> memerlukan cahaya matahari, air, karbon dioksida, dan klorofil untuk menghasilkan karbohidrat dan oksigen.'
+          ],
+          questions: [
+            {
+              q: 'Gas yang dihasilkan tumbuhan saat melakukan fotosintesis dan sangat dibutuhkan manusia untuk bernapas adalah...',
+              options: ['Karbon dioksida', 'Oksigen', 'Nitrogen', 'Uap air'],
+              answer: 1,
+              explanation: 'Fotosintesis menghasilkan oksigen yang dibutuhkan makhluk hidup untuk bernapas.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Wujud Zat & Perubahannya (Mencair, Membeku, Menguap)',
+          summary: 'Memahami sifat zat padat, cair, dan gas serta perubahan wujud karena kalor.',
+          ringkasanMateri: [
+            '<strong>Mencair</strong>: padat menjadi cair (es batu dipanaskan).',
+            '<strong>Membeku</strong>: cair menjadi padat (air dimasukkan ke freezer).',
+            '<strong>Menguap</strong>: cair menjadi gas (air mendidih).'
+          ],
+          questions: [
+            {
+              q: 'Perubahan wujud es krim yang dibiarkan di ruang terbuka hingga meleleh disebut...',
+              options: ['Membeku', 'Mencair', 'Mengembun', 'Menyublim'],
+              answer: 1,
+              explanation: 'Perubahan dari benda padat menjadi cair karena menerima panas disebut mencair.'
+            }
+          ]
+        }
+      ],
+      '4-bindo': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Kalimat Transitif & Intransitif',
+          summary: 'Membedakan kalimat yang memerlukan objek dan kalimat yang tidak memerlukan objek.',
+          ringkasanMateri: [
+            '<strong>Kalimat Transitif</strong> membutuhkan objek: <em>Lani memetik bunga.</em>',
+            '<strong>Kalimat Intransitif</strong> tidak membutuhkan objek: <em>Adik tertawa.</em>'
+          ],
+          questions: [
+            {
+              q: 'Manakah yang termasuk kalimat intransitif (tidak memerlukan objek)?',
+              options: ['Ayah mencuci mobil', 'Kiko menangis', 'Ibu membuat kue', 'Tigo menendang bola'],
+              answer: 1,
+              explanation: '"Kiko menangis" hanya terdiri atas Subjek dan Predikat tanpa membutuhkan objek.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Awalan ber- dan Ide Pendukung',
+          summary: 'Aturan penulisan imbuhan ber- dan menemukan kalimat penjelas dalam paragraf.',
+          ringkasanMateri: [
+            'Imbuhan <strong>ber- + ajar</strong> berubah menjadi <strong>belajar</strong>.',
+            'Imbuhan <strong>ber- + kerja</strong> menjadi <strong>bekerja</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Kata dasar "ajar" jika diberi awalan "ber-" akan menjadi...',
+              options: ['Berajar', 'Belajar', 'Bajar', 'Mengajar'],
+              answer: 1,
+              explanation: 'Kata ber- + ajar mengalami peluluhan huruf r menjadi "belajar".'
+            }
+          ]
+        }
+      ],
+      '4-binggris': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'What Are You Doing? (Present Continuous)',
+          summary: 'Menceritakan aktivitas yang sedang berlangsung menggunakan akhiran -ing.',
+          ringkasanMateri: [
+            '<strong>Reading</strong> = sedang membaca | <strong>Writing</strong> = sedang menulis | <strong>Playing</strong> = sedang bermain.',
+            'Contoh: <em>She is reading a book in the library.</em>'
+          ],
+          questions: [
+            {
+              q: '"Mereka sedang bermain sepak bola" dalam bahasa Inggris adalah...',
+              options: ['They are playing football', 'They is playing football', 'They are sleeping', 'They are cooking'],
+              answer: 0,
+              explanation: 'Subjek "They" berpasangan dengan "are" dan kata kerja "playing".'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Telling Time (Membaca Jam)',
+          summary: 'Menyebutkan waktu tepat (o’clock) dan setengah jam (half past).',
+          ringkasanMateri: [
+            'Pukul 07.00 = <strong>Seven o’clock</strong> | Pukul 09.30 = <strong>Half past nine</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Pukul 08.00 pagi dalam bahasa Inggris ditulis...',
+              options: ['Eight o’clock', 'Half past eight', 'Seven o’clock', 'Ten o’clock'],
+              answer: 0,
+              explanation: 'Waktu tepat menggunakan kata "o’clock", sehingga 08.00 adalah eight o’clock.'
+            }
+          ]
+        }
+      ],
+      '4-pancasila': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Musyawarah & Gotong Royong di Masyarakat',
+          summary: 'Mengutamakan kepentingan bersama melalui mufakat dan kerja bakti.',
+          ringkasanMateri: [
+            '<strong>Musyawarah</strong> bertujuan mencapai keputusan bersama (mufakat). Jika belum mufakat, dapat dilakukan pemungutan suara (voting).'
+          ],
+          questions: [
+            {
+              q: 'Keputusan bersama yang disetujui oleh seluruh peserta musyawarah disebut...',
+              options: ['Debat', 'Mufakat', 'Perintah', 'Larangan'],
+              answer: 1,
+              explanation: 'Mufakat adalah kesepakatan bulat hasil musyawarah.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Mengenal Kearifan Lokal Daerah',
+          summary: 'Melestarikan tradisi, rumah adat, dan permainan tradisional daerah.',
+          ringkasanMateri: [
+            'Contoh permainan tradisional: <strong>Engklek, Egrang, Gobak Sodor, dan Congklak</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Permainan tradisional yang dimainkan dengan melompat satu kaki pada kotak-kotak gambar di tanah disebut...',
+              options: ['Engklek', 'Kasti', 'Catur', 'Bulu tangkis'],
+              answer: 0,
+              explanation: 'Engklek dimainkan dengan melompat menggunakan satu kaki pada petak gambar.'
+            }
+          ]
+        }
+      ],
+      '4-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Sandhangan Aksara Jawa (Swara & Panyigeg)',
+          summary: 'Mengenal sandhangan wulu (i), suku (u), taling (e), pepet (ê), dan taling tarung (o).',
+          ringkasanMateri: [
+            '<strong>Wulu</strong> = swara /i/ | <strong>Suku</strong> = swara /u/.',
+            '<strong>Taling</strong> = swara /é/ (kethoprak) | <strong>Pepet</strong> = swara /ê/ (segara) | <strong>Taling tarung</strong> = swara /o/.'
+          ],
+          questions: [
+            {
+              q: 'Sandhangan aksara Jawa kanggo ngowahi swara /a/ dadi swara /i/ jenenge...',
+              options: ['Suku', 'Wulu', 'Pepet', 'Taling'],
+              answer: 1,
+              explanation: 'Sandhangan wulu manggone ing ndhuwur aksara kanggo swara /i/.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Geguritan (Puisi Basa Jawa)',
+          summary: 'Memahami ciri-ciri geguritan lan cara maca geguritan kanthi wirama.',
+          ringkasanMateri: [
+            '<strong>Geguritan</strong> yaiku puisi Jawa gagrag anyar kang ora kaiket guru gatra, guru wilangan, lan guru lagu, nanging ngutamakake endahing tembung.'
+          ],
+          questions: [
+            {
+              q: 'Puisi Jawa gagrag anyar kang ngutamakake endahing basa diarani...',
+              options: ['Geguritan', 'Paribasan', 'Cangkriman', 'Wangsalan'],
+              answer: 0,
+              explanation: 'Geguritan iku jenenge puisi ing sastra Jawa.'
+            }
+          ]
+        }
+      ],
+
+      // ================= KELAS 5 SD =================
+      '5-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'KPK & FPB dalam Soal Cerita',
+          summary: 'Menentukan Kelipatan Persekutuan Terkecil (KPK) dan Faktor Persekutuan Terbesar (FPB).',
+          ringkasanMateri: [
+            '<strong>KPK</strong> dipakai untuk soal jadwal bertemu/menyala bersamaan. Contoh: KPK dari 4 dan 6 adalah <strong>12</strong>.',
+            '<strong>FPB</strong> dipakai untuk soal membagi barang sama rata. Contoh: FPB dari 12 dan 18 adalah <strong>6</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Lampu merah berkedip setiap 4 detik dan lampu hijau setiap 6 detik. Keduanya berkedip bersamaan setiap...',
+              options: ['10 detik', '12 detik', '18 detik', '24 detik'],
+              answer: 1,
+              explanation: 'Kelipatan 4 = 4, 8, 12... Kelipatan 6 = 6, 12... Jadi KPK-nya adalah 12 detik.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Sudut & Jenis-Jenis Segitiga',
+          summary: 'Mengenal sudut lancip (< 90°), sudut siku-siku (90°), dan sudut tumpul (> 90°).',
+          ringkasanMateri: [
+            'Jumlah ketiga sudut dalam setiap segitiga selalu <strong>180°</strong>.',
+            '<strong>Sudut siku-siku</strong> besarnya tepat <strong>90°</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Sudut yang besarnya kurang dari 90° disebut sudut...',
+              options: ['Siku-siku', 'Lancip', 'Tumpul', 'Lurus'],
+              answer: 1,
+              explanation: 'Sudut lancip memiliki ukuran antara 0° sampai kurang dari 90°.'
+            }
+          ]
+        }
+      ],
+      '5-ipas': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Sifat Cahaya, Bunyi, & Indra Manusia',
+          summary: 'Memahami cahaya merambat lurus, dapat dipantulkan, dibiaskan, dan diuraikan.',
+          ringkasanMateri: [
+            'Sifat cahaya: <strong>merambat lurus, menembus benda bening, dapat dipantulkan, dan dapat dibiaskan</strong>.',
+            'Pelangi terjadi karena cahaya matahari mengalami <strong>penguraian (dispersi)</strong> oleh titik-titik air hujan.'
+          ],
+          questions: [
+            {
+              q: 'Sendok yang dimasukkan ke dalam gelas berisi air bening tampak seolah-olah patah. Peristiwa ini membuktikan bahwa cahaya...',
+              options: ['Merambat lurus', 'Dapat dibiaskan', 'Dapat diserap', 'Tidak menembus air'],
+              answer: 1,
+              explanation: 'Pembelokan arah rambat cahaya saat melewati dua medium berbeda (udara ke air) disebut pembiasan.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Harmoni dalam Ekosistem & Rantai Makanan',
+          summary: 'Peran produsen, konsumen, dan pengurai dalam menjaga keseimbangan alam.',
+          ringkasanMateri: [
+            'Contoh rantai makanan sawah: <strong>Padi (Produsen) → Tikus (Konsumen I) → Ular (Konsumen II) → Elang (Konsumen III) → Jamur (Pengurai)</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Dalam rantai makanan di sawah, tumbuhan padi berperan sebagai...',
+              options: ['Produsen', 'Konsumen tingkat I', 'Konsumen puncak', 'Pengurai'],
+              answer: 0,
+              explanation: 'Tumbuhan hijau mampu membuat makanan sendiri sehingga berperan sebagai produsen.'
+            }
+          ]
+        }
+      ],
+      '5-bindo': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Majas (Metafora, Personifikasi, Hiperbola)',
+          summary: 'Mengenal gaya bahasa indah dalam karya sastra dan cerita.',
+          ringkasanMateri: [
+            '<strong>Personifikasi</strong>: benda mati seolah hidup (<em>Angin berbisik lembut</em>).',
+            '<strong>Hiperbola</strong>: melebih-lebihkan (<em>Suaranya menggelegar membelah angkasa</em>).'
+          ],
+          questions: [
+            {
+              q: 'Kalimat "Nyiur melambai-lambai di tepi pantai" menggunakan majas...',
+              options: ['Personifikasi', 'Hiperbola', 'Metafora', 'Ironi'],
+              answer: 0,
+              explanation: 'Pohon kelapa (nyiur) digambarkan seolah bisa melambai seperti manusia (personifikasi).'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Teks Eksplanasi & Surat Pribadi',
+          summary: 'Struktur teks yang menjelaskan proses terjadinya fenomena alam atau sosial.',
+          ringkasanMateri: [
+            'Struktur teks eksplanasi: <strong>Pernyataan Umum → Deretan Penjelas (Sebab-Akibat) → Interpretasi/Kesimpulan</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Teks yang berisi penjelasan tentang proses terjadinya hujan atau pelangi disebut teks...',
+              options: ['Teks Prosedur', 'Teks Eksplanasi', 'Teks Pantun', 'Teks Iklan'],
+              answer: 1,
+              explanation: 'Teks eksplanasi menjelaskan proses mengapa dan bagaimana suatu fenomena terjadi.'
+            }
+          ]
+        }
+      ],
+      '5-binggris': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Parts of Body & Health Problems',
+          summary: 'Mengenal bagian tubuh dan keluhan kesehatan dalam bahasa Inggris.',
+          ringkasanMateri: [
+            '<strong>Headache</strong> = Sakit kepala | <strong>Toothache</strong> = Sakit gigi | <strong>Stomachache</strong> = Sakit perut.'
+          ],
+          questions: [
+            {
+              q: 'Arti dari kata "Toothache" adalah...',
+              options: ['Sakit mata', 'Sakit gigi', 'Sakit telinga', 'Demam'],
+              answer: 1,
+              explanation: 'Tooth (gigi) + ache (sakit) = Toothache (sakit gigi).'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Comparative Adjectives (Taller, Bigger, Faster)',
+          summary: 'Membandingkan dua benda atau orang menggunakan kata sifat tingkat lebih.',
+          ringkasanMateri: [
+            '<strong>Tall → Taller</strong> (lebih tinggi) | <strong>Fast → Faster</strong> (lebih cepat).',
+            'Contoh: <em>An elephant is bigger than a cat.</em>'
+          ],
+          questions: [
+            {
+              q: 'Kalimat yang benar untuk "Kelinci lebih cepat daripada kura-kura" adalah...',
+              options: ['A rabbit is faster than a turtle', 'A rabbit is slower than a turtle', 'A rabbit is bigger than a turtle', 'A turtle is faster than a rabbit'],
+              answer: 0,
+              explanation: 'Faster than artinya lebih cepat daripada.'
+            }
+          ]
+        }
+      ],
+      '5-pancasila': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Pancasila dalam Kehidupanku & Sejarah Lahirnya',
+          summary: 'Mengenal tokoh perumus Pancasila dan nilai luhur tiap silanya.',
+          ringkasanMateri: [
+            'Hari Lahir Pancasila diperingati setiap tanggal <strong>1 Juni</strong>.',
+            'Tiga tokoh pengusul rumusan dasar negara: <strong>Moh. Yamin, Soepomo, dan Ir. Soekarno</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Hari Lahir Pancasila diperingati oleh bangsa Indonesia setiap tanggal...',
+              options: ['17 Agustus', '1 Juni', '28 Oktober', '10 November'],
+              answer: 1,
+              explanation: 'Tanggal 1 Juni 1945 merupakan momentum pidato Ir. Soekarno mengenai Pancasila.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Norma dalam Kehidupan Bermasyarakat',
+          summary: 'Mengenal norma agama, norma kesusilaan, norma kesopanan, dan norma hukum.',
+          ringkasanMateri: [
+            '<strong>Norma Hukum</strong> bersifat tegas dan memaksa, seperti memakai helm saat berkendara motor.'
+          ],
+          questions: [
+            {
+              q: 'Memakai helm standar dan mematuhi lampu lalu lintas merupakan contoh pelaksanaan norma...',
+              options: ['Norma hukum', 'Norma kesenian', 'Norma olahraga', 'Norma permainan'],
+              answer: 0,
+              explanation: 'Aturan lalu lintas diatur dalam undang-undang negara sehingga termasuk norma hukum.'
+            }
+          ]
+        }
+      ],
+      '5-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Pasangan Aksara Jawa & Tembang Macapat',
+          summary: 'Mengenal fungsi pasangan aksara Jawa untuk mematikan huruf vokal dan tembang Pangkur/Pucung.',
+          ringkasanMateri: [
+            '<strong>Pasangan aksara Jawa</strong> gunane kanggo nyigeg (mematikan) aksara nglegena ing tengah tembung.',
+            'Tembang Macapat cacahe ana 11, tuladhane: <strong>Pucung, Gambuh, Pangkur, Sinom, Kinanthi</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Cacahe (jumlah) tembang Macapat ing kasusastran Jawa ana pira?',
+              options: ['7 tembang', '9 tembang', '11 tembang', '15 tembang'],
+              answer: 2,
+              explanation: 'Tembang Macapat cacahe ana 11 wiwit Maskumambang nganti Pucung.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Sesorah (Pidato Basa Jawa)',
+          summary: 'Mengenal bagian pembuka (pambuka), isi (surasa), dan penutup (panutup) pidato.',
+          ringkasanMateri: [
+            'Perangan sesorah: <strong>1. Salam Pambuka, 2. Purwaka Basa, 3. Surasa Basa (Isi), 4. Wasana Basa (Panutup)</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Perangan sesorah kang ngemot intine pidato diarani...',
+              options: ['Salam pambuka', 'Surasa basa (isi)', 'Wasana basa', 'Purwaka'],
+              answer: 1,
+              explanation: 'Surasa basa tegese isine pidato utawa sesorah.'
+            }
+          ]
+        }
+      ],
+
+      // ================= KELAS 6 SD =================
+      '6-matematika': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Pecahan, Desimal, & Rasio Perbandingan',
+          summary: 'Mengubah pecahan ke bentuk desimal/persen dan menyelesaikan soal perbandingan senilai.',
+          ringkasanMateri: [
+            '<strong>3/4 = 0,75 = 75%</strong> | <strong>2/5 = 0,40 = 40%</strong>.',
+            'Perbandingan senilai: Jika 3 buku harganya Rp15.000, maka 1 buku Rp5.000 dan 5 buku adalah <strong>Rp25.000</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Bentuk desimal dari pecahan 3/4 adalah...',
+              options: ['0,25', '0,50', '0,75', '0,80'],
+              answer: 2,
+              explanation: '3 ÷ 4 = 0,75.'
+            },
+            {
+              q: 'Perbandingan umur Kiko dan kakaknya adalah 2 : 3. Jika umur Kiko 10 tahun, maka umur kakaknya adalah...',
+              options: ['12 tahun', '15 tahun', '18 tahun', '20 tahun'],
+              answer: 1,
+              explanation: '3/2 × 10 = 15 tahun.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Bangun Ruang (Kubus, Balok, & Tabung)',
+          summary: 'Menghitung volume dan luas permukaan bangun ruang sisi datar dan lengkung.',
+          ringkasanMateri: [
+            '<strong>Volume Kubus</strong> = <strong>sisi × sisi × sisi (s³)</strong>.',
+            '<strong>Volume Balok</strong> = <strong>panjang × lebar × tinggi (p × l × t)</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Sebuah akuarium berbentuk balok berukuran panjang 50 cm, lebar 30 cm, dan tinggi 40 cm. Volume air penuhnya adalah...',
+              options: ['6.000 cm³', '12.000 cm³', '60.000 cm³', '120.000 cm³'],
+              answer: 2,
+              explanation: 'Volume = 50 × 30 × 40 = 60.000 cm³.'
+            }
+          ]
+        }
+      ],
+      '6-ipas': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Sistem Gerak Manusia (Rangka, Sendi, & Otot)',
+          summary: 'Mengenal fungsi tulang rangka, macam-macam sendi, serta cara menjaga kesehatan tulang.',
+          ringkasanMateri: [
+            '<strong>Sendi Engsel</strong>: bergerak satu arah (siku, lutut).',
+            '<strong>Sendi Peluru</strong>: bergerak ke segala arah (bahu, panggul).'
+          ],
+          questions: [
+            {
+              q: 'Sendi yang terdapat pada siku dan lutut serta hanya dapat digerakkan ke satu arah adalah...',
+              options: ['Sendi peluru', 'Sendi engsel', 'Sendi putar', 'Sendi geser'],
+              answer: 1,
+              explanation: 'Sendi engsel bekerja seperti engsel pintu (satu arah), contohnya siku dan lutut.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Tata Surya, Rotasi, & Revolusi Bumi',
+          summary: 'Mengenal 8 planet dalam tata surya serta akibat perputaran Bumi pada porosnya.',
+          ringkasanMateri: [
+            'Urutan 8 planet dari Matahari: <strong>Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus</strong>.',
+            '<strong>Rotasi Bumi</strong> (24 jam) menyebabkan terjadinya <strong>siang dan malam</strong> serta perbedaan waktu.'
+          ],
+          questions: [
+            {
+              q: 'Terjadinya pergantian siang dan malam di Bumi disebabkan oleh peristiwa...',
+              options: ['Revolusi Bumi', 'Rotasi Bumi', 'Gerhana Bulan', 'Revolusi Bulan'],
+              answer: 1,
+              explanation: 'Rotasi Bumi (perputaran Bumi pada porosnya) menyebabkan bagian Bumi bergantian menghadap Matahari.'
+            }
+          ]
+        }
+      ],
+      '6-bindo': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Teks Pidato Persuasif & Kata Baku',
+          summary: 'Menyusun pidato ajakan kebaikan dan menggunakan kosakata baku sesuai KBBI.',
+          ringkasanMateri: [
+            'Kata baku yang benar: <strong>apotek</strong> (bukan apotik), <strong>praktik</strong> (bukan praktek), <strong>nasihat</strong> (bukan nasehat).'
+          ],
+          questions: [
+            {
+              q: 'Manakah kelompok kata baku yang semuanya benar menurut KBBI?',
+              options: ['Apotek, praktik, nasihat', 'Apotik, praktek, nasehat', 'Apotek, praktek, nasihat', 'Apotik, praktik, nasehat'],
+              answer: 0,
+              explanation: 'Bentuk baku yang tepat adalah apotek, praktik, dan nasihat.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Formulir, Kuitansi, & Ringkasan Bacaan',
+          summary: 'Cara mengisi formulir pendaftaran dan menulis informasi penting dari teks nonfiksi.',
+          ringkasanMateri: [
+            'Formulir harus diisi dengan data yang <strong>jujur, jelas, dan sesuai identitas resmi</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Hal utama yang harus diperhatikan saat mengisi formulir pendaftaran adalah...',
+              options: ['Diisi dengan tulisan yang sulit dibaca', 'Diisi dengan data yang jujur dan benar', 'Mengosongkan nama lengkap', 'Menggunakan bahasa sandi'],
+              answer: 1,
+              explanation: 'Formulir merupakan dokumen data diri yang wajib diisi secara jujur dan akurat.'
+            }
+          ]
+        }
+      ],
+      '6-binggris': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Simple Past Tense (Kegiatan Masa Lampau)',
+          summary: 'Menceritakan pengalaman liburan atau kegiatan kemarin menggunakan Verb 2.',
+          ringkasanMateri: [
+            '<strong>Go → Went</strong> (pergi) | <strong>Visit → Visited</strong> (mengunjungi) | <strong>See → Saw</strong> (melihat).',
+            'Contoh: <em>Last Sunday, we went to the zoo.</em>'
+          ],
+          questions: [
+            {
+              q: 'Kata kerja bentuk lampau (Verb 2) dari "go" adalah...',
+              options: ['Goes', 'Going', 'Went', 'Gone'],
+              answer: 2,
+              explanation: 'Bentuk lampau (Verb 2) dari go adalah went.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Future Plans (Going To / Will)',
+          summary: 'Mengungkapkan cita-cita dan rencana masa depan dalam bahasa Inggris.',
+          ringkasanMateri: [
+            'Contoh: <em>I want to be a scientist in the future.</em> (Saya ingin menjadi ilmuwan di masa depan).'
+          ],
+          questions: [
+            {
+              q: 'Arti dari kalimat "I want to be a teacher" adalah...',
+              options: ['Saya ingin menjadi dokter', 'Saya ingin menjadi guru', 'Saya ingin menjadi pilot', 'Saya ingin menjadi petani'],
+              answer: 1,
+              explanation: 'Teacher artinya guru.'
+            }
+          ]
+        }
+      ],
+      '6-pancasila': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Belajar Pancasila dengan Menyenangkan',
+          summary: 'Keterkaitan antar-sila Pancasila sebagai satu kesatuan nilai yang utuh.',
+          ringkasanMateri: [
+            'Kelima sila Pancasila saling berkaitan dan tidak dapat dipisahkan satu sama lain dalam kehidupan berbangsa.'
+          ],
+          questions: [
+            {
+              q: 'Menghormati teman yang sedang beribadah serta membantunya saat tertimpa musibah mencerminkan keterkaitan antara...',
+              options: ['Sila ke-1 dan Sila ke-2', 'Sila ke-3 dan Sila ke-4', 'Sila ke-4 dan Sila ke-5', 'Sila ke-2 dan Sila ke-4'],
+              answer: 0,
+              explanation: 'Beribadah terkait Sila ke-1, sedangkan tolong-menolong sesama manusia terkait Sila ke-2.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Mengamalkan Pancasila untuk Kebahagiaan Bersama',
+          summary: 'Sikap adil, hemat, dan menghargai karya orang lain sesuai sila kelima.',
+          ringkasanMateri: [
+            'Sila ke-5 mengajarkan kita untuk bersikap <strong>adil, tidak boros, suka bekerja keras, dan menghargai hasil karya orang lain</strong>.'
+          ],
+          questions: [
+            {
+              q: 'Menabung sebagian uang saku dan tidak bersikap boros adalah pengamalan sila ke...',
+              options: ['Sila ke-1', 'Sila ke-3', 'Sila ke-4', 'Sila ke-5'],
+              answer: 3,
+              explanation: 'Hidup hemat dan tidak bergaya mewah merupakan pengamalan Sila ke-5 Pancasila.'
+            }
+          ]
+        }
+      ],
+      '6-bjawa': [
+        {
+          id: 'bab1',
+          number: 'Bab 1',
+          title: 'Paribasan, Bebasan, & Saloka',
+          summary: 'Memahami unen-unen (peribahasa) Jawa dan makna filosofisnya.',
+          ringkasanMateri: [
+            '<strong>Rukun agawe santosa, crah agawe bubrah</strong>: Kerukunan menjadikan kuat, pertengkaran menjadikan hancur.',
+            '<strong>Jer basuki mawa beya</strong>: Setiap keberhasilan membutuhkan pengorbanan dan usaha.'
+          ],
+          questions: [
+            {
+              q: 'Tegese paribasan "Rukun agawe santosa, crah agawe bubrah" yaiku...',
+              options: ['Wong kesed bakal rekasa', 'Kerukunan ndadekake kuwat, pasulayan ndadekake rusak', 'Sapa nandur bakal ngundhuh', 'Alon-alon waton kelakon'],
+              answer: 1,
+              explanation: 'Paribasan iki ngelingake supaya kita tansah njaga kerukunan.'
+            }
+          ]
+        },
+        {
+          id: 'bab2',
+          number: 'Bab 2',
+          title: 'Tembang Macapat Kinanthi & Pitutur',
+          summary: 'Mengenal watak tembang Kinanthi (asih, tresna, pitutur) lan paugerane.',
+          ringkasanMateri: [
+            'Tembang <strong>Kinanthi</strong> nduweni watak seneng, asih, lan cocok kanggo paring pitutur marang para mudha.',
+            'Paugeran Kinanthi: <strong>8u, 8i, 8a, 8i, 8a, 8i</strong> (6 gatra).'
+          ],
+          questions: [
+            {
+              q: 'Cacahe larik (guru gatra) ing tembang Macapat Kinanthi ana pira?',
+              options: ['4 gatra', '5 gatra', '6 gatra', '7 gatra'],
+              answer: 2,
+              explanation: 'Tembang Kinanthi nduweni 6 gatra (larik).'
+            }
+          ]
+        }
+      ]
+    };
+
+    function getChaptersForSubject(grade, subjectId) {
+      const key = `${grade}-${subjectId}`;
+      return CHAPTER_DATABASE[key] || [];
+    }
+
+    // Data Pojok Dongeng Nusantara
+    const STORIES_DATA = [
+      {
+        id: 'kancil-buaya',
+        title: 'Si Kancil dan Buaya Sungai Brantas',
+        origin: 'Fabel Nusantara • Pesan Kecerdikan',
+        cardBg: 'bg-[#FCE3A6]',
+        emoji: '🦌',
+        paragraphs: [
+          'Pada suatu pagi yang cerah, Si Kancil berjalan-jalan di tepi Sungai Brantas yang jernih. Di seberang sungai, tampak pohon jambu air yang sedang berbuah lebat dan ranum.',
+          'Karena arus sungai cukup deras, Kancil mencari akal agar bisa menyeberang dengan aman. Ia pun menyapa Pak Buaya dengan sopan dan berkata bahwa Raja Hutan ingin menghitung jumlah buaya untuk dibagikan hadiah istimewa.',
+          'Para buaya pun berbaris rapi dari tepi sungai hingga ke seberang. Kancil melompat di atas punggung mereka sambil berhitung "Satu, dua, tiga..." hingga tiba di seberang dengan selamat, lalu berterima kasih dengan ramah.',
+          'Pesan moral: Kecerdikan dan ketenangan berpikir dapat membantu kita menyelesaikan rintangan yang sulit.'
+        ]
+      },
+      {
+        id: 'timun-mas',
+        title: 'Timun Mas dan Biji Ajaib',
+        origin: 'Cerita Rakyat Jawa Tengah • Pesan Keberanian',
+        cardBg: 'bg-[#B5E2CF]',
+        emoji: '🥒',
+        paragraphs: [
+          'Mbok Sirni merawat Timun Mas dengan penuh kasih sayang hingga tumbuh menjadi gadis yang rajin, cerdas, dan pemberani.',
+          'Ketika raksasa Buto Ijo datang menagih janji, Timun Mas membawa empat bungkusan kecil berisi biji mentimun, jarum, garam, dan terasi sebagai bekal perlindungan diri.',
+          'Dengan keberanian dan doa, satu per satu bungkusan itu dilemparkan hingga menjadi hutan bambu dan lautan lumpur yang menghentikan Buto Ijo. Timun Mas pun kembali ke rumah dengan selamat dan hidup bahagia bersama Mbok Sirni.',
+          'Pesan moral: Keberanian, ikhtiar, dan doa selalu membawa jalan keluar dalam menghadapi kesulitan.'
+        ]
+      },
+      {
+        id: 'keong-mas',
+        title: 'Legenda Keong Mas dari Kerajaan Daha',
+        origin: 'Cerita Rakyat Jawa Timur • Pesan Kesabaran',
+        cardBg: 'bg-[#B4D8F8]',
+        emoji: '🐚',
+        paragraphs: [
+          'Putri Candra Kirana yang baik hati dikutuk menjadi seekor keong emas dan hanyut terbawa aliran sungai hingga tersangkut di jala seorang nenek yang ramah bernama Nenek Dadapan.',
+          'Nenek Dadapan merawat keong emas itu dengan tulus di tempayan air. Setiap kali nenek pergi mencari kayu bakar, rumah kecilnya selalu sudah bersih dan tersaji makanan hangat.',
+          'Berkat ketulusan hati Nenek Dadapan dan kesetiaan Raden Inu Kertapati yang mencarinya, kutukan pun sirna dan Putri Candra Kirana kembali menjadi manusia.',
+          'Pesan moral: Kebaikan hati yang tulus kepada sesama makhluk hidup akan selalu membuahkan kebahagiaan.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 6. NAVIGASI UTAMA & SUB-NAVIGASI
+    // =========================================================================
+    function switchMainTab(tab) {
+      appState.mainTab = tab;
+      if (tab === 'petualangan') {
+        appState.subView = 'grades';
+        appState.selectedGrade = null;
+        appState.selectedSubjectId = null;
+        appState.selectedChapterId = null;
+      } else if (tab === 'dongeng') {
+        appState.selectedStoryId = null;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectGrade(gradeId) {
+      appState.mainTab = 'petualangan';
+      appState.selectedGrade = gradeId;
+      appState.selectedSubjectId = null;
+      appState.selectedChapterId = null;
+      appState.subView = (gradeId === 'calistung') ? 'calistung' : 'subjects';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectSubject(subjectId) {
+      appState.subView = 'chapters';
+      appState.selectedSubjectId = subjectId;
+      appState.selectedChapterId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChapter(chapterId) {
+      appState.subView = 'lesson';
+      appState.selectedChapterId = chapterId;
+      appState.quizState = {
+        currentQuestionIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        finished: false
+      };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startSpecialExam(examType) {
+      appState.subView = 'lesson';
+      appState.selectedSubjectId = 'exam';
+      appState.selectedChapterId = examType;
+      appState.quizState = {
+        currentQuestionIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        finished: false
+      };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getExamModule(grade, examType) {
+      const gradeLabel = `Kelas ${grade} SD`;
+      if (examType === 'tka-matematika') {
+        return {
+          id: 'tka-matematika',
+          number: 'Persiapan Ujian',
+          title: 'Latihan TKA Matematika Kelas 6 SD',
+          summary: 'Simulasi Tes Kemampuan Akademik (TKA) Matematika: Bilangan, Rasio, & Geometri.',
+          ringkasanMateri: [
+            'Perhatikan satuan ukuran dan langkah pengerjaan pada soal cerita TKA Matematika.',
+            'Gunakan konsep KPK, perbandingan senilai, dan keliling/volume bangun ruang.'
+          ],
+          questions: [
+            {
+              q: 'Lampu A menyala setiap 6 detik, lampu B menyala setiap 8 detik. Keduanya menyala bersamaan lagi setiap...',
+              options: ['14 detik', '24 detik', '36 detik', '48 detik'],
+              answer: 1,
+              explanation: 'KPK dari 6 dan 8 adalah 24 detik.'
+            },
+            {
+              q: 'Perbandingan kelereng Andi dan Budi adalah 3 : 5. Jika jumlah kelereng mereka 40 butir, banyak kelereng Andi adalah...',
+              options: ['15 butir', '20 butir', '24 butir', '25 butir'],
+              answer: 0,
+              explanation: '3 / (3 + 5) × 40 = 3/8 × 40 = 15 butir.'
+            }
+          ]
+        };
+      }
+
+      if (examType === 'tka-bindo') {
+        return {
+          id: 'tka-bindo',
+          number: 'Persiapan Ujian',
+          title: 'Latihan TKA Bahasa Indonesia Kelas 6 SD',
+          summary: 'Simulasi Tes Kemampuan Akademik (TKA) Literasi Membaca, Kata Baku, & Makna Ungkapan.',
+          ringkasanMateri: [
+            'Gunakan kata baku sesuai Kamus Besar Bahasa Indonesia (KBBI).',
+            'Pahami makna ungkapan berdasarkan konteks kalimat.'
+          ],
+          questions: [
+            {
+              q: 'Manakah penulisan kata baku yang tepat di bawah ini?',
+              options: ['Apotik - Praktek', 'Apotek - Praktik', 'Apotik - Praktik', 'Apotek - Praktek'],
+              answer: 1,
+              explanation: 'Penulisan baku menurut KBBI adalah "apotek" dan "praktik".'
+            }
+          ]
+        };
+      }
+
+      const isSAS = examType === 'sas';
+      return {
+        id: examType,
+        number: isSAS ? 'Latihan SAS' : 'Latihan STS',
+        title: isSAS ? `Latihan Sumatif Akhir Semester (SAS) — ${gradeLabel}` : `Latihan Sumatif Tengah Semester (STS) — ${gradeLabel}`,
+        summary: `Latihan soal gabungan mata pelajaran inti dan Bahasa Jawa untuk ${gradeLabel}.`,
+        ringkasanMateri: [
+          `Paket latihan ini menggabungkan soal Matematika, Bahasa Indonesia, Pendidikan Pancasila, dan Bahasa Jawa.`
+        ],
+        questions: [
+          {
+            q: '[Bahasa Jawa] Yen matur marang Bapak utawa Ibu Guru becike nganggo basa...',
+            options: ['Ngoko lugu', 'Krama alus', 'Basa gaul', 'Basa kasar'],
+            answer: 1,
+            explanation: 'Matur marang wong sing luih tuwa becike nganggo basa Krama alus.'
+          },
+          {
+            q: '[Pendidikan Pancasila] Semboyan bangsa Indonesia yang tertulis pada pita Garuda Pancasila adalah...',
+            options: ['Tut Wuri Handayani', 'Bhinneka Tunggal Ika', 'Ing Ngarsa Sung Tuladha', 'Rawe-Rawe Rantas'],
+            answer: 1,
+            explanation: 'Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua.'
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 7. RENDERERS
+    // =========================================================================
+    function render() {
+      updateNavbarIndicators();
+      const root = document.getElementById('app-root');
+
+      if (appState.mainTab === 'latihan') {
+        root.innerHTML = renderLatihanTab();
+        return;
+      }
+
+      if (appState.mainTab === 'dongeng') {
+        root.innerHTML = renderDongengTab();
+        return;
+      }
+
+      if (appState.subView === 'grades') {
+        root.innerHTML = renderHomeGradesView();
+      } else if (appState.subView === 'calistung') {
+        root.innerHTML = renderCalistungView();
+      } else if (appState.subView === 'subjects') {
+        root.innerHTML = renderSubjectsView();
+      } else if (appState.subView === 'chapters') {
+        root.innerHTML = renderChaptersView();
+      } else if (appState.subView === 'lesson') {
+        root.innerHTML = renderLessonView();
+      }
+    }
+
+    // --- HALAMAN UTAMA: BANNER HERO KIKO & TIGO + GRID KARTU JENJANG KELAS ---
+    function renderHomeGradesView() {
+      const gradeCardsHtml = GRADES_META.map(item => `
+        <button
+          onclick="selectGrade(${typeof item.id === 'string' ? `'${item.id}'` : item.id})"
+          class="grade-card interactive-card relative text-left rounded-[26px] ${item.cardBg} border-2 ${item.borderCol} p-4 sm:p-5 pt-7 shadow-soft-card flex flex-col justify-between min-h-[210px] sm:min-h-[230px] focus:outline-none focus:ring-4 focus:ring-indigo-200"
+        >
+          <!-- Tempelan Washi Tape -->
+          <div class="washi-tape"></div>
+
+          <!-- Ilustrasi SVG -->
+          <div class="my-auto py-1">
+            ${GRADE_SVGS[item.id]}
+          </div>
+
+          <!-- Nama Kelas & Jumlah Bab -->
+          <div class="mt-2">
+            <h2 class="font-display font-bold text-lg sm:text-2xl text-slate-800 leading-tight">
+              ${item.title}
+            </h2>
+            <p class="text-xs font-semibold text-slate-700/80 mt-0.5">
+              ${item.subtitle}
+            </p>
+            <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${item.badgeBg}">
+              <span>📚 ${item.countText}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      return `
+        <div class="view-animate">
+          <!-- BANNER HERO UNGU/INDIGO KIKO & TIGO -->
+          <section class="rounded-[28px] bg-gradient-to-r from-[#5B67EA] via-[#686DE0] to-[#7B68EE] p-5 sm:p-7 mb-6 shadow-soft-card text-white flex items-center justify-between gap-4">
+            <div class="max-w-lg">
+              <span class="inline-block bg-white text-[#4F5BD5] text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm mb-3">
+                Hallo sahabat We Local Heroes!
+              </span>
+              <h1 class="font-display font-bold text-xl sm:text-3xl leading-snug">
+                Ayo ikuti jalur petualangan belajar bersama Kiko &amp; Tigo!
+              </h1>
+              <button
+                onclick="speakText('Hallo sahabat We Local Heroes! Ayo ikuti jalur petualangan belajar bersama Kiko dan Tigo!')"
+                class="mt-4 inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#fde047] active:scale-95 text-slate-900 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md transition"
+              >
+                <span>🔊</span>
+                <span>Dengar Sapaan</span>
+              </button>
+            </div>
+
+            <!-- Kotak Ilustrasi Maskot Kiko & Tigo -->
+            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-[#FDF3E7] border-2 border-white/70 shadow-md p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+              ${KIKO_TIGO_IMG}
+            </div>
+          </section>
+
+          <!-- Judul Bagian Pilih Kelas -->
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-bold text-lg sm:text-xl text-slate-800">
+              Pilih Jenjang Kelasmu
+            </h2>
+          </div>
+
+          <!-- GRID 2 KOLOM KARTU JENJANG TERPISAH -->
+          <div class="grid grid-cols-2 gap-4 sm:gap-5 pt-2">
+            ${gradeCardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN CALISTUNG (Vokal, Semua 26 Abjad A-Z, & Latihan Suku Kata/Berhitung) ---
+    function renderCalistungView() {
+      const vowels = [
+        { letter: 'a', word: 'apel', bg: 'bg-[#F87171]' },
+        { letter: 'i', word: 'ikan', bg: 'bg-[#34D399]' },
+        { letter: 'u', word: 'udara', bg: 'bg-[#60A5FA]' },
+        { letter: 'e', word: 'elang', bg: 'bg-[#A78BFA]' },
+        { letter: 'o', word: 'objek', bg: 'bg-[#FBBF24]' }
+      ];
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="switchMainTab('petualangan')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Kembali ke Pilih Kelas</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#FAD1DC] text-[#9D3B56]">
+              Jenjang: Calistung
+            </span>
+          </div>
+
+          <!-- 1. Huruf Vokal (Ketuk Bunyinya!) -->
+          <div class="mb-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-[#F87171]"></span>
+              <h2 class="font-display font-bold text-lg text-slate-800">
+                1. Huruf Vokal (Ketuk Bunyinya!)
+              </h2>
+            </div>
+            <div class="grid grid-cols-5 gap-2.5 sm:gap-3.5">
+              ${vowels.map(v => `
+                <button
+                  onclick="speakText('${v.letter.toUpperCase()}... ${v.word}')"
+                  class="interactive-card ${v.bg} rounded-2xl p-3 sm:p-4 text-white text-center shadow-soft-card flex flex-col items-center justify-center"
+                >
+                  <span class="font-display font-bold text-2xl sm:text-3xl">${v.letter}</span>
+                  <span class="mt-1.5 bg-white/25 text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full">
+                    ${v.word}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 2. Kartu Kata & Ilustrasi (Semua Abjad A - Z) -->
+          <div class="mb-7">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#3B82F6]"></span>
+                <h2 class="font-display font-bold text-lg text-slate-800">
+                  2. Kartu Kata &amp; Ilustrasi (Semua Abjad A - Z)
+                </h2>
+              </div>
+              <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">
+                26 Huruf
+              </span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              ${ALPHABET_CARDS_AZ.map(c => `
+                <button
+                  onclick="speakText('Huruf ${c.pair[0]}... ${c.word}')"
+                  class="interactive-card ${c.bg} rounded-[22px] p-4 text-white text-left shadow-soft-card flex flex-col justify-between min-h-[120px]"
+                >
+                  <div class="flex items-start justify-between">
+                    <span class="font-display font-bold text-2xl sm:text-3xl">${c.pair}</span>
+                    <span class="w-11 h-11 rounded-2xl bg-white/90 flex items-center justify-center text-2xl shadow-sm">
+                      ${c.emoji}
+                    </span>
+                  </div>
+                  <span class="mt-3 inline-block w-fit bg-white/25 text-white text-xs font-bold px-3 py-1 rounded-full">
+                    ${c.word}
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 3. Latihan Suku Kata & Berhitung Dasar -->
+          <div class="mb-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-[#10B981]"></span>
+              <h2 class="font-display font-bold text-lg text-slate-800">
+                3. Latihan Suku Kata &amp; Berhitung Dasar
+              </h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              ${SYLLABLE_COUNT_CARDS.map(item => `
+                <button
+                  onclick="speakText('${item.speak}')"
+                  class="interactive-card ${item.bg} rounded-[22px] p-4 text-white text-left shadow-soft-card flex flex-col justify-between min-h-[115px]"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold bg-white/25 px-2.5 py-0.5 rounded-full">
+                      ${item.sub}
+                    </span>
+                    <span class="w-10 h-10 rounded-xl bg-white/90 flex items-center justify-center text-xl shadow-sm shrink-0">
+                      ${item.emoji}
+                    </span>
+                  </div>
+                  <p class="font-display font-bold text-lg sm:text-xl mt-2.5 tracking-wide">
+                    ${item.label}
+                  </p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 shadow-sm">
+            <strong>Petunjuk:</strong> Ketuk kartu warna-warni di atas untuk mendengarkan bunyi huruf, kosakata A–Z, suku kata, dan berhitung dasar!
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN MATA PELAJARAN PER KELAS ---
+    function renderSubjectsView() {
+      const grade = appState.selectedGrade;
+      const gradeMeta = GRADES_META.find(g => g.id === grade);
+      const subjects = getSubjectsForGrade(grade);
+
+      const subjectCardsHtml = subjects.map(subj => {
+        const chapters = getChaptersForSubject(grade, subj.id);
+        return `
+          <button
+            onclick="selectSubject('${subj.id}')"
+            class="interactive-card text-left rounded-[24px] ${subj.cardBg} border border-white/80 p-4 sm:p-5 shadow-soft-card flex flex-col justify-between min-h-[170px] focus:outline-none focus:ring-4 focus:ring-indigo-200"
+          >
+            <div class="flex items-start justify-between gap-2.5">
+              <div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-snug">
+                  ${subj.name}
+                </h3>
+                <p class="text-xs text-slate-700/85 mt-1 leading-relaxed line-clamp-2">
+                  ${subj.desc}
+                </p>
+              </div>
+              <div class="shrink-0 bg-white/65 p-1.5 rounded-2xl">
+                ${subj.icon}
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${subj.pillBg} shadow-sm">
+                ${chapters.length} bab siap
+              </span>
+              <span class="w-7 h-7 rounded-full bg-white/75 flex items-center justify-center text-slate-700 font-bold text-sm">
+                →
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const examSectionHtml = grade === 6 ? `
+        <div class="mt-8">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">
+            PERSIAPAN UJIAN
+          </p>
+          <h2 class="font-display font-bold text-xl text-slate-800 mb-3">
+            Latihan TKA
+          </h2>
+          <div class="space-y-3">
+            <button onclick="startSpecialExam('tka-matematika')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-base px-4 py-4">TKA</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan TKA Matematika</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+            <button onclick="startSpecialExam('tka-bindo')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-base px-4 py-4">TKA</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan TKA Bahasa Indonesia</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+          </div>
+        </div>
+      ` : `
+        <div class="mt-8">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">
+            PERSIAPAN UJIAN
+          </p>
+          <h2 class="font-display font-bold text-xl text-slate-800 mb-3">
+            Latihan Evaluasi ${gradeMeta.title}
+          </h2>
+          <div class="space-y-3">
+            <button onclick="startSpecialExam('sts')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-sm sm:text-base px-4 py-4">STS</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan Sumatif Tengah Semester</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+            <button onclick="startSpecialExam('sas')" class="interactive-card w-full flex items-center justify-between bg-[#FCE09B] hover:bg-[#fbd67b] border-2 border-[#EBC66C] rounded-2xl overflow-hidden shadow-soft-card text-left">
+              <div class="flex items-center">
+                <span class="bg-slate-800 text-[#FCE09B] font-display font-bold text-sm sm:text-base px-4 py-4">SAS</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-800 px-4">Latihan Sumatif Akhir Semester</span>
+              </div>
+              <span class="pr-4 font-bold text-slate-800 text-lg">→</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="switchMainTab('petualangan')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Kembali ke Pilih Kelas</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full ${gradeMeta.cardBg} text-slate-800">
+              ${gradeMeta.title}
+            </span>
+          </div>
+
+          <div class="mb-4">
+            <h1 class="font-display font-bold text-2xl text-slate-800">
+              Mata Pelajaran ${gradeMeta.title}
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Pilih mata pelajaran di bawah ini untuk melihat daftar bab materi dan latihan
+            </p>
+          </div>
+
+          <!-- Grid 2 Kolom Kartu Mata Pelajaran -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${subjectCardsHtml}
+          </div>
+
+          <!-- Bagian Persiapan Ujian -->
+          ${examSectionHtml}
+        </div>
+      `;
+    }
+
+    // --- HALAMAN DAFTAR BAB DALAM MATA PELAJARAN ---
+    function renderChaptersView() {
+      const grade = appState.selectedGrade;
+      const gradeMeta = GRADES_META.find(g => g.id === grade);
+      const subjectId = appState.selectedSubjectId;
+      const subject = getSubjectsForGrade(grade).find(s => s.id === subjectId);
+      const chapters = getChaptersForSubject(grade, subjectId);
+
+      const chaptersHtml = chapters.map((chap, idx) => {
+        const compKey = `${grade}-${subjectId}-${chap.id}`;
+        const savedScore = appState.completedChapters[compKey];
+        const isDone = savedScore !== undefined;
+
+        return `
+          <button
+            onclick="selectChapter('${chap.id}')"
+            class="interactive-card w-full text-left bg-white hover:bg-indigo-50/40 border-2 ${isDone ? 'border-emerald-300' : 'border-slate-200/80'} rounded-[22px] p-4 sm:p-5 shadow-soft-card flex items-center justify-between gap-4"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl ${subject.cardBg} flex items-center justify-center font-display font-bold text-slate-800 shrink-0 text-sm">
+                ${idx + 1}
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wide text-indigo-600">${chap.number}</span>
+                  ${isDone ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">✓ Selesai (${savedScore}%)</span>` : ''}
+                </div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 mt-0.5">
+                  ${chap.title}
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                  ${chap.summary}
+                </p>
+              </div>
+            </div>
+            <div class="shrink-0 bg-slate-100 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl">
+              Belajar →
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="selectGrade(${typeof grade === 'string' ? `'${grade}'` : grade})" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Mapel ${gradeMeta.title}</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full ${subject.cardBg} text-slate-800">
+              ${gradeMeta.title}
+            </span>
+          </div>
+
+          <div class="${subject.cardBg} rounded-[26px] p-5 mb-5 flex items-center gap-4 shadow-soft-card">
+            <div class="bg-white/80 p-2.5 rounded-2xl shrink-0">
+              ${subject.icon}
+            </div>
+            <div>
+              <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+                ${subject.name}
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-700/90 mt-0.5">
+                ${subject.desc}
+              </p>
+            </div>
+          </div>
+
+          <h2 class="font-display font-bold text-lg text-slate-800 mb-3">
+            Daftar Bab Materi
+          </h2>
+
+          <div class="space-y-3.5">
+            ${chaptersHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN RUANG BELAJAR & KUIS INTERAKTIF ---
+    function renderLessonView() {
+      const grade = appState.selectedGrade;
+      const gradeMeta = GRADES_META.find(g => g.id === grade);
+      const subjectId = appState.selectedSubjectId;
+      const chapterId = appState.selectedChapterId;
+
+      const isExam = (subjectId === 'exam');
+      const chapter = isExam
+        ? getExamModule(grade, chapterId)
+        : getChaptersForSubject(grade, subjectId).find(c => c.id === chapterId);
+
+      const qState = appState.quizState;
+      const totalQ = chapter.questions.length;
+
+      const backAction = isExam
+        ? `selectGrade(${typeof grade === 'string' ? `'${grade}'` : grade})`
+        : `selectSubject('${subjectId}')`;
+      const backLabel = isExam ? `Mapel ${gradeMeta.title}` : `Daftar Bab`;
+
+      const summaryListHtml = chapter.ringkasanMateri.map(point => `
+        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <span class="text-indigo-500 font-bold mt-0.5">✦</span>
+          <span>${point}</span>
+        </li>
+      `).join('');
+
+      let quizBoxHtml = '';
+
+      if (qState.finished) {
+        const percentage = Math.round((qState.score / totalQ) * 100);
+        const earnedStars = qState.score * 5;
+
+        quizBoxHtml = `
+          <div class="bg-white border-2 border-indigo-200 rounded-[26px] p-6 text-center shadow-soft-card">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-3xl mb-3">
+              🏆
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-800">
+              Hebat, Sahabat We Local Heroes!
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Kamu menjawab benar <strong>${qState.score}</strong> dari <strong>${totalQ}</strong> soal.
+            </p>
+
+            <div class="my-5 inline-flex items-center gap-4 bg-slate-50 border border-slate-200 px-5 py-3 rounded-2xl">
+              <div>
+                <p class="text-[11px] font-bold text-slate-500 uppercase">Nilai Akhir</p>
+                <p class="font-display font-bold text-2xl text-indigo-600">${percentage}</p>
+              </div>
+              <div class="h-8 w-[1px] bg-slate-200"></div>
+              <div>
+                <p class="text-[11px] font-bold text-slate-500 uppercase">Bintang Didapat</p>
+                <p class="font-display font-bold text-2xl text-amber-500">+${earnedStars} ★</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center mt-2">
+              <button onclick="retryQuiz()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 transition">
+                Ulangi Latihan
+              </button>
+              <button onclick="${backAction}" class="px-5 py-3 rounded-2xl bg-[#4F6EF7] hover:bg-indigo-600 font-display font-bold text-sm text-white shadow-sm transition">
+                Lanjut Belajar →
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const currentQ = chapter.questions[qState.currentQuestionIndex];
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        const optionsHtml = currentQ.options.map((opt, idx) => {
+          let btnClass = 'bg-slate-50 hover:bg-indigo-50/70 border-slate-200 text-slate-800';
+          let badgeClass = 'bg-white border-slate-300 text-slate-600';
+
+          if (qState.isAnswered) {
+            if (idx === currentQ.answer) {
+              btnClass = 'bg-emerald-50 border-emerald-400 text-emerald-900 ring-2 ring-emerald-200';
+              badgeClass = 'bg-emerald-500 border-emerald-500 text-white';
+            } else if (idx === qState.selectedOption) {
+              btnClass = 'bg-rose-50 border-rose-400 text-rose-900';
+              badgeClass = 'bg-rose-500 border-rose-500 text-white';
+            } else {
+              btnClass = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+            }
+          }
+
+          return `
+            <button
+              onclick="answerQuiz(${idx})"
+              ${qState.isAnswered ? 'disabled' : ''}
+              class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 ${btnClass} transition flex items-center gap-3 font-medium text-sm sm:text-base"
+            >
+              <span class="w-8 h-8 rounded-xl border ${badgeClass} flex items-center justify-center font-display font-bold text-sm shrink-0">
+                ${optionLetters[idx]}
+              </span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const explanationHtml = qState.isAnswered ? `
+          <div class="mt-4 p-4 rounded-2xl ${qState.selectedOption === currentQ.answer ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'}">
+            <p class="font-display font-bold text-sm ${qState.selectedOption === currentQ.answer ? 'text-emerald-800' : 'text-amber-900'}">
+              ${qState.selectedOption === currentQ.answer ? '🎉 Benar sekali! (+5 Bintang)' : '💡 Yuk simak pembahasannya:'}
+            </p>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              ${currentQ.explanation}
+            </p>
+            <button onclick="nextQuestion()" class="mt-3 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-display font-bold text-sm transition">
+              ${qState.currentQuestionIndex + 1 < totalQ ? 'Soal Berikutnya →' : 'Lihat Hasil Akhir 🏆'}
+            </button>
+          </div>
+        ` : '';
+
+        quizBoxHtml = `
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 sm:p-6 shadow-soft-card">
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full">
+                Kuis Interaktif • Soal ${qState.currentQuestionIndex + 1} dari ${totalQ}
+              </span>
+              <span class="text-xs font-bold text-amber-600">
+                Skor: ${qState.score}/${totalQ}
+              </span>
+            </div>
+
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+              <div class="h-full bg-[#4F6EF7] transition-all duration-300" style="width: ${((qState.currentQuestionIndex + (qState.isAnswered ? 1 : 0)) / totalQ) * 100}%"></div>
+            </div>
+
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 leading-snug mb-4">
+              ${currentQ.q}
+            </h3>
+
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${explanationHtml}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-animate">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="${backAction}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>${backLabel}</span>
+            </button>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-800">
+              ${gradeMeta.title}
+            </span>
+          </div>
+
+          <!-- Ringkasan Materi -->
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 mb-5 shadow-soft-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">${chapter.number}</span>
+              <button onclick="speakText('${chapter.title}. ${chapter.summary}')" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1 rounded-full transition">
+                🔊 Dengar Penjelasan
+              </button>
+            </div>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mt-1">
+              ${chapter.title}
+            </h1>
+            <div class="mt-3 pt-3 border-t border-slate-100">
+              <p class="text-xs font-bold text-slate-700 mb-2">📖 Ruang Belajar &amp; Contoh:</p>
+              <ul class="space-y-1.5">
+                ${summaryListHtml}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kuis Interaktif -->
+          ${quizBoxHtml}
+        </div>
+      `;
+    }
+
+    // --- TAB 2: LATIHAN SOAL CEPAT PER KELAS ---
+    function renderLatihanTab() {
+      const sdGrades = GRADES_META.filter(g => typeof g.id === 'number');
+      return `
+        <div class="view-animate">
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 mb-5 shadow-soft-card">
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Latihan Soal &amp; Evaluasi Semester
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Pilih paket latihan STS, SAS, atau TKA sesuai jenjang kelasmu untuk mengumpulkan bintang!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${sdGrades.map(g => `
+              <div class="${g.cardBg} border border-white/80 rounded-[24px] p-5 shadow-soft-card flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-800">${g.title}</h3>
+                  <p class="text-xs text-slate-700/85 mt-0.5">Paket soal campuran mata pelajaran &amp; Bahasa Jawa</p>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button onclick="appState.selectedGrade=${g.id}; appState.mainTab='petualangan'; startSpecialExam('${g.id === 6 ? 'tka-matematika' : 'sts'}')" class="flex-1 bg-white/90 hover:bg-white text-slate-800 font-display font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">
+                    ${g.id === 6 ? 'TKA Matematika' : 'Latihan STS'}
+                  </button>
+                  <button onclick="appState.selectedGrade=${g.id}; appState.mainTab='petualangan'; startSpecialExam('${g.id === 6 ? 'tka-bindo' : 'sas'}')" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-display font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">
+                    ${g.id === 6 ? 'TKA B. Indonesia' : 'Latihan SAS'}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- TAB 3: POJOK DONGENG ---
+    function renderDongengTab() {
+      if (appState.selectedStoryId) {
+        const story = STORIES_DATA.find(s => s.id === appState.selectedStoryId);
+        return `
+          <div class="view-animate">
+            <button onclick="appState.selectedStoryId=null; render();" class="mb-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+              <span>←</span>
+              <span>Daftar Dongeng</span>
+            </button>
+
+            <article class="bg-white border border-slate-200 rounded-[28px] p-6 sm:p-8 shadow-soft-card">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="text-xs font-bold px-3 py-1 rounded-full ${story.cardBg} text-slate-800">
+                  ${story.origin}
+                </span>
+                <button onclick="speakText('${story.title}. ${story.paragraphs.join(' ')}')" class="inline-flex items-center gap-1.5 bg-[#FACC15] hover:bg-amber-300 text-slate-900 font-display font-bold text-xs px-3.5 py-2 rounded-full shadow-sm">
+                  <span>🔊</span>
+                  <span>Bacakan Cerita</span>
+                </button>
+              </div>
+
+              <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mb-4">
+                ${story.emoji} ${story.title}
+              </h1>
+
+              <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+                ${story.paragraphs.map(p => `<p>${p}</p>`).join('')}
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-animate">
+          <div class="bg-white border border-slate-200 rounded-[26px] p-5 mb-5 shadow-soft-card">
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Pojok Dongeng Nusantara
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Baca atau dengarkan kisah inspiratif dari berbagai daerah di Indonesia.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${STORIES_DATA.map(s => `
+              <button onclick="appState.selectedStoryId='${s.id}'; render();" class="interactive-card text-left ${s.cardBg} border border-white/80 rounded-[24px] p-5 shadow-soft-card flex flex-col justify-between min-h-[190px]">
+                <div>
+                  <span class="text-4xl block mb-3">${s.emoji}</span>
+                  <h3 class="font-display font-bold text-lg text-slate-800 leading-snug">
+                    ${s.title}
+                  </h3>
+                  <p class="text-xs text-slate-700/80 mt-1">${s.origin}</p>
+                </div>
+                <span class="mt-4 inline-block w-fit bg-white/85 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-full">
+                  Baca Cerita →
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. LOGIKA KUIS
+    // =========================================================================
+    function answerQuiz(optionIndex) {
+      const qState = appState.quizState;
+      if (qState.isAnswered) return;
+
+      const grade = appState.selectedGrade;
+      const subjectId = appState.selectedSubjectId;
+      const chapterId = appState.selectedChapterId;
+      const chapter = (subjectId === 'exam')
+        ? getExamModule(grade, chapterId)
+        : getChaptersForSubject(grade, subjectId).find(c => c.id === chapterId);
+
+      const currentQ = chapter.questions[qState.currentQuestionIndex];
+      qState.selectedOption = optionIndex;
+      qState.isAnswered = true;
+
+      if (optionIndex === currentQ.answer) {
+        qState.score += 1;
+        appState.stars += 5;
+        saveProgress();
+        triggerConfetti();
+        showToast('Hebat! Jawaban benar +5 Bintang ★');
+      } else {
+        showToast('Belum tepat, yuk baca pembahasannya!');
+      }
+
+      render();
+    }
+
+    function nextQuestion() {
+      const grade = appState.selectedGrade;
+      const subjectId = appState.selectedSubjectId;
+      const chapterId = appState.selectedChapterId;
+      const chapter = (subjectId === 'exam')
+        ? getExamModule(grade, chapterId)
+        : getChaptersForSubject(grade, subjectId).find(c => c.id === chapterId);
+
+      const qState = appState.quizState;
+      if (qState.currentQuestionIndex + 1 < chapter.questions.length) {
+        qState.currentQuestionIndex += 1;
+        qState.selectedOption = null;
+        qState.isAnswered = false;
+      } else {
+        qState.finished = true;
+        const pct = Math.round((qState.score / chapter.questions.length) * 100);
+        const compKey = `${grade}-${subjectId}-${chapterId}`;
+        appState.completedChapters[compKey] = Math.max(appState.completedChapters[compKey] || 0, pct);
+        saveProgress();
+        if (pct >= 70) triggerConfetti();
+      }
+      render();
+    }
+
+    function retryQuiz() {
+      appState.quizState = {
+        currentQuestionIndex: 0,
+        selectedOption: null,
+        isAnswered: false,
+        score: 0,
+        finished: false
+      };
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      render();
+    });
+  </script>
+</body>
+</html>
